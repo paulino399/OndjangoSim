@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "id": "73627007-da4a-4c79-af12-ad1aeb279ebf",
+  "name": "Célula robotizada de paletização",
+  "description": "Robô articulado, caixas, transportadores de rolos, sensores, armário e vedação industrial.",
+  "type": "custom",
+  "createdAt": "2026-12-17T00:16:50.310Z",
+  "updatedAt": "2026-12-17T00:16:50.310Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "ST",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Marcha",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Paragem",
+          "initial": false
+        },
+        {
+          "address": "I0.2",
+          "name": "Caixa na recolha",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Transporte",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Robô",
+          "initial": false
+        }
+      ],
+      "st": "Q0.0 := (I0.0 OR Q0.0) AND NOT I0.1; Q0.1 := Q0.0;",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "Q0.0",
+        "Q0.1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "factory": {
+      "enabled": true,
+      "width": 16,
+      "depth": 12,
+      "objects": [
+        {
+          "id": "8c91679d-5a01-48a9-abaf-afe880253e65",
+          "type": "source",
+          "name": "AL-01 · Alimentação",
+          "x": 1.8,
+          "z": 7,
+          "rotation": 0,
+          "width": 1.2,
+          "depth": 1.2,
+          "height": 0.3,
+          "speed": 0.24,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "08e67e70-63cf-41e1-84cb-c5f6ab524857",
+          "type": "conveyor",
+          "name": "TR-01 · Transporte",
+          "x": 4.5,
+          "z": 7,
+          "rotation": 0,
+          "width": 6,
+          "depth": 1.3,
+          "height": 0.65,
+          "speed": 1.55,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "0155e884-3379-44b4-998b-e9e09b8983b6",
+          "type": "conveyor",
+          "name": "TR-02 · Transferência",
+          "x": 9,
+          "z": 7,
+          "rotation": 0,
+          "width": 3,
+          "depth": 1.3,
+          "height": 0.65,
+          "speed": 1.25,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "f2d93985-8fdb-437f-9178-fb9b2d1666f8",
+          "type": "gantry",
+          "name": "CV-01 · Inspeção",
+          "x": 4.2,
+          "z": 7,
+          "rotation": 0,
+          "width": 1.35,
+          "depth": 1.6,
+          "height": 2.2,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "18006941-d363-4b38-bae7-fff20aabc5d7",
+          "type": "gantry",
+          "name": "CV-02 · Verificação",
+          "x": 6.3,
+          "z": 7,
+          "rotation": 0,
+          "width": 1.35,
+          "depth": 1.6,
+          "height": 2.2,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "eea20892-29ee-439b-a0cc-22cffc9e625d",
+          "type": "sensor",
+          "name": "B-01 · Presença na recolha",
+          "x": 9.7,
+          "z": 7,
+          "rotation": 0,
+          "width": 1.1,
+          "depth": 1.6,
+          "height": 0.12,
+          "speed": 1,
+          "tag": "I0.2",
+          "active": false
+        },
+        {
+          "id": "3800f961-2501-4c7e-af66-807da776a392",
+          "type": "robot",
+          "name": "RB-01 · Paletizador",
+          "x": 10,
+          "z": 5,
+          "rotation": 0,
+          "width": 1.65,
+          "depth": 1.65,
+          "height": 3.8,
+          "speed": 0.8,
+          "tag": "Q0.1",
+          "active": false
+        },
+        {
+          "id": "4b5aa175-40a6-4931-b993-6c61a85a674e",
+          "type": "pallet",
+          "name": "PL-01 · Palete",
+          "x": 12.1,
+          "z": 5,
+          "rotation": 0,
+          "width": 1.6,
+          "depth": 1.6,
+          "height": 0.45,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "initialLoad": 5
+        },
+        {
+          "id": "e673aa82-dc9d-47a2-a8c4-6f5a4fd6b3c2",
+          "type": "conveyor",
+          "name": "TR-03 · Saída de paletes",
+          "x": 12.1,
+          "z": 5,
+          "rotation": 0,
+          "width": 2.8,
+          "depth": 1.8,
+          "height": 0.23,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "f2c4df02-0acc-4095-a8c3-b5e04d8300be",
+          "type": "fence",
+          "name": "Vedação de segurança 10",
+          "x": 7.9,
+          "z": 3.4,
+          "rotation": 0,
+          "width": 0.12,
+          "depth": 3.4,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "7804ba39-cf2c-4eeb-bc99-2f6fe249da6c",
+          "type": "fence",
+          "name": "Vedação de segurança 11",
+          "x": 10.2,
+          "z": 1.75,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 4.7,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "a3c3915f-170a-41e3-8b80-5f9ffe3b1285",
+          "type": "fence",
+          "name": "Vedação de segurança 12",
+          "x": 13.8,
+          "z": 3.7,
+          "rotation": 0,
+          "width": 0.12,
+          "depth": 4,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "2d5da1e6-7548-4568-960b-6f014583828a",
+          "type": "fence",
+          "name": "Vedação de segurança 13",
+          "x": 13.8,
+          "z": 6.6,
+          "rotation": 0,
+          "width": 0.12,
+          "depth": 1.7,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "b8e6dfed-2240-4567-bd64-9f7a6066a6fb",
+          "type": "source",
+          "name": "AL-02 · Linha auxiliar",
+          "x": 1.8,
+          "z": 3.2,
+          "rotation": 0,
+          "width": 1.2,
+          "depth": 1.2,
+          "height": 0.3,
+          "speed": 0.21,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "778a45c3-fe4e-405b-ac48-57bdc2c0c451",
+          "type": "conveyor",
+          "name": "TR-04 · Linha auxiliar",
+          "x": 4.25,
+          "z": 3.2,
+          "rotation": 0,
+          "width": 5.7,
+          "depth": 1.3,
+          "height": 0.65,
+          "speed": 1.55,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "000f70bc-2a0a-40a2-a517-5b15808fe6e5",
+          "type": "gantry",
+          "name": "CV-03 · Inspeção auxiliar",
+          "x": 3.3,
+          "z": 3.2,
+          "rotation": 0,
+          "width": 1.35,
+          "depth": 1.6,
+          "height": 2.2,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "8dfa0b0f-c849-4083-afc4-74398263fe03",
+          "type": "sink",
+          "name": "RC-02 · Recolha auxiliar",
+          "x": 7,
+          "z": 3.2,
+          "rotation": 0,
+          "width": 1.2,
+          "depth": 1.2,
+          "height": 0.3,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "28288418-42db-4003-96de-1aa4679fc9d0",
+          "type": "cabinet",
+          "name": "QE-02 · Quadro de linha",
+          "x": 2.2,
+          "z": 1.8,
+          "rotation": 0,
+          "width": 0.85,
+          "depth": 0.65,
+          "height": 1.9,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "5cc85fb2-6547-4f7e-b579-fdc02efec545",
+          "type": "crate",
+          "name": "Caixa de inspeção",
+          "x": 2.5,
+          "z": 3.2,
+          "rotation": 0,
+          "width": 0.65,
+          "depth": 0.65,
+          "height": 0.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "a616c30f-5ec1-4bd5-918c-c50eb4f59ee1",
+          "type": "crate",
+          "name": "Caixa de inspeção",
+          "x": 5.2,
+          "z": 3.2,
+          "rotation": 0,
+          "width": 0.65,
+          "depth": 0.65,
+          "height": 0.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "0a36613c-a84e-4176-b428-3c27423dc2e1",
+          "type": "cabinet",
+          "name": "QE-01 · Armário",
+          "x": 12.7,
+          "z": 2.8,
+          "rotation": 0,
+          "width": 0.85,
+          "depth": 0.65,
+          "height": 1.9,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "874fa380-4bf1-47e7-95d6-655cc22cb226",
+          "type": "lamp",
+          "name": "H-01 · Marcha",
+          "x": 8.7,
+          "z": 4.1,
+          "rotation": 0,
+          "width": 0.5,
+          "depth": 0.5,
+          "height": 1.7,
+          "speed": 1,
+          "tag": "Q0.1",
+          "active": false
+        },
+        {
+          "id": "aef646ad-c506-4dcb-a35a-c0a09460b59d",
+          "type": "lamp",
+          "name": "H-02 · Transporte",
+          "x": 3.2,
+          "z": 5.75,
+          "rotation": 0,
+          "width": 0.5,
+          "depth": 0.5,
+          "height": 1.7,
+          "speed": 1,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "fc0f6fee-671a-46e3-b84d-bded0ce8989f",
+          "type": "button",
+          "name": "S1 · Marcha",
+          "x": 2.2,
+          "z": 5.5,
+          "rotation": 0,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 1,
+          "speed": 1,
+          "tag": "I0.0",
+          "active": false
+        },
+        {
+          "id": "97721a09-ede6-4940-b375-e37f94a26737",
+          "type": "button",
+          "name": "S0 · Paragem",
+          "x": 3,
+          "z": 5.5,
+          "rotation": 0,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 1,
+          "speed": 1,
+          "tag": "I0.1",
+          "active": false
+        },
+        {
+          "id": "933d72e8-4288-48ea-bbf1-0378d03e9a93",
+          "type": "crate",
+          "name": "Caixa inicial",
+          "x": 2.4,
+          "z": 7,
+          "rotation": 0,
+          "width": 0.65,
+          "depth": 0.65,
+          "height": 0.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "eb04ecd6-96f3-4f98-82ed-aa4f6d94a33b",
+          "type": "crate",
+          "name": "Caixa inicial",
+          "x": 4.9,
+          "z": 7,
+          "rotation": 0,
+          "width": 0.65,
+          "depth": 0.65,
+          "height": 0.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "d59bfdda-dc8f-403f-8d21-ff159933d323",
+          "type": "crate",
+          "name": "Caixa inicial",
+          "x": 7.6,
+          "z": 7,
+          "rotation": 0,
+          "width": 0.65,
+          "depth": 0.65,
+          "height": 0.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "1c4e35c8-46cf-400d-bdd3-399fa7707541",
+          "type": "crate",
+          "name": "Caixa inicial",
+          "x": 9.65,
+          "z": 7,
+          "rotation": 0,
+          "width": 0.65,
+          "depth": 0.65,
+          "height": 0.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        }
+      ]
+    }
+  }
+}
