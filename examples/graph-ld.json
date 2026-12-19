@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "cac80d74-73c7-4564-9ec7-77745ad6fbfe",
+  "name": "Ladder gráfico",
+  "description": "Auto-retenção gráfica com contactos, alimentação e bobina.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:34:07.359Z",
+  "updatedAt": "2026-12-16T23:34:07.359Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD_GRAPH",
+      "networks": [],
+      "variables": [],
+      "st": "",
+      "steps": [],
+      "graphs": {
+        "LD_GRAPH": {
+          "nodes": [
+            {
+              "id": "1adb2e55-3264-4a93-b6a4-b4f737266012",
+              "type": "RAIL",
+              "label": "RAIL",
+              "x": 50,
+              "y": 110,
+              "address": "Q0.0",
+              "value": 1,
+              "operator": "GE",
+              "ref": "",
+              "preset": 1000,
+              "reset": ""
+            },
+            {
+              "id": "29b5802c-2bbe-4bb2-9e22-e2c464d26b7e",
+              "type": "NA",
+              "label": "NA",
+              "x": 250,
+              "y": 50,
+              "address": "I0.0",
+              "value": 1,
+              "operator": "GE",
+              "ref": "",
+              "preset": 1000,
+              "reset": ""
+            },
+            {
+              "id": "74f1c341-f664-4747-b335-ff2913807e67",
+              "type": "NA",
+              "label": "NA",
+              "x": 250,
+              "y": 210,
+              "address": "Q0.0",
+              "value": 1,
+              "operator": "GE",
+              "ref": "",
+              "preset": 1000,
+              "reset": ""
+            },
+            {
+              "id": "6e189bbb-20ed-43a6-9cd5-a623d3a906b3",
+              "type": "NF",
+              "label": "NF",
+              "x": 460,
+              "y": 110,
+              "address": "I0.1",
+              "value": 1,
+              "operator": "GE",
+              "ref": "",
+              "preset": 1000,
+              "reset": ""
+            },
+            {
+              "id": "f8cc8b37-3db1-4055-9409-1959686b9481",
+              "type": "COIL",
+              "label": "COIL",
+              "x": 670,
+              "y": 110,
+              "address": "Q0.0",
+              "value": 1,
+              "operator": "GE",
+              "ref": "",
+              "preset": 1000,
+              "reset": ""
+            }
+          ],
+          "links": [
+            {
+              "id": "d39d149f-1f44-4e73-b378-43a05e0f53d3",
+              "from": "1adb2e55-3264-4a93-b6a4-b4f737266012",
+              "to": "29b5802c-2bbe-4bb2-9e22-e2c464d26b7e",
+              "port": 0
+            },
+            {
+              "id": "151b7978-7bd9-4f1a-9e29-5eef2ac3a136",
+              "from": "1adb2e55-3264-4a93-b6a4-b4f737266012",
+              "to": "74f1c341-f664-4747-b335-ff2913807e67",
+              "port": 0
+            },
+            {
+              "id": "d2246a58-706f-457e-b430-54ee20483a36",
+              "from": "29b5802c-2bbe-4bb2-9e22-e2c464d26b7e",
+              "to": "6e189bbb-20ed-43a6-9cd5-a623d3a906b3",
+              "port": 0
+            },
+            {
+              "id": "2e777bde-237b-45ae-a383-f2c60c569a79",
+              "from": "74f1c341-f664-4747-b335-ff2913807e67",
+              "to": "6e189bbb-20ed-43a6-9cd5-a623d3a906b3",
+              "port": 0
+            },
+            {
+              "id": "b1500ee5-c1b6-49af-b8d0-4897f3987098",
+              "from": "6e189bbb-20ed-43a6-9cd5-a623d3a906b3",
+              "to": "f8cc8b37-3db1-4055-9409-1959686b9481",
+              "port": 0
+            }
+          ]
+        }
+      },
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "Q0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [
+        {
+          "id": "5a7c0963-9113-4de2-a38c-72b96dfee75d",
+          "type": "lamp",
+          "name": "Lâmpada",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": [
+        {
+          "id": "281ae90a-f7c9-4c17-972c-a7c0f0f2f5aa",
+          "equipmentId": "5a7c0963-9113-4de2-a38c-72b96dfee75d",
+          "address": "Q0.0"
+        }
+      ]
+    }
+  }
+}
