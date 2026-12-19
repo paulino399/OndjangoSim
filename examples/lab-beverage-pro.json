@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": 1,
+  "id": "ea965896-d0e2-4d1d-9a01-b3094e696b1b",
+  "name": "BV-411 · Fábrica integrada de bebidas · avançada",
+  "description": "Preparação em lotes, mistura, controlo de qualidade, lavadora de grades retornadas, linha de garrafas, rastreabilidade e armazém.",
+  "type": "plc",
+  "createdAt": "2026-12-18T14:54:23.862Z",
+  "updatedAt": "2026-12-18T14:54:23.862Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "e3c16afb-28cc-41f4-a586-84a6ffc3309d",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "9a7cf4c9-e66b-497a-a3d1-e4e665bb2fe1",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "f490880e-d108-4957-aa1b-7a96a412b211",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "49ff8169-c05d-41db-aa30-554e19469b95",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "61568ae0-9885-43b9-b7a5-292c3207f75e",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "2f297d58-d74d-4b28-a051-b8db7be5cea9",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "ac8df3c6-8ca9-49e8-964d-9dc4753f9683",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "f68a86c0-b0a1-4607-b4bd-72ff74a0f7cd",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "a48f588e-59aa-4a81-99fa-5f0cc1ae7748",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "18922d51-a2df-4f0d-b081-bef13d417dac",
+          "name": "Indexar quando estações prontas",
+          "branches": [
+            [
+              {
+                "id": "c0363d0e-4de7-43f1-b5aa-08a26b8ca401",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "cad0ab23-f934-4f29-a2c9-da6ed21f8685",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "a279b785-9897-4fc8-9c5e-d724dd13c6f4",
+          "name": "Preparar produto virtual",
+          "branches": [
+            [
+              {
+                "id": "2bd99c28-7ed2-4707-b30e-8f19f892a71e",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "3c96f255-fafd-48a2-8dfe-e4b5cdfd4049",
+                "type": "NO",
+                "address": "I0.6",
+                "value": 0
+              },
+              {
+                "id": "7d42face-cf55-4166-a34a-e6dcfe0b21ed",
+                "type": "NO",
+                "address": "I3.2",
+                "value": 0
+              },
+              {
+                "id": "ad7d6d62-7bca-4ff1-841e-9992374a1b04",
+                "type": "NO",
+                "address": "I4.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "c01cee6c-7f78-47c3-abad-fc4d90e9d368",
+          "name": "Desencaixotadora",
+          "branches": [
+            [
+              {
+                "id": "43afccc6-36db-43ad-8dc0-e3553abec325",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "e5c30881-80b0-45cb-818f-bcdbd608a21f",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "0c665278-6f8f-4a14-8e21-e6d0f1670cf2",
+                "type": "NC",
+                "address": "I2.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "8560f5eb-5175-49f4-9542-3a1aa1519807",
+          "name": "Lavadora",
+          "branches": [
+            [
+              {
+                "id": "d61ee724-27c1-4121-a959-fa7bd33b0771",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "52786570-e4ae-4e24-a96b-08beae3c50f8",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "ca95589b-0a5b-4115-84ed-d4b50defcb70",
+                "type": "NC",
+                "address": "I2.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "159fa341-f239-40c9-aea7-07f8f28677b4",
+          "name": "Inspetora de vazios",
+          "branches": [
+            [
+              {
+                "id": "6b455055-9251-4317-85ba-910fcde011be",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f50e7800-c22d-47aa-8d6d-16b127152e29",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "2471a2e8-082d-4e11-a4c3-7260cb9ba8eb",
+                "type": "NC",
+                "address": "I2.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "341f7877-3fd7-41d7-baf5-993146cb651a",
+          "name": "Enchedora",
+          "branches": [
+            [
+              {
+                "id": "a7e7729d-671d-422b-b15f-25b568d347b4",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "862774fd-d07c-4ef9-8c12-a52b13ec3cfc",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "4db7b3aa-f533-4e9c-b3da-e302ebfbd500",
+                "type": "NC",
+                "address": "I2.3",
+                "value": 0
+              },
+              {
+                "id": "67974fba-4701-4431-8b90-055053552902",
+                "type": "NO",
+                "address": "I3.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "22b49427-6a68-47ad-9253-084d5f99f0c3",
+          "name": "Capsuladora",
+          "branches": [
+            [
+              {
+                "id": "1ce0e7e8-e11f-47a8-8a3a-361be688dbf8",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "c19837f7-f48d-49db-ac22-06fa411900ec",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "54cdafaa-0633-4d80-956f-67a8aef2d21b",
+                "type": "NC",
+                "address": "I2.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.4",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "e7f55c17-5349-48ab-a74a-0329116ce2a7",
+          "name": "Rotuladora",
+          "branches": [
+            [
+              {
+                "id": "9f110a88-7214-4bda-9bf2-be9a45a4c689",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "9574fe9d-81dc-4d9c-8c6f-60d9f86d9ce3",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "ae156b45-b1b0-434d-82c6-576f0b4ceb2d",
+                "type": "NC",
+                "address": "I2.5",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.5",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "e3e2ca86-6ac5-4830-8ece-da58608d5db2",
+          "name": "Inspetora final",
+          "branches": [
+            [
+              {
+                "id": "46800544-17a7-442a-93c1-8b131a79f87d",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "fd931d59-dae9-4026-9136-1c991affcaed",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              },
+              {
+                "id": "a9547a1a-fe59-4f5d-a004-1209d6b6a9ce",
+                "type": "NC",
+                "address": "I2.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.6",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "c2c58ad9-be2d-4b4e-8e1f-1799d46d953c",
+          "name": "Encaixotadora",
+          "branches": [
+            [
+              {
+                "id": "5929d3b0-f28c-4647-8521-732b75630858",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "871b05e5-1118-4ecc-9cb6-9f8926f01bc4",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "ef5189ea-8653-4c1b-ae4c-4feac8e88ce0",
+                "type": "NC",
+                "address": "I2.7",
+                "value": 0
+              },
+              {
+                "id": "36f7d754-6eab-4b8c-9142-6ae36cd28411",
+                "type": "NO",
+                "address": "I3.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.7",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "f000e94b-17ce-4579-927d-fb88ce5e9de7",
+          "name": "Paletizar grades",
+          "branches": [
+            [
+              {
+                "id": "d1d1cb4a-5c7c-4c58-84b8-fe53d8c2f1aa",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "033c5c46-d491-4976-904c-84e778496db8",
+                "type": "NO",
+                "address": "I0.7",
+                "value": 0
+              },
+              {
+                "id": "8df5e272-8852-44a3-8097-d3859f45571d",
+                "type": "NO",
+                "address": "I5.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "c2fdd5c7-d7c3-4f7f-8d6a-55eea76b201d",
+          "name": "Lavar grade retornada",
+          "branches": [
+            [
+              {
+                "id": "84d77ea8-97d9-4b02-8e10-1ee385a7a24d",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "caa80d8a-dd5b-4583-979f-47b0899aecc7",
+                "type": "NO",
+                "address": "I4.0",
+                "value": 0
+              },
+              {
+                "id": "84e603d3-bf61-49f4-a0af-9f1b09648dd5",
+                "type": "NO",
+                "address": "I4.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "4227a2e2-2b12-4a41-a6c8-16d872930e09",
+          "name": "Misturar lote didático",
+          "branches": [
+            [
+              {
+                "id": "80294b29-ccf3-4d3c-88ef-84852b53b5ff",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "27a59e3f-c8ca-413f-a0de-031967eb3279",
+                "type": "NO",
+                "address": "I4.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "9501c0cb-93bf-4121-a1d9-fab359c767cc",
+          "name": "Inspecionar lote",
+          "branches": [
+            [
+              {
+                "id": "992a896f-8424-4547-93ed-8028fcf71840",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "02ec2aa8-a70e-4441-9094-da449c267a55",
+                "type": "NO",
+                "address": "I4.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "6d2e2dd1-17f8-4fde-95f3-526ef0634b7a",
+          "name": "Liberar lote conforme",
+          "branches": [
+            [
+              {
+                "id": "32603ac5-d52a-4bcd-9532-f8a01551c5e9",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "b86208da-11ee-402d-af7a-7c5e2b5c1008",
+                "type": "NO",
+                "address": "I4.5",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.4",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "3ac0b79c-1f64-4747-9011-812d66f6772f",
+          "name": "Descartar lote rejeitado",
+          "branches": [
+            [
+              {
+                "id": "c1f52550-918e-4566-9952-d835ea2157c1",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "78fc0860-c6d3-466c-85c9-3b37b8ea2cc6",
+                "type": "NO",
+                "address": "I4.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.5",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "89840579-6ffe-47ef-b0e1-468a2af8f3dd",
+          "name": "Expedir palete",
+          "branches": [
+            [
+              {
+                "id": "2060c4a4-8ecd-4076-90d0-397536e39661",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f5c3d722-17ce-44fb-a349-c360ace2b65e",
+                "type": "NO",
+                "address": "I4.7",
+                "value": 0
+              },
+              {
+                "id": "39484669-1fd0-4db3-8205-4342e3e591ae",
+                "type": "NO",
+                "address": "I5.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.6",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "c7fd6c16-1f79-4613-b2d6-b6fe48be0921",
+          "name": "Proteção simulada",
+          "branches": [
+            [
+              {
+                "id": "123ecdcd-53ae-4cdb-a647-48ae10153634",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "b3b098c1-f0d8-42df-bda3-169fb25b61b8",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Linha pronta para indexar",
+          "initial": false
+        },
+        {
+          "address": "I0.6",
+          "name": "Nível de produto baixo",
+          "initial": false
+        },
+        {
+          "address": "I0.7",
+          "name": "Grade pronta para paletizar",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Desencaixotadora · presença",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Lavadora · presença",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Inspetora de vazios · presença",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Enchedora · presença",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Capsuladora · presença",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Rotuladora · presença",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Inspetora final · presença",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Encaixotadora · presença",
+          "initial": false
+        },
+        {
+          "address": "I2.0",
+          "name": "Desencaixotadora · concluída",
+          "initial": false
+        },
+        {
+          "address": "I2.1",
+          "name": "Lavadora · concluída",
+          "initial": false
+        },
+        {
+          "address": "I2.2",
+          "name": "Inspetora de vazios · concluída",
+          "initial": false
+        },
+        {
+          "address": "I2.3",
+          "name": "Enchedora · concluída",
+          "initial": false
+        },
+        {
+          "address": "I2.4",
+          "name": "Capsuladora · concluída",
+          "initial": false
+        },
+        {
+          "address": "I2.5",
+          "name": "Rotuladora · concluída",
+          "initial": false
+        },
+        {
+          "address": "I2.6",
+          "name": "Inspetora final · concluída",
+          "initial": false
+        },
+        {
+          "address": "I2.7",
+          "name": "Encaixotadora · concluída",
+          "initial": false
+        },
+        {
+          "address": "I3.0",
+          "name": "Produto disponível",
+          "initial": false
+        },
+        {
+          "address": "I3.1",
+          "name": "Espaço para grade completa",
+          "initial": false
+        },
+        {
+          "address": "I3.2",
+          "name": "Preparação disponível",
+          "initial": false
+        },
+        {
+          "address": "I4.0",
+          "name": "Grades sujas disponíveis",
+          "initial": false
+        },
+        {
+          "address": "I4.1",
+          "name": "Espaço em grades limpas",
+          "initial": false
+        },
+        {
+          "address": "I4.2",
+          "name": "Lote em dosagem",
+          "initial": false
+        },
+        {
+          "address": "I4.3",
+          "name": "Lote em mistura",
+          "initial": false
+        },
+        {
+          "address": "I4.4",
+          "name": "Lote em controlo de qualidade",
+          "initial": false
+        },
+        {
+          "address": "I4.5",
+          "name": "Lote aprovado e espaço no depósito",
+          "initial": false
+        },
+        {
+          "address": "I4.6",
+          "name": "Lote rejeitado",
+          "initial": false
+        },
+        {
+          "address": "I4.7",
+          "name": "Palete pronta para expedição",
+          "initial": false
+        },
+        {
+          "address": "I5.0",
+          "name": "Destino de paletes disponível",
+          "initial": false
+        },
+        {
+          "address": "I5.1",
+          "name": "Espaço no armazém",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Esteira de indexação",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Preparação de produto",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Falha proteção",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Desencaixotadora",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Lavadora",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Inspetora de vazios",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Enchedora",
+          "initial": false
+        },
+        {
+          "address": "Q1.4",
+          "name": "Capsuladora",
+          "initial": false
+        },
+        {
+          "address": "Q1.5",
+          "name": "Rotuladora",
+          "initial": false
+        },
+        {
+          "address": "Q1.6",
+          "name": "Inspetora final",
+          "initial": false
+        },
+        {
+          "address": "Q1.7",
+          "name": "Encaixotadora",
+          "initial": false
+        },
+        {
+          "address": "Q2.0",
+          "name": "Paletizador de grades",
+          "initial": false
+        },
+        {
+          "address": "Q2.1",
+          "name": "Lavadora de grades",
+          "initial": false
+        },
+        {
+          "address": "Q2.2",
+          "name": "Agitador de lote",
+          "initial": false
+        },
+        {
+          "address": "Q2.3",
+          "name": "Inspeção do lote",
+          "initial": false
+        },
+        {
+          "address": "Q2.4",
+          "name": "Transferência de lote aprovado",
+          "initial": false
+        },
+        {
+          "address": "Q2.5",
+          "name": "Descarte de lote virtual",
+          "initial": false
+        },
+        {
+          "address": "Q2.6",
+          "name": "Expedição de paletes",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I0.6",
+        "I0.7",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "I2.0",
+        "I2.1",
+        "I2.2",
+        "I2.3",
+        "I2.4",
+        "I2.5",
+        "I2.6",
+        "I2.7",
+        "I3.0",
+        "I3.1",
+        "I3.2",
+        "I4.0",
+        "I4.1",
+        "I4.2",
+        "I4.3",
+        "I4.4",
+        "I4.5",
+        "I4.6",
+        "I4.7",
+        "I5.0",
+        "I5.1",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q1.0",
+        "Q1.1",
+        "Q1.2",
+        "Q1.3",
+        "Q1.4",
+        "Q1.5",
+        "Q1.6",
+        "Q1.7",
+        "Q2.0",
+        "Q2.1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-beverage-pro",
+      "mode": "reference",
+      "recipe": "coca-cola"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": []
+    }
+  }
+}
