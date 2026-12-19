@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "8558c9be-f657-4bab-9d0c-60d865604f3e",
+  "name": "Temporizador TON",
+  "description": "Ativa T0 após um segundo e comanda uma lâmpada.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:34:07.356Z",
+  "updatedAt": "2026-12-16T23:34:07.356Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "013f85f1-96b6-400a-aca2-bedd6fb359b3",
+          "name": "Atraso 1000 ms",
+          "branches": [
+            [
+              {
+                "id": "eb2f146d-0820-4a91-ae41-9d5e472aa8fe",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "8f1ad378-6311-469b-b0f3-c5264ee33392",
+          "name": "Sinalização",
+          "branches": [
+            [
+              {
+                "id": "46dabe42-2c17-4760-ab24-ec2fda34645b",
+                "type": "NO",
+                "address": "T0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Comando",
+          "initial": false
+        },
+        {
+          "address": "T0",
+          "name": "Tempo atingido",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Lâmpada",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": []
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [
+        {
+          "id": "03adc238-1262-4e2b-8e35-bd01fa2a7977",
+          "type": "button",
+          "name": "Comando",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "5b402d73-759d-41f7-b839-cbd791e93736",
+          "type": "lamp",
+          "name": "Lâmpada",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": [
+        {
+          "id": "abdc7d41-8e25-46eb-8c52-ba02ec6b0ccf",
+          "equipmentId": "03adc238-1262-4e2b-8e35-bd01fa2a7977",
+          "address": "I0.0"
+        },
+        {
+          "id": "111a3b99-6b25-4876-8444-79cd70112674",
+          "equipmentId": "5b402d73-759d-41f7-b839-cbd791e93736",
+          "address": "Q0.0"
+        }
+      ]
+    }
+  }
+}
