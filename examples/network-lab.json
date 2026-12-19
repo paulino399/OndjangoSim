@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "43e12e9e-1f18-4fa3-89de-31ebc07fccf1",
+  "name": "Laboratório de redes",
+  "description": "Cinco protocolos, leitura virtual, monitor de tráfego e falhas.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:52:20.580Z",
+  "updatedAt": "2026-12-16T23:52:20.580Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "ST",
+      "networks": [],
+      "variables": [],
+      "st": "Q0.0 := AI6 >= 40;",
+      "steps": [],
+      "watch": [
+        "AI6",
+        "Q0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "network": {
+      "enabled": true,
+      "localIP": "192.168.10.1",
+      "prefix": 24,
+      "nodes": [
+        {
+          "id": "6f204c04-89fd-48c0-b7ce-dd8ce6bfcc65",
+          "name": "Modbus TCP",
+          "protocol": "Modbus TCP",
+          "ip": "192.168.10.10",
+          "port": 502,
+          "unit": 1,
+          "register": 0,
+          "fc": 3,
+          "topic": "industriallab/value",
+          "nodeId": "ns=2;s=Value",
+          "serial": "RS485-1",
+          "baud": 9600,
+          "latency": 100,
+          "timeout": 1000,
+          "online": true,
+          "direction": "read",
+          "tag": "AI6",
+          "value": 42
+        },
+        {
+          "id": "178c3077-560c-41bd-92ed-0659ea574539",
+          "name": "Modbus RTU",
+          "protocol": "Modbus RTU",
+          "ip": "192.168.10.11",
+          "port": 9000,
+          "unit": 1,
+          "register": 0,
+          "fc": 3,
+          "topic": "industriallab/value",
+          "nodeId": "ns=2;s=Value",
+          "serial": "RS485-1",
+          "baud": 9600,
+          "latency": 100,
+          "timeout": 1000,
+          "online": true,
+          "direction": "publish",
+          "tag": "Q0.0",
+          "value": 42
+        },
+        {
+          "id": "59e9cdc0-f3a7-47f6-882c-c2858a642efc",
+          "name": "MQTT",
+          "protocol": "MQTT",
+          "ip": "192.168.10.12",
+          "port": 1883,
+          "unit": 1,
+          "register": 0,
+          "fc": 3,
+          "topic": "industriallab/value",
+          "nodeId": "ns=2;s=Value",
+          "serial": "RS485-1",
+          "baud": 9600,
+          "latency": 100,
+          "timeout": 1000,
+          "online": true,
+          "direction": "publish",
+          "tag": "Q0.0",
+          "value": 42
+        },
+        {
+          "id": "48892979-1140-4fbf-b829-83112d1b6c6f",
+          "name": "OPC UA",
+          "protocol": "OPC UA",
+          "ip": "192.168.10.13",
+          "port": 4840,
+          "unit": 1,
+          "register": 0,
+          "fc": 3,
+          "topic": "industriallab/value",
+          "nodeId": "ns=2;s=Value",
+          "serial": "RS485-1",
+          "baud": 9600,
+          "latency": 100,
+          "timeout": 1000,
+          "online": true,
+          "direction": "publish",
+          "tag": "Q0.0",
+          "value": 42
+        },
+        {
+          "id": "7d13a7d7-9e4d-4b74-93fe-e59dd70ff35d",
+          "name": "Ethernet TCP/IP",
+          "protocol": "Ethernet TCP/IP",
+          "ip": "192.168.10.14",
+          "port": 9000,
+          "unit": 1,
+          "register": 0,
+          "fc": 3,
+          "topic": "industriallab/value",
+          "nodeId": "ns=2;s=Value",
+          "serial": "RS485-1",
+          "baud": 9600,
+          "latency": 100,
+          "timeout": 1000,
+          "online": true,
+          "direction": "publish",
+          "tag": "Q0.0",
+          "value": 42
+        }
+      ]
+    }
+  }
+}
