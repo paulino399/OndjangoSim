@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "ad4d6434-0b4e-4de0-8bb9-98980621c5f9",
+  "name": "Cilindro eletropneumático",
+  "description": "Avanço e recuo, sensores de fim de curso e pressão analógica.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:34:07.359Z",
+  "updatedAt": "2026-12-16T23:34:07.359Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "82965581-5951-4481-84cf-5eff55486e3e",
+          "name": "Avanço",
+          "branches": [
+            [
+              {
+                "id": "925c5991-76db-430c-b2ee-4169ec4cf6ab",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "9a3f0a28-a796-4445-9150-a404e7abdd85",
+                "type": "NC",
+                "address": "I0.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "ba0fa913-0a41-4af6-8442-238b75552b8b",
+          "name": "Recuo",
+          "branches": [
+            [
+              {
+                "id": "067317d9-302d-42ef-ab98-41687c300bd7",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "d19cbbda-3988-4f91-a073-a39041ab5566",
+                "type": "NC",
+                "address": "I0.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Avançar",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Recuar",
+          "initial": false
+        },
+        {
+          "address": "I0.2",
+          "name": "Fim avanço",
+          "initial": false
+        },
+        {
+          "address": "I0.3",
+          "name": "Fim recuo",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Avanço",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Recuo",
+          "initial": false
+        },
+        {
+          "address": "AI0",
+          "name": "Pressão",
+          "initial": 0
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "Q0.0",
+        "Q0.1",
+        "I0.2",
+        "I0.3",
+        "AI0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "pneumatic": {
+      "enabled": true,
+      "pressure": 6,
+      "bore": 40,
+      "rod": 16,
+      "stroke": 200,
+      "flow": 15,
+      "load": 100,
+      "responseMs": 150,
+      "valve": "5/3",
+      "extend": "Q0.0",
+      "retract": "Q0.1",
+      "extendLimit": "I0.2",
+      "retractLimit": "I0.3",
+      "pressureInput": "AI0"
+    }
+  }
+}
