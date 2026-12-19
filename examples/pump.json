@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "id": "a5229efd-d409-4f21-a131-36df531ff2e3",
+  "name": "Depósito com bomba",
+  "description": "Controlo de nível baixo/alto com histerese, bomba e consumo.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:34:07.356Z",
+  "updatedAt": "2026-12-16T23:34:07.356Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "8844d63a-f6b9-40ca-b121-0e6cdf09ceee",
+          "name": "Histerese de nível",
+          "branches": [
+            [
+              {
+                "id": "ee82d5a6-2c9e-47d9-8f0e-7cec6d7c1bcf",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "4685faea-d017-47ec-8207-f6f5fb9bd07e",
+                "type": "NC",
+                "address": "I0.1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "d6238d78-b93d-4f07-9005-f88f1a1c772d",
+                "type": "NO",
+                "address": "Q0.0",
+                "value": 0
+              },
+              {
+                "id": "3612be2f-4f76-4970-9a24-d390dff6bd28",
+                "type": "NC",
+                "address": "I0.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Nível baixo",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Nível alto",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Bomba",
+          "initial": false
+        },
+        {
+          "address": "I0.2",
+          "name": "Nível analógico",
+          "initial": 0
+        }
+      ],
+      "st": "",
+      "steps": []
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [
+        {
+          "id": "18363ac8-443d-44ec-92a6-5f804335e427",
+          "type": "tank",
+          "name": "Depósito",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 2,
+          "initial": 20,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "0dd1db7f-911b-4f2f-8b83-2bd26ad1085f",
+          "type": "pump",
+          "name": "Bomba",
+          "source": "18363ac8-443d-44ec-92a6-5f804335e427",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 20,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "2c6146e9-f745-4da1-95ec-df18b566eea7",
+          "type": "sensor",
+          "name": "Nível baixo",
+          "source": "18363ac8-443d-44ec-92a6-5f804335e427",
+          "threshold": 25,
+          "mode": "below",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "5f713caa-037b-47c6-ab80-824bc51111b9",
+          "type": "sensor",
+          "name": "Nível alto",
+          "source": "18363ac8-443d-44ec-92a6-5f804335e427",
+          "threshold": 80,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "4528d0ee-2bd0-41dd-a9bb-ddc6dda47569",
+          "type": "level",
+          "name": "Nível (%)",
+          "source": "18363ac8-443d-44ec-92a6-5f804335e427",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": [
+        {
+          "id": "b27be2b9-9e64-4b8d-ae67-b7808ab22a62",
+          "equipmentId": "0dd1db7f-911b-4f2f-8b83-2bd26ad1085f",
+          "address": "Q0.0"
+        },
+        {
+          "id": "72e83323-ef5f-4470-9b50-bb5cc55d7880",
+          "equipmentId": "2c6146e9-f745-4da1-95ec-df18b566eea7",
+          "address": "I0.0"
+        },
+        {
+          "id": "d4d8ee21-8bac-42b0-adaf-d0824c62ed04",
+          "equipmentId": "5f713caa-037b-47c6-ab80-824bc51111b9",
+          "address": "I0.1"
+        },
+        {
+          "id": "e2fa0c59-fe86-462b-a102-e0de7c0648b7",
+          "equipmentId": "4528d0ee-2bd0-41dd-a9bb-ddc6dda47569",
+          "address": "I0.2"
+        }
+      ]
+    }
+  }
+}
