@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "id": "bf19571d-be21-4fe4-a2bf-ce716dda184c",
+  "name": "FL-301 · Linha de enchimento de garrafas",
+  "description": "Demonstração de enchimento temporizado com cinco redes Ladder.",
+  "type": "plc",
+  "createdAt": "2026-12-18T12:48:25.853Z",
+  "updatedAt": "2026-12-18T12:48:25.853Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "9974ebeb-2cb6-4dd5-ac16-a61afc7378de",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "c81bce4d-1ced-4c0e-abf5-5d082ddca8c0",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "a4664cc9-c045-4698-8c41-a6e9db86f3eb",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "a884be07-ca1f-472b-b4b8-c61621ea6bdd",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "7c516fea-7c26-4122-9d48-7756fb8054b5",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "df9a9745-3c0d-4442-8bd4-05e6ea96af7b",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "86c550b8-e60e-4c96-b288-caf96b2f3246",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "25e96287-cb0f-42b4-aed5-21f05fec89e8",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "6781f1a9-fa9a-4c39-abaa-0853b3a7f274",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "73bd0610-ac8c-4abb-a014-ea13d4886202",
+          "name": "Tempo de enchimento",
+          "branches": [
+            [
+              {
+                "id": "53dbf797-3368-46bc-a924-1b1526d53023",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "b20cb077-fac0-47ed-8f76-2ca5119b1bc4",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T1",
+            "preset": 3000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "fde6954a-b644-440e-9c2e-f72bba77c297",
+          "name": "Abrir válvula",
+          "branches": [
+            [
+              {
+                "id": "ef72454f-ccd4-4488-a9a7-3424402d0ff3",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "cb9a69ec-1166-449f-81eb-73476765c4d5",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "a583b380-dcd8-470f-b07c-10d165a0b971",
+                "type": "NC",
+                "address": "T1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "c2e340ed-596c-4f42-9b32-71194c0453ed",
+          "name": "Transportar garrafas",
+          "branches": [
+            [
+              {
+                "id": "8326d219-f9f2-4734-934e-e965b1afcec7",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f1de0886-dab3-48e9-a692-4938fb365b0f",
+                "type": "NC",
+                "address": "I0.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "e4f90b50-81cc-43ea-a243-180ec5e534c5",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "07966d06-4c61-4024-8b51-4b4aa0a122f1",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "3d5176e2-0208-4dc3-8a05-849a11d1864c",
+          "name": "Falha de proteção",
+          "branches": [
+            [
+              {
+                "id": "015780d6-e2af-461c-b11c-76b92e28e88e",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "a6d8d2f6-c89f-48eb-ac97-f5a91259c34d",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.4",
+          "name": "B1 · Garrafa presente",
+          "initial": false
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM1 · Transportador",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "YV1 · Válvula de enchimento",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "H2 · Falha",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Sistema em marcha",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Enchimento concluído",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.4",
+        "I0.5",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "M0.0",
+        "T1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-filling",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": []
+    }
+  }
+}
