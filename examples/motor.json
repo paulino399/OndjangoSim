@@ -1,0 +1,798 @@
+{
+  "schemaVersion": 1,
+  "id": "85b8d8b0-5714-4401-8dcc-29beb82e24d6",
+  "name": "Motor — arranque e paragem",
+  "description": "Comando 24 V CC ideal, Ladder com auto-retenção, emergência simulada, motor e sinalização.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:34:07.344Z",
+  "updatedAt": "2026-12-16T23:34:07.344Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [
+          {
+            "id": "bed50496-07f4-4e5e-b78e-eacc05efffab",
+            "ref": "PS",
+            "label": "PS1",
+            "x": 100,
+            "y": 200,
+            "rotation": 0,
+            "closed": false,
+            "params": {}
+          },
+          {
+            "id": "602c5b8b-db8d-4e3f-85ca-4dc93c5fb540",
+            "ref": "NC",
+            "label": "S0",
+            "x": 300,
+            "y": 120,
+            "rotation": 0,
+            "closed": false,
+            "params": {}
+          },
+          {
+            "id": "86d3b18b-e887-4d05-9c30-b1ad458c0bb6",
+            "ref": "SB",
+            "label": "S1",
+            "x": 500,
+            "y": 120,
+            "rotation": 0,
+            "closed": false,
+            "params": {}
+          },
+          {
+            "id": "d3773c41-8554-4d64-804b-5d6ee1d24b2d",
+            "ref": "AUX",
+            "label": "K1-AUX",
+            "x": 500,
+            "y": 260,
+            "rotation": 0,
+            "closed": false,
+            "params": {
+              "linkedTo": "97984bdc-b928-4d0e-9a21-cd8a6e88e971"
+            }
+          },
+          {
+            "id": "97984bdc-b928-4d0e-9a21-cd8a6e88e971",
+            "ref": "KM",
+            "label": "K1",
+            "x": 720,
+            "y": 120,
+            "rotation": 0,
+            "closed": false,
+            "params": {}
+          }
+        ],
+        "connections": [
+          {
+            "id": "5b65fd73-33a0-43a1-bc37-69cc17c5d823",
+            "a": {
+              "component": "bed50496-07f4-4e5e-b78e-eacc05efffab",
+              "terminal": "+"
+            },
+            "b": {
+              "component": "602c5b8b-db8d-4e3f-85ca-4dc93c5fb540",
+              "terminal": "21"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "10515768-861f-4fda-b3ad-62b2f949ba24",
+            "a": {
+              "component": "602c5b8b-db8d-4e3f-85ca-4dc93c5fb540",
+              "terminal": "22"
+            },
+            "b": {
+              "component": "86d3b18b-e887-4d05-9c30-b1ad458c0bb6",
+              "terminal": "13"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "47215b5f-e8a2-4215-80b1-6d67c5ba669d",
+            "a": {
+              "component": "602c5b8b-db8d-4e3f-85ca-4dc93c5fb540",
+              "terminal": "22"
+            },
+            "b": {
+              "component": "d3773c41-8554-4d64-804b-5d6ee1d24b2d",
+              "terminal": "13"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "ee8c9dca-a9e2-452a-a6b8-b7115325e767",
+            "a": {
+              "component": "86d3b18b-e887-4d05-9c30-b1ad458c0bb6",
+              "terminal": "14"
+            },
+            "b": {
+              "component": "97984bdc-b928-4d0e-9a21-cd8a6e88e971",
+              "terminal": "A1"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "f9c264f4-348d-4954-8d61-790f15397f38",
+            "a": {
+              "component": "d3773c41-8554-4d64-804b-5d6ee1d24b2d",
+              "terminal": "14"
+            },
+            "b": {
+              "component": "97984bdc-b928-4d0e-9a21-cd8a6e88e971",
+              "terminal": "A1"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "c40120f5-c968-405c-b5c3-e0157c902e8d",
+            "a": {
+              "component": "97984bdc-b928-4d0e-9a21-cd8a6e88e971",
+              "terminal": "A2"
+            },
+            "b": {
+              "component": "bed50496-07f4-4e5e-b78e-eacc05efffab",
+              "terminal": "−"
+            },
+            "color": "normal"
+          }
+        ]
+      },
+      "power": {
+        "components": [
+          {
+            "id": "0c991b0e-45ce-4b99-b341-409edd288615",
+            "ref": "G3",
+            "label": "G31",
+            "x": 100,
+            "y": 180,
+            "rotation": 0,
+            "closed": false,
+            "params": {}
+          },
+          {
+            "id": "ff61f1a6-5530-4ac4-ae74-07c5e873d7b1",
+            "ref": "MP",
+            "label": "MP1",
+            "x": 300,
+            "y": 180,
+            "rotation": 0,
+            "closed": true,
+            "params": {}
+          },
+          {
+            "id": "594f502e-eb34-4860-ba0c-5ee80c4058bc",
+            "ref": "KM",
+            "label": "KM1",
+            "x": 500,
+            "y": 180,
+            "rotation": 0,
+            "closed": false,
+            "params": {}
+          },
+          {
+            "id": "e5613ee4-e55a-44f2-a51a-8f6b052f020f",
+            "ref": "M3",
+            "label": "M31",
+            "x": 720,
+            "y": 180,
+            "rotation": 0,
+            "closed": false,
+            "params": {}
+          }
+        ],
+        "connections": [
+          {
+            "id": "6db322a1-ecfd-48bf-9648-2ae676c272fe",
+            "a": {
+              "component": "0c991b0e-45ce-4b99-b341-409edd288615",
+              "terminal": "L1"
+            },
+            "b": {
+              "component": "ff61f1a6-5530-4ac4-ae74-07c5e873d7b1",
+              "terminal": "L1"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "5182f1a9-8435-4005-a27d-a18891a778fc",
+            "a": {
+              "component": "ff61f1a6-5530-4ac4-ae74-07c5e873d7b1",
+              "terminal": "T1"
+            },
+            "b": {
+              "component": "594f502e-eb34-4860-ba0c-5ee80c4058bc",
+              "terminal": "L1"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "af8e2654-cdde-480b-b8d0-98b209e063cc",
+            "a": {
+              "component": "594f502e-eb34-4860-ba0c-5ee80c4058bc",
+              "terminal": "T1"
+            },
+            "b": {
+              "component": "e5613ee4-e55a-44f2-a51a-8f6b052f020f",
+              "terminal": "U1"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "d5d8d929-fb68-4035-9c51-871c21e09869",
+            "a": {
+              "component": "0c991b0e-45ce-4b99-b341-409edd288615",
+              "terminal": "L2"
+            },
+            "b": {
+              "component": "ff61f1a6-5530-4ac4-ae74-07c5e873d7b1",
+              "terminal": "L2"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "54dab63d-9241-4f0f-8180-a83cc5de24b9",
+            "a": {
+              "component": "ff61f1a6-5530-4ac4-ae74-07c5e873d7b1",
+              "terminal": "T2"
+            },
+            "b": {
+              "component": "594f502e-eb34-4860-ba0c-5ee80c4058bc",
+              "terminal": "L2"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "884cf112-9217-4f55-a48e-b76e6944d321",
+            "a": {
+              "component": "594f502e-eb34-4860-ba0c-5ee80c4058bc",
+              "terminal": "T2"
+            },
+            "b": {
+              "component": "e5613ee4-e55a-44f2-a51a-8f6b052f020f",
+              "terminal": "V1"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "0e08a729-be59-4b46-bc0e-068cf17d6fc7",
+            "a": {
+              "component": "0c991b0e-45ce-4b99-b341-409edd288615",
+              "terminal": "L3"
+            },
+            "b": {
+              "component": "ff61f1a6-5530-4ac4-ae74-07c5e873d7b1",
+              "terminal": "L3"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "193ee5f9-3384-4d24-a2f7-001e63ecc4e4",
+            "a": {
+              "component": "ff61f1a6-5530-4ac4-ae74-07c5e873d7b1",
+              "terminal": "T3"
+            },
+            "b": {
+              "component": "594f502e-eb34-4860-ba0c-5ee80c4058bc",
+              "terminal": "L3"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "36d4a3b8-f4b0-456a-8f62-55c68ba87c1c",
+            "a": {
+              "component": "594f502e-eb34-4860-ba0c-5ee80c4058bc",
+              "terminal": "T3"
+            },
+            "b": {
+              "component": "e5613ee4-e55a-44f2-a51a-8f6b052f020f",
+              "terminal": "W1"
+            },
+            "color": "normal"
+          }
+        ]
+      },
+      "analysis": {
+        "mode": "AC",
+        "frequency": 50,
+        "nodes": [
+          "0",
+          "A",
+          "B",
+          "C",
+          "U",
+          "V",
+          "W"
+        ],
+        "elements": [
+          {
+            "id": "6249636f-3348-414b-8677-dae9d63cd0ec",
+            "type": "V",
+            "name": "G1",
+            "a": "A",
+            "b": "0",
+            "c": "0",
+            "d": "0",
+            "value": 230,
+            "phase": 0,
+            "resistance": 0.01,
+            "ratio": 2,
+            "baseHz": 50,
+            "closed": true,
+            "control": "",
+            "limit": 10
+          },
+          {
+            "id": "a25b8512-c9fc-4597-9ed9-da743b9a5674",
+            "type": "V",
+            "name": "G2",
+            "a": "B",
+            "b": "0",
+            "c": "0",
+            "d": "0",
+            "value": 230,
+            "phase": -120,
+            "resistance": 0.01,
+            "ratio": 2,
+            "baseHz": 50,
+            "closed": true,
+            "control": "",
+            "limit": 10
+          },
+          {
+            "id": "89769a06-1352-494f-921c-6bb13ece5734",
+            "type": "V",
+            "name": "G3",
+            "a": "C",
+            "b": "0",
+            "c": "0",
+            "d": "0",
+            "value": 230,
+            "phase": 120,
+            "resistance": 0.01,
+            "ratio": 2,
+            "baseHz": 50,
+            "closed": true,
+            "control": "",
+            "limit": 10
+          },
+          {
+            "id": "32ce19b5-0daf-4472-87ea-5ab14f255ed4",
+            "type": "SW",
+            "name": "K1",
+            "a": "A",
+            "b": "U",
+            "c": "0",
+            "d": "0",
+            "value": 1,
+            "phase": 0,
+            "resistance": 0.05,
+            "ratio": 2,
+            "baseHz": 50,
+            "closed": true,
+            "control": "Q0.0",
+            "limit": 10
+          },
+          {
+            "id": "d0a25456-2a8f-4611-af7e-bb2ef116e48a",
+            "type": "SW",
+            "name": "K2",
+            "a": "B",
+            "b": "V",
+            "c": "0",
+            "d": "0",
+            "value": 1,
+            "phase": 0,
+            "resistance": 0.05,
+            "ratio": 2,
+            "baseHz": 50,
+            "closed": true,
+            "control": "Q0.0",
+            "limit": 10
+          },
+          {
+            "id": "72357ced-f311-409d-a675-86c66aaffb60",
+            "type": "SW",
+            "name": "K3",
+            "a": "C",
+            "b": "W",
+            "c": "0",
+            "d": "0",
+            "value": 1,
+            "phase": 0,
+            "resistance": 0.05,
+            "ratio": 2,
+            "baseHz": 50,
+            "closed": true,
+            "control": "Q0.0",
+            "limit": 10
+          },
+          {
+            "id": "a621ef67-8864-4f1b-96d6-74a9e5050c12",
+            "type": "RL",
+            "name": "M1",
+            "a": "U",
+            "b": "0",
+            "c": "0",
+            "d": "0",
+            "value": 0.12,
+            "phase": 0,
+            "resistance": 30,
+            "ratio": 2,
+            "baseHz": 50,
+            "closed": true,
+            "control": "",
+            "limit": 10
+          },
+          {
+            "id": "18723b7e-0594-4bbb-a136-0f084d754eb4",
+            "type": "RL",
+            "name": "M2",
+            "a": "V",
+            "b": "0",
+            "c": "0",
+            "d": "0",
+            "value": 0.12,
+            "phase": 0,
+            "resistance": 30,
+            "ratio": 2,
+            "baseHz": 50,
+            "closed": true,
+            "control": "",
+            "limit": 10
+          },
+          {
+            "id": "c9f701cc-3c29-4ced-9311-e33649d5ecba",
+            "type": "RL",
+            "name": "M3",
+            "a": "W",
+            "b": "0",
+            "c": "0",
+            "d": "0",
+            "value": 0.12,
+            "phase": 0,
+            "resistance": 30,
+            "ratio": 2,
+            "baseHz": 50,
+            "closed": true,
+            "control": "",
+            "limit": 10
+          }
+        ],
+        "probeA": "U",
+        "probeB": "0",
+        "probeElement": "c9f701cc-3c29-4ced-9311-e33649d5ecba",
+        "interlocks": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "9df1851d-4200-4103-aa69-6b6812694d0a",
+          "name": "Auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "85e51eea-800c-44d2-b0b6-6a67f490611c",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "520558ec-f819-4b33-8f4e-a21f82400ba6",
+                "type": "NC",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "7d702dd6-30a8-4dfe-b599-ce90c002b02d",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "e7e44313-1dd8-4304-986f-3ede60ee52b0",
+                "type": "NO",
+                "address": "Q0.0",
+                "value": 0
+              },
+              {
+                "id": "bcd06728-90e8-4904-84f6-e086dc1f07b7",
+                "type": "NC",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "1c45c7cf-b760-420f-8e22-004518cec6ab",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "493e3412-0255-4032-8b15-937952df82e4",
+          "name": "Sinalização",
+          "branches": [
+            [
+              {
+                "id": "4a22bf11-dfb1-4caa-9a01-8ba2f43c28fa",
+                "type": "NO",
+                "address": "Q0.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Marcha",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Paragem",
+          "initial": false
+        },
+        {
+          "address": "I0.2",
+          "name": "Emergência",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Motor",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Lâmpada",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": []
+    },
+    "assembly": {
+      "cabinet": {
+        "width": 600,
+        "height": 800,
+        "depth": 220
+      },
+      "rails": [
+        {
+          "id": "ee158f19-c033-48e6-a57d-33ed53e3e7b2",
+          "x": 40,
+          "y": 160,
+          "width": 520
+        },
+        {
+          "id": "56eb98e4-cc02-408b-9963-416cdd7135a2",
+          "x": 40,
+          "y": 360,
+          "width": 520
+        }
+      ],
+      "components": [
+        {
+          "id": "dc64d227-1e27-4c7f-b059-d771b9fd9393",
+          "ref": "QF",
+          "label": "QF-1",
+          "railId": "ee158f19-c033-48e6-a57d-33ed53e3e7b2",
+          "x": 40,
+          "y": 117.5,
+          "width": 36,
+          "height": 85,
+          "depth": 60
+        },
+        {
+          "id": "896a29f7-9c2f-4841-a369-5349f201627c",
+          "ref": "PS",
+          "label": "PS-2",
+          "railId": "ee158f19-c033-48e6-a57d-33ed53e3e7b2",
+          "x": 79,
+          "y": 105,
+          "width": 90,
+          "height": 110,
+          "depth": 60
+        },
+        {
+          "id": "8e5c3c20-bcac-4191-900a-f8ceb834afd9",
+          "ref": "CPU",
+          "label": "CPU-3",
+          "railId": "ee158f19-c033-48e6-a57d-33ed53e3e7b2",
+          "x": 172,
+          "y": 110,
+          "width": 72,
+          "height": 100,
+          "depth": 60
+        },
+        {
+          "id": "5299743b-1b48-49c5-9b42-11262f1f78b4",
+          "ref": "DI",
+          "label": "DI-4",
+          "railId": "ee158f19-c033-48e6-a57d-33ed53e3e7b2",
+          "x": 247,
+          "y": 110,
+          "width": 72,
+          "height": 100,
+          "depth": 60
+        },
+        {
+          "id": "3ce768e9-c96f-4d7d-8b30-1d0f8446b8e0",
+          "ref": "DO",
+          "label": "DO-5",
+          "railId": "ee158f19-c033-48e6-a57d-33ed53e3e7b2",
+          "x": 322,
+          "y": 110,
+          "width": 72,
+          "height": 100,
+          "depth": 60
+        },
+        {
+          "id": "5968ccf2-829f-4cd4-95ca-c5d1936a2ad3",
+          "ref": "KM",
+          "label": "KM-6",
+          "railId": "56eb98e4-cc02-408b-9963-416cdd7135a2",
+          "x": 40,
+          "y": 315,
+          "width": 50,
+          "height": 90,
+          "depth": 60
+        },
+        {
+          "id": "c0c8a0ff-4c27-4391-8764-da780964df3a",
+          "ref": "FR",
+          "label": "FR-7",
+          "railId": "56eb98e4-cc02-408b-9963-416cdd7135a2",
+          "x": 93,
+          "y": 315,
+          "width": 50,
+          "height": 90,
+          "depth": 60
+        },
+        {
+          "id": "025ee509-a0f0-4be1-90c5-3ff4630a8cb9",
+          "ref": "N",
+          "label": "N-8",
+          "railId": "56eb98e4-cc02-408b-9963-416cdd7135a2",
+          "x": 146,
+          "y": 327.5,
+          "width": 15,
+          "height": 65,
+          "depth": 60
+        },
+        {
+          "id": "9d2a8fe6-9c03-4bcb-a021-1c9573925e4f",
+          "ref": "PE",
+          "label": "PE-9",
+          "railId": "56eb98e4-cc02-408b-9963-416cdd7135a2",
+          "x": 164,
+          "y": 327.5,
+          "width": 15,
+          "height": 65,
+          "depth": 60
+        }
+      ],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [
+        {
+          "id": "017e7a67-7ef3-46c1-a3f5-42fb1c04016e",
+          "type": "button",
+          "name": "Marcha",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "a75ce3b7-8a64-4943-bcd2-a5153bad1c00",
+          "type": "button",
+          "name": "Paragem",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "a4ed337e-fc2e-403d-b716-79f4c9144d20",
+          "type": "emergency",
+          "name": "Emergência",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "52f69de7-4fb6-47bc-8d84-cf442cda4329",
+          "type": "motor",
+          "name": "Motor M1",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 65,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "52985e4f-a100-4775-8b24-06b52662c8ae",
+          "type": "lamp",
+          "name": "Lâmpada H1",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": [
+        {
+          "id": "7fa3dca2-bcd1-4403-a456-5c4ee7cd5650",
+          "equipmentId": "017e7a67-7ef3-46c1-a3f5-42fb1c04016e",
+          "address": "I0.0"
+        },
+        {
+          "id": "303326f2-3b8f-4336-a381-7079405336fc",
+          "equipmentId": "a75ce3b7-8a64-4943-bcd2-a5153bad1c00",
+          "address": "I0.1"
+        },
+        {
+          "id": "eda86cd0-d0b6-48c2-9128-7100f28c665f",
+          "equipmentId": "a4ed337e-fc2e-403d-b716-79f4c9144d20",
+          "address": "I0.2"
+        },
+        {
+          "id": "8cb9b786-d363-4882-b897-f891776e4af9",
+          "equipmentId": "52f69de7-4fb6-47bc-8d84-cf442cda4329",
+          "address": "Q0.0"
+        },
+        {
+          "id": "0112835b-6a3c-4828-b601-b35f896732fe",
+          "equipmentId": "52985e4f-a100-4775-8b24-06b52662c8ae",
+          "address": "Q0.1"
+        }
+      ]
+    }
+  }
+}
