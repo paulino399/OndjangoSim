@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "3e276c2d-23f4-4c29-86fb-d5fc8594fa44",
+  "name": "Esquema ligado ao PLC",
+  "description": "Botão elétrico virtual comanda uma saída e um atuador.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:34:07.362Z",
+  "updatedAt": "2026-12-16T23:34:07.362Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [
+          {
+            "id": "79b6e9ca-bf3a-447c-97ac-5492a959274c",
+            "ref": "PS",
+            "label": "PS1",
+            "x": 100,
+            "y": 200,
+            "rotation": 0,
+            "closed": false,
+            "params": {}
+          },
+          {
+            "id": "64c29df8-c726-4869-85e6-6c0367ea53f9",
+            "ref": "SB",
+            "label": "S1",
+            "x": 340,
+            "y": 120,
+            "rotation": 0,
+            "closed": false,
+            "params": {}
+          },
+          {
+            "id": "ca03f698-b20a-43e6-bc70-db80ba65725c",
+            "ref": "KM",
+            "label": "K1",
+            "x": 580,
+            "y": 120,
+            "rotation": 0,
+            "closed": false,
+            "params": {}
+          }
+        ],
+        "connections": [
+          {
+            "id": "8c1c7bc4-afbe-46bd-9c96-0c58ca9394e5",
+            "a": {
+              "component": "79b6e9ca-bf3a-447c-97ac-5492a959274c",
+              "terminal": "+"
+            },
+            "b": {
+              "component": "64c29df8-c726-4869-85e6-6c0367ea53f9",
+              "terminal": "13"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "15c32d1a-98b1-4d64-acd9-2e267ecd7032",
+            "a": {
+              "component": "64c29df8-c726-4869-85e6-6c0367ea53f9",
+              "terminal": "14"
+            },
+            "b": {
+              "component": "ca03f698-b20a-43e6-bc70-db80ba65725c",
+              "terminal": "A1"
+            },
+            "color": "normal"
+          },
+          {
+            "id": "510f795b-292a-431b-bc4c-0ea2d4db03a0",
+            "a": {
+              "component": "ca03f698-b20a-43e6-bc70-db80ba65725c",
+              "terminal": "A2"
+            },
+            "b": {
+              "component": "79b6e9ca-bf3a-447c-97ac-5492a959274c",
+              "terminal": "−"
+            },
+            "color": "normal"
+          }
+        ]
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "a48a4eb9-dab0-491e-a385-dd736f5cffe3",
+          "name": "Ligação",
+          "branches": [
+            [
+              {
+                "id": "504698a1-0887-48b5-9e7c-73665ee87eec",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "65cc515e-ebdb-4615-9fb4-275233b5c0be",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Botão",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Bobina",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Atuador",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "Q0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": {
+        "width": 600,
+        "height": 800,
+        "depth": 220
+      },
+      "rails": [
+        {
+          "id": "341685fe-8eab-445f-8951-1c4a79ad8644",
+          "x": 40,
+          "y": 160,
+          "width": 520
+        }
+      ],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [
+        {
+          "id": "5c612ba5-2470-4a10-a2aa-1fcab2f9142c",
+          "type": "lamp",
+          "name": "Atuador",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": [
+        {
+          "id": "a06d6abb-620f-49be-bca1-c030330772de",
+          "equipmentId": "5c612ba5-2470-4a10-a2aa-1fcab2f9142c",
+          "address": "Q0.0"
+        }
+      ]
+    },
+    "integration": {
+      "links": [
+        {
+          "id": "9ebac08d-f8ab-4d2b-b56b-2e4a6e33182a",
+          "componentId": "64c29df8-c726-4869-85e6-6c0367ea53f9",
+          "address": "I0.0",
+          "direction": "input",
+          "signal": "contact",
+          "kind": "control"
+        },
+        {
+          "id": "5453d115-f88c-4909-9066-8552158dc4b2",
+          "componentId": "ca03f698-b20a-43e6-bc70-db80ba65725c",
+          "address": "I0.1",
+          "direction": "input",
+          "signal": "energized",
+          "kind": "control"
+        }
+      ]
+    }
+  }
+}
