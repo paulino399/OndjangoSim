@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 1,
+  "id": "f7cb2558-88e7-4309-bb58-494f99e2f8d9",
+  "name": "DS-511 · Terminal de diesel · controlo avançado",
+  "description": "Carga, filtro virtual com saturação, centrifugadora, quarentena, análise de lote, separação conforme/não conforme e expedição.",
+  "type": "plc",
+  "createdAt": "2026-12-18T14:54:23.869Z",
+  "updatedAt": "2026-12-18T14:54:23.869Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "1025e757-d700-4720-9fdb-cadd43759d34",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "98788ba4-7ca3-46b1-bd85-ad0fda42dc43",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "17ae6240-9f40-4adb-85c6-36bae45ed824",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "1156bece-dde6-4b24-b525-a5ee5c721daa",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "1d7ca89c-429b-4007-b32e-168b23fca551",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "ab04fbd0-8bd6-4522-a926-e4f70f1fb3a1",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "4b46d87f-e426-4d47-b007-8a38f33de4b6",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "7e01692b-d3cb-4ec4-acde-6773aa3e2a29",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "e9df0e67-bb5b-413f-a899-ed0198e5f0d7",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "0bd985a6-ecc1-47b3-9a68-1e529ce51f80",
+          "name": "Bomba de receção",
+          "branches": [
+            [
+              {
+                "id": "1f31b699-4efb-4ad3-bca6-0555a6a68c96",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "c20d1248-fc7d-4885-b1d8-62cb01bd0f9a",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "4a0c4c01-6664-4882-a8f4-86c85c10ed00",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "b2379518-7886-4541-933d-f5bc251970a0",
+                "type": "NO",
+                "address": "I0.6",
+                "value": 0
+              },
+              {
+                "id": "14389eb2-3aeb-420e-acbf-e11add754800",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "94ca0562-9ca7-43c3-9017-2b726bd84839",
+          "name": "Válvula de carga",
+          "branches": [
+            [
+              {
+                "id": "09366f73-54a6-4a2a-b467-b09a363d9f07",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "b6bfcc12-c663-43a1-afce-7b10146556da",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "ccecf109-0a46-4054-9e59-da4bb15fb90c",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "61c887ae-9c98-4664-b8c6-d8e85cb478fd",
+                "type": "NO",
+                "address": "I0.6",
+                "value": 0
+              },
+              {
+                "id": "c7fb7f93-8359-49c8-a4b2-7a62d1c801a6",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "66796e86-8075-4240-a889-22944c9dc230",
+          "name": "Arranque centrifugadora",
+          "branches": [
+            [
+              {
+                "id": "513d3f5c-5b41-4541-971e-ad079bb47077",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "e2ffc30c-8dbc-49f7-9837-73e47d27d14a",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "b1c212d4-f545-41ad-898a-7351ed04eed4",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "166de174-2d24-4b0b-8333-202a130ea169",
+                "type": "NO",
+                "address": "I2.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "d98fc78a-46cf-4832-9cf6-7714d9c52055",
+          "name": "Bomba de transferência",
+          "branches": [
+            [
+              {
+                "id": "21e93802-c05d-4bea-a46d-563d1b545202",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "27acc354-dd2c-4e51-b401-799291c08a37",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "dcac135f-76d0-4690-b312-45ade99b3700",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "92d1a23a-773c-4d28-bc29-478e46d9ebcb",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "7f59264d-2b19-4a22-9278-c0cf2a7938b8",
+                "type": "NO",
+                "address": "I2.0",
+                "value": 0
+              },
+              {
+                "id": "afc06c57-6017-4ea8-b78c-314a9fa6a91a",
+                "type": "NO",
+                "address": "I2.5",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "3923b321-768d-48ad-8481-ba9d6284e9d4",
+          "name": "Válvula de separação",
+          "branches": [
+            [
+              {
+                "id": "f2fe5b88-4505-471b-9030-337542af7b76",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "853cec7d-a1e1-409b-b676-7a849ef34d13",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "20f0450a-718c-4292-8f84-774891e3525a",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "2969bd15-6f67-4a59-80b1-e1ecef4e39f0",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "95bba03c-19de-4269-9f75-aa931413f0e4",
+                "type": "NO",
+                "address": "I2.0",
+                "value": 0
+              },
+              {
+                "id": "53b1f72e-f247-44fa-b61d-d865f2ab03a8",
+                "type": "NO",
+                "address": "I2.5",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "2a02c47f-53e7-45cf-9eb3-0880ec984eeb",
+          "name": "Bomba de descarga",
+          "branches": [
+            [
+              {
+                "id": "697c07ba-36fc-487c-ae74-1bf786d9f6eb",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "cee99893-a0ec-4e8e-9370-50289b3045db",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "038aa76c-dcc5-4d67-a3be-89ebc415c690",
+                "type": "NO",
+                "address": "I0.7",
+                "value": 0
+              },
+              {
+                "id": "7f3e41db-47aa-48c4-bc58-a8d24fd63bc8",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "47e5bc8c-9035-42f7-a171-fabc23ad00f0",
+          "name": "Válvula de descarga",
+          "branches": [
+            [
+              {
+                "id": "795327a9-683d-48a3-9e4f-6fe59fab6511",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "e14306f3-e67b-49a2-a90a-4b46c3e487e1",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "797e2911-da73-45dd-adda-6c7143f2f6db",
+                "type": "NO",
+                "address": "I0.7",
+                "value": 0
+              },
+              {
+                "id": "c0887639-9ebd-45e7-8a6e-e8a4c3313ce0",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.4",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "dead505e-00fe-4df2-aa0f-91fc1fa9c1b4",
+          "name": "Recolha virtual de rejeitos",
+          "branches": [
+            [
+              {
+                "id": "cef94d71-4710-4610-a52e-b1ebaa7c9914",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "589b5654-83f5-452c-9fd3-71c8299adfd4",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "9fa743f2-1cc2-4ec0-856d-baed5f229400",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.5",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "e6cad561-e5c8-473d-9241-1e3f17616f55",
+          "name": "Serviço virtual do filtro",
+          "branches": [
+            [
+              {
+                "id": "36a9743b-1724-41a6-9df8-832b00fdad12",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "ab0990ae-5f1c-4e44-94f0-b9852f3afbcc",
+                "type": "NO",
+                "address": "I2.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "522cb1fa-5e29-41a8-91e6-94f540699e1f",
+          "name": "Analisar lote em quarentena",
+          "branches": [
+            [
+              {
+                "id": "ecc7aaa3-d704-4305-bf81-0dca8fc824bc",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "24639956-539d-4047-9e23-8cb7b1f39076",
+                "type": "NO",
+                "address": "I2.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "ad80f690-4398-4a89-94d9-4dbaa15052bd",
+          "name": "Liberar lote conforme",
+          "branches": [
+            [
+              {
+                "id": "b2d68728-4bd4-4e83-ad17-81f5d439623b",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "20a12c27-c342-4da6-a9d0-63df5dc545e3",
+                "type": "NO",
+                "address": "I2.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "6daf554e-54ea-4819-b384-a46a356f3035",
+          "name": "Desviar lote não conforme",
+          "branches": [
+            [
+              {
+                "id": "9efa112e-a27a-4fe4-8d38-34a588dd645d",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "899cd06f-b761-4267-82cd-9f3da0ddc7d6",
+                "type": "NO",
+                "address": "I2.4",
+                "value": 0
+              },
+              {
+                "id": "01878ad4-f83c-48b9-954c-7b768669afb9",
+                "type": "NO",
+                "address": "I2.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q2.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "c5cbf782-3968-4743-b861-02e7dfcef4a6",
+          "name": "Proteção simulada",
+          "branches": [
+            [
+              {
+                "id": "598225f9-aabc-442b-834e-2e7db4b4bb7d",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "e6ff1a9f-7650-45d0-ba1c-388a19c63360",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Pedido de carga",
+          "initial": false
+        },
+        {
+          "address": "I0.6",
+          "name": "Origem disponível",
+          "initial": false
+        },
+        {
+          "address": "I0.7",
+          "name": "Destino disponível",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Fase receção",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Fase separação",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Fase descarga",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Tanque bruto abaixo do alto",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Nível bruto disponível",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Centrifugadora pronta",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Nível tratado disponível",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Resíduo disponível",
+          "initial": false
+        },
+        {
+          "address": "I2.0",
+          "name": "Filtro disponível",
+          "initial": false
+        },
+        {
+          "address": "I2.1",
+          "name": "Pedido de manutenção virtual",
+          "initial": false
+        },
+        {
+          "address": "I2.2",
+          "name": "Lote em controlo de qualidade",
+          "initial": false
+        },
+        {
+          "address": "I2.3",
+          "name": "Lote aprovado",
+          "initial": false
+        },
+        {
+          "address": "I2.4",
+          "name": "Lote não conforme",
+          "initial": false
+        },
+        {
+          "address": "I2.5",
+          "name": "Espaço em tanque de quarentena",
+          "initial": false
+        },
+        {
+          "address": "I2.6",
+          "name": "Espaço em rejeitos",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Bomba receção",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Centrifugadora",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Falha proteção",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Válvula de carga",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Bomba de transferência",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Válvula de separação",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Bomba de descarga",
+          "initial": false
+        },
+        {
+          "address": "Q1.4",
+          "name": "Válvula de descarga",
+          "initial": false
+        },
+        {
+          "address": "Q1.5",
+          "name": "Válvula de rejeitos",
+          "initial": false
+        },
+        {
+          "address": "Q2.0",
+          "name": "Manutenção virtual do filtro",
+          "initial": false
+        },
+        {
+          "address": "Q2.1",
+          "name": "Análise de lote",
+          "initial": false
+        },
+        {
+          "address": "Q2.2",
+          "name": "Transferência de lote aprovado",
+          "initial": false
+        },
+        {
+          "address": "Q2.3",
+          "name": "Transferência de lote rejeitado",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I0.6",
+        "I0.7",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "I2.0",
+        "I2.1",
+        "I2.2",
+        "I2.3",
+        "I2.4",
+        "I2.5",
+        "I2.6",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q1.0",
+        "Q1.1",
+        "Q1.2",
+        "Q1.3",
+        "Q1.4",
+        "Q1.5",
+        "Q2.0",
+        "Q2.1",
+        "Q2.2",
+        "Q2.3",
+        "M0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-diesel-pro",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": []
+    }
+  }
+}
