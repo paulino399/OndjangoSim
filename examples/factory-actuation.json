@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "id": "8b5ae26f-e02d-4cf3-9dcf-128df58b2337",
+  "name": "Bancada de atuação · IL-2100",
+  "description": "IndustrialLab V2.1 · construção e atuação virtual.",
+  "type": "plc",
+  "createdAt": "2026-12-18T18:39:48.635Z",
+  "updatedAt": "2026-12-18T18:39:48.635Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "ST",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I20.0",
+          "name": "Marcha",
+          "initial": false
+        },
+        {
+          "address": "I20.1",
+          "name": "Paragem",
+          "initial": false
+        },
+        {
+          "address": "I20.2",
+          "name": "Avançar pneumática",
+          "initial": false
+        },
+        {
+          "address": "I20.3",
+          "name": "Avançar hidráulica",
+          "initial": false
+        },
+        {
+          "address": "I20.4",
+          "name": "Marcha mecânica",
+          "initial": false
+        },
+        {
+          "address": "I21.0",
+          "name": "Pneumática recuado",
+          "initial": false
+        },
+        {
+          "address": "I21.1",
+          "name": "Pneumática avançado",
+          "initial": false
+        },
+        {
+          "address": "I21.2",
+          "name": "Hidráulica recuado",
+          "initial": false
+        },
+        {
+          "address": "I21.3",
+          "name": "Hidráulica avançado",
+          "initial": false
+        },
+        {
+          "address": "M0",
+          "name": "Sistema ativo",
+          "initial": false
+        },
+        {
+          "address": "Q20.0",
+          "name": "Compressor",
+          "initial": false
+        },
+        {
+          "address": "Q20.1",
+          "name": "Distribuidor ar",
+          "initial": false
+        },
+        {
+          "address": "Q20.2",
+          "name": "Central hidráulica",
+          "initial": false
+        },
+        {
+          "address": "Q20.3",
+          "name": "Distribuidor óleo",
+          "initial": false
+        },
+        {
+          "address": "Q20.4",
+          "name": "Transmissões mecânicas",
+          "initial": false
+        },
+        {
+          "address": "AI50",
+          "name": "Pressão pneumática (bar)",
+          "initial": 0
+        },
+        {
+          "address": "AI51",
+          "name": "Posição pneumática (%)",
+          "initial": 0
+        },
+        {
+          "address": "AI52",
+          "name": "Pressão hidráulica (bar)",
+          "initial": 0
+        },
+        {
+          "address": "AI53",
+          "name": "Posição hidráulica (%)",
+          "initial": 0
+        }
+      ],
+      "st": "M0 := (M0 OR I20.0) AND NOT I20.1;\nQ20.0 := M0;\nQ20.1 := M0 AND I20.2;\nQ20.2 := M0;\nQ20.3 := M0 AND I20.3;\nQ20.4 := M0 AND I20.4;",
+      "steps": [],
+      "watch": [
+        "M0",
+        "Q20.0",
+        "Q20.1",
+        "Q20.2",
+        "Q20.3",
+        "Q20.4",
+        "I21.0",
+        "I21.1",
+        "I21.2",
+        "I21.3",
+        "AI50",
+        "AI51",
+        "AI52",
+        "AI53"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "factory": {
+      "enabled": true,
+      "width": 24,
+      "depth": 18,
+      "objects": [
+        {
+          "id": "b81d11d6-2a41-4941-b3df-aa5f1ca5b8f4",
+          "type": "compressor",
+          "name": "Compressor 1",
+          "x": 2.3,
+          "z": 2.3,
+          "rotation": 0,
+          "width": 1.8,
+          "depth": 0.85,
+          "height": 1.2,
+          "speed": 1,
+          "tag": "Q20.0",
+          "active": false
+        },
+        {
+          "id": "415b5a3c-315b-4eb4-b44c-1e218af2c3ef",
+          "type": "air-preparation",
+          "name": "Unidade de preparação de ar FRL 2",
+          "x": 4.3,
+          "z": 2.3,
+          "rotation": 0,
+          "width": 1.25,
+          "depth": 0.48,
+          "height": 1.15,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "b3814a7d-d108-4245-ba18-3afbf83a21d7",
+          "type": "pneumatic-valve",
+          "name": "Distribuidor eletropneumático 3",
+          "x": 6,
+          "z": 2.3,
+          "rotation": 0,
+          "width": 0.85,
+          "depth": 0.58,
+          "height": 0.65,
+          "speed": 1,
+          "tag": "Q20.1",
+          "active": false
+        },
+        {
+          "id": "7a9b1611-e251-4823-9fd1-933853210704",
+          "type": "pneumatic-cylinder",
+          "name": "Cilindro pneumático de dupla ação 4",
+          "x": 8.4,
+          "z": 2.3,
+          "rotation": 0,
+          "width": 2,
+          "depth": 0.48,
+          "height": 0.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "6a997479-2997-497d-a986-c145129ad9a9",
+          "type": "workbench",
+          "name": "Bancada de manutenção 5",
+          "x": 5.6,
+          "z": 4.8,
+          "rotation": 0,
+          "width": 2.2,
+          "depth": 1,
+          "height": 1.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "a1d0f281-3ee2-414a-8d28-c8516427e821",
+          "type": "hydraulic-unit",
+          "name": "Central hidráulica 6",
+          "x": 14.6,
+          "z": 2.5,
+          "rotation": 0,
+          "width": 2.1,
+          "depth": 1.25,
+          "height": 1.5,
+          "speed": 1,
+          "tag": "Q20.2",
+          "active": false
+        },
+        {
+          "id": "17bc2eff-5229-447a-b033-d7b5f86fb3d6",
+          "type": "hydraulic-valve",
+          "name": "Distribuidor eletro-hidráulico 7",
+          "x": 17.2,
+          "z": 2.5,
+          "rotation": 0,
+          "width": 1.15,
+          "depth": 0.85,
+          "height": 0.85,
+          "speed": 1,
+          "tag": "Q20.3",
+          "active": false
+        },
+        {
+          "id": "246dee58-22bc-409e-8d48-589400bffd39",
+          "type": "hydraulic-cylinder",
+          "name": "Cilindro hidráulico de dupla ação 8",
+          "x": 20.2,
+          "z": 2.5,
+          "rotation": 0,
+          "width": 2.5,
+          "depth": 0.65,
+          "height": 0.85,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "aedeb3b8-5a03-4f6f-9601-870ba13a8854",
+          "type": "workbench",
+          "name": "Bancada de manutenção 9",
+          "x": 17.6,
+          "z": 4.8,
+          "rotation": 0,
+          "width": 2.2,
+          "depth": 1,
+          "height": 1.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "61d392a1-2084-4812-94d4-cf61ab109b72",
+          "type": "motor",
+          "name": "Motor / máquina 10",
+          "x": 6.3,
+          "z": 10.4,
+          "rotation": 0,
+          "width": 1.5,
+          "depth": 1.2,
+          "height": 1,
+          "speed": 1,
+          "tag": "Q20.4",
+          "active": false
+        },
+        {
+          "id": "82e185f0-6a6f-4e3f-8906-711a52fc44c0",
+          "type": "gearbox",
+          "name": "Redutor mecânico 11",
+          "x": 8.05,
+          "z": 10.4,
+          "rotation": 0,
+          "width": 1.1,
+          "depth": 0.9,
+          "height": 0.95,
+          "speed": 1,
+          "tag": "Q20.4",
+          "active": false
+        },
+        {
+          "id": "a3ceb8eb-20b6-4cfd-ba42-3683d891c34a",
+          "type": "belt-drive",
+          "name": "Transmissão por correia 12",
+          "x": 10.1,
+          "z": 10.4,
+          "rotation": 0,
+          "width": 1.7,
+          "depth": 0.7,
+          "height": 0.95,
+          "speed": 1,
+          "tag": "Q20.4",
+          "active": false
+        },
+        {
+          "id": "c09f8d54-693b-4751-b71c-b70d09c578df",
+          "type": "bearing",
+          "name": "Mancal e rolamento 13",
+          "x": 11.9,
+          "z": 10.4,
+          "rotation": 0,
+          "width": 0.65,
+          "depth": 0.45,
+          "height": 0.6,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "1f6952dc-b5f0-45f2-b44e-d5e84f06d2c1",
+          "type": "linear-slide",
+          "name": "Guia linear motorizada 14",
+          "x": 8.1,
+          "z": 12.7,
+          "rotation": 0,
+          "width": 2.5,
+          "depth": 0.8,
+          "height": 0.55,
+          "speed": 1,
+          "tag": "Q20.4",
+          "active": false
+        },
+        {
+          "id": "2465f437-fc3d-402e-84e7-6235b8adce7e",
+          "type": "lift-table",
+          "name": "Mesa elevatória de tesoura 15",
+          "x": 12.25,
+          "z": 12.7,
+          "rotation": 0,
+          "width": 2.1,
+          "depth": 1.4,
+          "height": 1.35,
+          "speed": 1,
+          "tag": "Q20.4",
+          "active": false
+        }
+      ],
+      "fluidLinks": [],
+      "environment": "warehouse",
+      "construction": true,
+      "actuationDemo": true,
+      "visualQuality": "high",
+      "physics": {
+        "acceleration": 5,
+        "congestionSeconds": 1.5
+      },
+      "actuation": [
+        {
+          "id": "7dab918b-c7c5-489a-a5d2-b9f89686e49e",
+          "kind": "pneumatic",
+          "source": "b81d11d6-2a41-4941-b3df-aa5f1ca5b8f4",
+          "valve": "b3814a7d-d108-4245-ba18-3afbf83a21d7",
+          "cylinder": "7a9b1611-e251-4823-9fd1-933853210704",
+          "regulator": "415b5a3c-315b-4eb4-b44c-1e218af2c3ef",
+          "pressure": 6,
+          "stroke": 0.45,
+          "speed": 0.35,
+          "homeTag": "I21.0",
+          "endTag": "I21.1",
+          "pressureTag": "AI50",
+          "positionTag": "AI51"
+        },
+        {
+          "id": "c9b9ebe1-bdfc-42b5-8092-28490bc97155",
+          "kind": "hydraulic",
+          "source": "a1d0f281-3ee2-414a-8d28-c8516427e821",
+          "valve": "17bc2eff-5229-447a-b033-d7b5f86fb3d6",
+          "cylinder": "246dee58-22bc-409e-8d48-589400bffd39",
+          "pressure": 60,
+          "stroke": 0.65,
+          "speed": 0.23,
+          "homeTag": "I21.2",
+          "endTag": "I21.3",
+          "pressureTag": "AI52",
+          "positionTag": "AI53"
+        }
+      ]
+    },
+    "hmi": {
+      "width": 1080,
+      "height": 670,
+      "widgets": [
+        {
+          "id": "8b919fdb-8634-4e20-a069-248e0926a2e6",
+          "type": "label",
+          "label": "IL-2100 · BANCADA DE ATUAÇÃO E MECÂNICA",
+          "x": 16,
+          "y": 12,
+          "width": 1048,
+          "height": 55,
+          "tag": "",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "f850aa38-7d8e-4918-8fb3-2986d719a4c3",
+          "type": "button",
+          "label": "Marcha",
+          "x": 16,
+          "y": 75,
+          "width": 192,
+          "height": 94,
+          "tag": "I20.0",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "d0f1cb4f-395d-4497-a79a-9b25d6bc5eec",
+          "type": "button",
+          "label": "Paragem",
+          "x": 224,
+          "y": 75,
+          "width": 192,
+          "height": 94,
+          "tag": "I20.1",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "9cdf8251-bce4-44f1-bff5-5abe69f3cef7",
+          "type": "indicator",
+          "label": "Sistema",
+          "x": 432,
+          "y": 75,
+          "width": 192,
+          "height": 94,
+          "tag": "M0",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "80328257-bf9d-4e47-bf7f-ca84330a997a",
+          "type": "toggle",
+          "label": "Mecânica",
+          "x": 640,
+          "y": 75,
+          "width": 192,
+          "height": 94,
+          "tag": "I20.4",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "7a109958-39c0-49f7-af80-07e653d9fc95",
+          "type": "indicator",
+          "label": "Transmissões",
+          "x": 848,
+          "y": 75,
+          "width": 216,
+          "height": 94,
+          "tag": "Q20.4",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "42bdeeb5-2cdf-4e49-8a99-e95424ba0116",
+          "type": "label",
+          "label": "PNEUMÁTICA",
+          "x": 16,
+          "y": 174,
+          "width": 510,
+          "height": 55,
+          "tag": "",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "164db8c3-800f-4f27-9390-562af91e0553",
+          "type": "label",
+          "label": "HIDRÁULICA",
+          "x": 554,
+          "y": 174,
+          "width": 510,
+          "height": 55,
+          "tag": "",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "874dad96-3833-4f8d-96ab-40d3838f5711",
+          "type": "gauge",
+          "label": "Pressão de ar",
+          "x": 16,
+          "y": 235,
+          "width": 248,
+          "height": 112,
+          "tag": "AI50",
+          "min": 0,
+          "max": 10,
+          "unit": "bar",
+          "value": 1
+        },
+        {
+          "id": "3d057b74-360a-4e7a-b00e-f4dccacbb33b",
+          "type": "gauge",
+          "label": "Curso de ar",
+          "x": 278,
+          "y": 235,
+          "width": 248,
+          "height": 112,
+          "tag": "AI51",
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "value": 1
+        },
+        {
+          "id": "4580d0a7-1459-454d-929a-9b824f249fe9",
+          "type": "gauge",
+          "label": "Pressão de óleo",
+          "x": 554,
+          "y": 235,
+          "width": 248,
+          "height": 112,
+          "tag": "AI52",
+          "min": 0,
+          "max": 150,
+          "unit": "bar",
+          "value": 1
+        },
+        {
+          "id": "ea8b827a-45bd-4b28-af25-58e682d9a6cb",
+          "type": "gauge",
+          "label": "Curso hidráulico",
+          "x": 816,
+          "y": 235,
+          "width": 248,
+          "height": 112,
+          "tag": "AI53",
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "value": 1
+        },
+        {
+          "id": "dfaa3141-753d-4c82-b1a8-5f328113c26a",
+          "type": "indicator",
+          "label": "Recuado",
+          "x": 16,
+          "y": 359,
+          "width": 160,
+          "height": 84,
+          "tag": "I21.0",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "0fda55e7-a8a0-4811-a600-d4d432d2fd2c",
+          "type": "indicator",
+          "label": "Avançado",
+          "x": 184,
+          "y": 359,
+          "width": 160,
+          "height": 84,
+          "tag": "I21.1",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "bfc1efe9-b5cf-4f7b-be51-38fd1c3b590c",
+          "type": "toggle",
+          "label": "Avançar",
+          "x": 352,
+          "y": 359,
+          "width": 174,
+          "height": 84,
+          "tag": "I20.2",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "2bec4f7e-9412-4930-8056-a75a73b69129",
+          "type": "indicator",
+          "label": "Recuado",
+          "x": 554,
+          "y": 359,
+          "width": 160,
+          "height": 84,
+          "tag": "I21.2",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "2fa00e35-5079-4236-ba31-502af6b80b55",
+          "type": "indicator",
+          "label": "Avançado",
+          "x": 722,
+          "y": 359,
+          "width": 160,
+          "height": 84,
+          "tag": "I21.3",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "1893f699-1bfd-49dc-a0be-0a3da0a0b02b",
+          "type": "toggle",
+          "label": "Avançar",
+          "x": 890,
+          "y": 359,
+          "width": 174,
+          "height": 84,
+          "tag": "I20.3",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "c3d74bdf-274e-46fe-afb5-3b5c8be815bc",
+          "type": "trend",
+          "label": "Curso pneumático",
+          "x": 16,
+          "y": 457,
+          "width": 510,
+          "height": 190,
+          "tag": "AI51",
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "value": 1
+        },
+        {
+          "id": "839ef3c4-bc1f-4006-a2be-592fd1a43dac",
+          "type": "trend",
+          "label": "Curso hidráulico",
+          "x": 554,
+          "y": 457,
+          "width": 510,
+          "height": 190,
+          "tag": "AI53",
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "value": 1
+        }
+      ],
+      "alarms": [],
+      "recipes": [],
+      "historyTags": [
+        "AI50",
+        "AI51",
+        "AI52",
+        "AI53",
+        "Q20.0",
+        "Q20.1",
+        "Q20.2",
+        "Q20.3"
+      ]
+    }
+  }
+}
