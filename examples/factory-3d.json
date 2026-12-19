@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "81081c3d-262e-4dc5-b651-2cfcf0eda696",
+  "name": "Célula de produção 3D",
+  "description": "Alimentador, transportador, sensor, recolha, botões e marcha PLC.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:52:20.575Z",
+  "updatedAt": "2026-12-16T23:52:20.575Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "ST",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Marcha HMI / botão",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Paragem HMI / botão",
+          "initial": false
+        },
+        {
+          "address": "I0.2",
+          "name": "Sensor 3D",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Marcha",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Sensor ativo",
+          "initial": false
+        }
+      ],
+      "st": "Q0.0 := (I0.0 OR Q0.0) AND NOT I0.1; Q0.1 := I0.2;",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "Q0.0",
+        "Q0.1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "factory": {
+      "enabled": true,
+      "width": 14,
+      "depth": 10,
+      "objects": [
+        {
+          "id": "36e1f522-0eaf-4b93-b790-24e30dde0d32",
+          "type": "source",
+          "name": "Alimentador 1",
+          "x": 2,
+          "z": 4,
+          "rotation": 0,
+          "width": 1.2,
+          "depth": 1.2,
+          "height": 0.3,
+          "speed": 0.45,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "4be86215-733b-4951-8adc-b0704ad8dfb4",
+          "type": "conveyor",
+          "name": "Transportador 2",
+          "x": 5.5,
+          "z": 4,
+          "rotation": 0,
+          "width": 8,
+          "depth": 1.3,
+          "height": 0.65,
+          "speed": 1.5,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "2bd2bd82-a1c3-4d59-866a-d1bf6a64df67",
+          "type": "sensor",
+          "name": "Sensor de presença 3",
+          "x": 7,
+          "z": 4,
+          "rotation": 0,
+          "width": 1.1,
+          "depth": 1.6,
+          "height": 0.12,
+          "speed": 1,
+          "tag": "I0.2",
+          "active": false
+        },
+        {
+          "id": "2a72cbc3-2866-4440-809e-1b744943b811",
+          "type": "sink",
+          "name": "Estação de recolha 4",
+          "x": 10,
+          "z": 4,
+          "rotation": 0,
+          "width": 1.7,
+          "depth": 1.7,
+          "height": 0.3,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "d1559af9-6a54-496b-828a-2296eba65b7c",
+          "type": "lamp",
+          "name": "Sinalizador 5",
+          "x": 9,
+          "z": 2,
+          "rotation": 0,
+          "width": 0.5,
+          "depth": 0.5,
+          "height": 1.7,
+          "speed": 1,
+          "tag": "Q0.1",
+          "active": false
+        },
+        {
+          "id": "df5bfc17-b0f7-4b53-a598-9ef2d91a9ae6",
+          "type": "button",
+          "name": "Botão virtual 6",
+          "x": 2,
+          "z": 2,
+          "rotation": 0,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 1,
+          "speed": 1,
+          "tag": "I0.0",
+          "active": false
+        },
+        {
+          "id": "c3cc80ec-ec9b-46c6-806e-5351515d75ae",
+          "type": "button",
+          "name": "Paragem",
+          "x": 3.3,
+          "z": 2,
+          "rotation": 0,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 1,
+          "speed": 1,
+          "tag": "I0.1",
+          "active": false
+        },
+        {
+          "id": "c0cdbed1-e586-4cec-8e25-74030cfbc7b0",
+          "type": "wall",
+          "name": "Barreira de segurança",
+          "x": 12,
+          "z": 4,
+          "rotation": 0,
+          "width": 0.35,
+          "depth": 3,
+          "height": 1.2,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        }
+      ]
+    }
+  }
+}
