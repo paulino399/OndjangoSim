@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "df75893f-97ba-45e6-b4ff-43ecbad2da8f",
+  "name": "Nova fábrica · V2.1",
+  "description": "IndustrialLab V2.1 · construção e atuação virtual.",
+  "type": "plc",
+  "createdAt": "2026-12-18T18:39:48.622Z",
+  "updatedAt": "2026-12-18T18:39:48.622Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "ST",
+      "networks": [],
+      "variables": [],
+      "st": "",
+      "steps": []
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "factory": {
+      "enabled": true,
+      "width": 24,
+      "depth": 18,
+      "objects": [],
+      "fluidLinks": [],
+      "environment": "warehouse",
+      "construction": true,
+      "physics": {
+        "acceleration": 5,
+        "congestionSeconds": 1.5
+      },
+      "actuation": []
+    }
+  }
+}
