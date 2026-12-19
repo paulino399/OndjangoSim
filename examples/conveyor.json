@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "id": "1330a9b0-d9ca-40fe-9efa-201972ba7e5c",
+  "name": "Transportador com dois sensores",
+  "description": "Marcha com sensor de origem, paragem no sensor de fim e animação de deslocação.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:34:07.354Z",
+  "updatedAt": "2026-12-16T23:34:07.354Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "73c1103b-48ea-484e-b6ca-2bc7d6e8631c",
+          "name": "Marcha até fim",
+          "branches": [
+            [
+              {
+                "id": "411d544a-8258-45b8-a2c5-8e45c582acd7",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "c3b34958-8559-4e6d-86df-c5f8caa248b4",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "acc5a06f-6cc9-4739-862a-da25b4df9757",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              },
+              {
+                "id": "d385c53a-b189-4fae-b15a-b42d2e9b9d85",
+                "type": "NC",
+                "address": "I0.1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "a85b6637-32b2-4bd4-a8cd-21ee6e4afc5c",
+                "type": "NO",
+                "address": "Q0.0",
+                "value": 0
+              },
+              {
+                "id": "b22db1c4-9326-414e-8bb1-4d4c3e0380f6",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              },
+              {
+                "id": "5cbb0f6d-9b9b-40fa-bc62-a25e9cb6ea54",
+                "type": "NC",
+                "address": "I0.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Marcha",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Paragem",
+          "initial": false
+        },
+        {
+          "address": "I0.2",
+          "name": "Origem",
+          "initial": false
+        },
+        {
+          "address": "I0.3",
+          "name": "Fim",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Transportador",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": []
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [
+        {
+          "id": "c3104f02-81bc-417c-9c78-46b2e525ecb7",
+          "type": "conveyor",
+          "name": "Transportador",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 12,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "1abd751a-b2de-4eb6-98e0-04d84c4752a3",
+          "type": "button",
+          "name": "Marcha",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "a573575f-13e4-4ec9-849c-8fc10de71a9a",
+          "type": "button",
+          "name": "Paragem",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "49a70bca-f6be-4c89-927c-a1320374f48f",
+          "type": "sensor",
+          "name": "Sensor de origem",
+          "source": "c3104f02-81bc-417c-9c78-46b2e525ecb7",
+          "threshold": 5,
+          "mode": "below",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "a58cfeef-94e9-4adc-a57b-697a4843d845",
+          "type": "sensor",
+          "name": "Sensor de fim",
+          "source": "c3104f02-81bc-417c-9c78-46b2e525ecb7",
+          "threshold": 85,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": [
+        {
+          "id": "a9568c00-3856-44b2-924b-f5e4099e187c",
+          "equipmentId": "c3104f02-81bc-417c-9c78-46b2e525ecb7",
+          "address": "Q0.0"
+        },
+        {
+          "id": "5d08616b-92c5-4fee-ab08-e5fc4ccffcb7",
+          "equipmentId": "1abd751a-b2de-4eb6-98e0-04d84c4752a3",
+          "address": "I0.0"
+        },
+        {
+          "id": "56a9312a-c127-4468-9ba6-b49dd5111b69",
+          "equipmentId": "a573575f-13e4-4ec9-849c-8fc10de71a9a",
+          "address": "I0.1"
+        },
+        {
+          "id": "074cd145-70c7-4686-9d17-dd70cb291c19",
+          "equipmentId": "49a70bca-f6be-4c89-927c-a1320374f48f",
+          "address": "I0.2"
+        },
+        {
+          "id": "35b54759-bebd-4beb-b6c3-71ac5012c0e9",
+          "equipmentId": "a58cfeef-94e9-4adc-a57b-697a4843d845",
+          "address": "I0.3"
+        }
+      ]
+    }
+  }
+}
