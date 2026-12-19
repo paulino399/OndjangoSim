@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "id": "ad3736dd-ddb2-4b30-bd50-582c5a36e834",
+  "name": "PK-801 · Parque de estacionamento automático",
+  "description": "Duas barreiras, sensores de entrada/saída, semáforos, contagem de ocupação e gestão de capacidade.",
+  "type": "plc",
+  "createdAt": "2026-12-18T14:29:56.403Z",
+  "updatedAt": "2026-12-18T14:29:56.403Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "66c14216-23cb-4ed1-97d1-fd19ef9f25c4",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "c2d832e4-5617-47c8-aa45-250b4c41a550",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "5f2b2cac-e7a9-453e-ad05-5907b1f855f7",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "e46cd689-134a-4338-b51d-b80584c674a1",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "bdfc21ef-9b1e-473a-b0e2-e0877458ebc8",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "97b3980f-5a29-4a44-9d7a-74fa051572f0",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "0ee64cc8-b328-4251-b7e4-0e44bfed2981",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "842cdaa8-480a-46b6-bdf6-af791d576ab8",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "3f34c2c4-a9ad-4099-ad60-97fa6a4dadfd",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "70fbcada-7d7e-46c6-b464-81cad3fec260",
+          "name": "Barreira entrada",
+          "branches": [
+            [
+              {
+                "id": "f00124de-1b0f-4685-9e6b-beb28fc6e89d",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "a29e591a-270d-407d-b245-144d9d2d252a",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "2f99a795-93d8-4c36-b623-fc59067541f9",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "e885524b-151a-4c4c-ba3c-e843e87c4dcc",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "057d4fa6-e5d4-45e9-a14d-9dd72041e389",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "c51eaa1e-3f51-4494-bcff-35fb03c02ede",
+          "name": "Barreira saída",
+          "branches": [
+            [
+              {
+                "id": "7d949c22-a464-4f9a-a75e-b6b1eeca3d97",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "556fb9bf-f1c0-4b6c-a15d-d23e0291c492",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "a6c8a5f0-6d6c-433c-9afb-b06456e6e361",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "55ebeebb-93d7-433b-9418-3ccb4d95e6ff",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "a6653e8c-687e-42db-ba6f-e1f2f7206ff7",
+          "name": "Semáforo verde",
+          "branches": [
+            [
+              {
+                "id": "153baf6b-78a8-484b-a72b-7daf2a28f493",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "86072f8b-7d43-45e0-ba59-b6367948fda8",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "24e40cef-21ee-44e8-9ce8-059fe6cbb134",
+          "name": "Semáforo vermelho",
+          "branches": [
+            [
+              {
+                "id": "026fbe8f-3b21-4723-8dc7-69168a8da9b0",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "c0080775-5862-4767-9cd5-199837057568",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "07a0fdd4-39b2-48aa-b321-c5c427b1c6dc",
+          "name": "Proteção simulada",
+          "branches": [
+            [
+              {
+                "id": "eaea56d4-3dd6-46e7-8938-1be20a1b85b7",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "ad31c6f5-6a64-4765-a089-5eabb6b2d764",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Veículo à entrada",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Veículo à saída",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Vaga disponível",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Travessia entrada",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Travessia saída",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Parque cheio",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Barreira de entrada",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Barreira de saída",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Falha proteção",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Semáforo verde",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Semáforo vermelho",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q1.0",
+        "Q1.1",
+        "M0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-parking",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": []
+    }
+  }
+}
