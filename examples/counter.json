@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "18af9f56-e60b-4f25-86f8-593599318f96",
+  "name": "Contador CTU",
+  "description": "Conta três impulsos; entrada de reset independente.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:34:07.356Z",
+  "updatedAt": "2026-12-16T23:34:07.356Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "5f5b2866-1fcc-4725-ba7d-152e7091bd9d",
+          "name": "Conta três flancos",
+          "branches": [
+            [
+              {
+                "id": "42c6581b-2ebc-4ee0-934b-d571383e303e",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "CTU",
+            "address": "C0",
+            "preset": 3,
+            "reset": "I0.1",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "445f1000-db3c-434e-9b4e-64419f0db6b0",
+          "name": "Meta atingida",
+          "branches": [
+            [
+              {
+                "id": "01487870-6264-42f7-9a94-46a284bceb71",
+                "type": "NO",
+                "address": "C0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Impulso",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Reset",
+          "initial": false
+        },
+        {
+          "address": "C0",
+          "name": "Meta",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Lâmpada",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": []
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [
+        {
+          "id": "b0b55a79-02e3-4bb0-bff1-ba9483b4301d",
+          "type": "button",
+          "name": "Impulso",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "46bb1465-5494-4bc3-bd1b-f7c9b986db4d",
+          "type": "button",
+          "name": "Reset",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "a00ed157-c8e6-4f78-b6aa-73e1b1c6de82",
+          "type": "lamp",
+          "name": "Lâmpada",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": [
+        {
+          "id": "8b24d9d4-c1d7-4f2d-84da-1734a2386cd9",
+          "equipmentId": "b0b55a79-02e3-4bb0-bff1-ba9483b4301d",
+          "address": "I0.0"
+        },
+        {
+          "id": "d1f4b6aa-d01f-46c5-bb2a-a570ae5818c0",
+          "equipmentId": "46bb1465-5494-4bc3-bd1b-f7c9b986db4d",
+          "address": "I0.1"
+        },
+        {
+          "id": "ea52bd3b-d11e-4cc3-b9eb-9f34d4e554dd",
+          "equipmentId": "a00ed157-c8e6-4f78-b6aa-73e1b1c6de82",
+          "address": "Q0.0"
+        }
+      ]
+    }
+  }
+}
