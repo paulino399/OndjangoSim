@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "id": "6f307055-0d20-4057-9b46-f4c20081ae49",
+  "name": "MX-701 · Dosagem e mistura automática",
+  "description": "Reservatórios A e B, válvulas de dosagem, tanque de mistura, agitador, descarga de lotes e medição de nível.",
+  "type": "plc",
+  "createdAt": "2026-12-18T14:29:56.402Z",
+  "updatedAt": "2026-12-18T14:29:56.402Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "1832117c-e193-454f-9f2d-8587641a8e93",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "d431ef16-3466-4bef-9472-d4758ad621c9",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "01636423-241e-4991-a143-2c72c69bbf57",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "e4f13eee-3757-4777-8062-c5ae17bf75d2",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "19d1228c-4479-44a4-a016-2cf98b7a4c27",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "02c138a7-c3e6-4c13-aaa3-442ca0121515",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "73529329-141f-4f69-be16-cb326df4e21a",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "cd9b2d24-e9ff-4bde-8fb5-a7d25ed26a44",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "bec82dcc-90e0-40c0-b745-1c34c613e286",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "4c3cf066-3b0e-4756-b13e-24a11068024a",
+          "name": "Dosagem A",
+          "branches": [
+            [
+              {
+                "id": "84a630eb-fe15-48c1-a8eb-5d2ec28327ef",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "48c4bdcc-1716-44b5-ac6f-d53faead9df6",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "aaa9ee3f-2549-4fe0-bea9-582c0d0b6fb9",
+                "type": "NO",
+                "address": "I0.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "95ddf330-3ae9-40b9-85fa-309c6b3b24bc",
+          "name": "Dosagem B",
+          "branches": [
+            [
+              {
+                "id": "47198c9f-8872-4faf-b75c-3cc1859a7f5a",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "41e7db13-d20e-4545-aeaf-6937b7c0682c",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "2b7d5b54-9996-48a4-9430-1e93f333fadc",
+                "type": "NO",
+                "address": "I0.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "471d88fa-ed43-41b1-bcb4-b3eb978f7586",
+          "name": "Agitação",
+          "branches": [
+            [
+              {
+                "id": "13d3e641-6546-4601-ac67-08a9efc99c18",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "2ba04c3b-8740-4231-979b-67be4e0bd795",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "afe102c7-9a75-4966-a018-e5701b65d0f7",
+          "name": "Descarregar lote",
+          "branches": [
+            [
+              {
+                "id": "ab5e6de6-855b-41ad-be14-e5160a30a194",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "e896855c-6c03-4aa8-9525-e611e8f907f5",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "f51321bf-4f91-4cac-a1e2-d36addb6fd9f",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "c1067e0d-1bf5-4694-b12b-02725c685161",
+                "type": "NO",
+                "address": "I0.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "d56be2db-f815-42dc-9ad6-90edc202a818",
+          "name": "Proteção simulada",
+          "branches": [
+            [
+              {
+                "id": "0abb9758-7388-4e0f-8d80-7cfd61858c77",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "aef3fe1b-2c2b-4311-81a3-4c3f40e49c9f",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Ciclo disponível",
+          "initial": false
+        },
+        {
+          "address": "I0.6",
+          "name": "Matéria disponível",
+          "initial": false
+        },
+        {
+          "address": "I0.7",
+          "name": "Destino disponível",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Etapa dosagem A",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Etapa dosagem B",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Etapa mistura",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Etapa descarga",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Nível de descarga disponível",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Dosagem A",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Dosagem B",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Falha proteção",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Agitador",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Válvula saída",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I0.6",
+        "I0.7",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q1.0",
+        "Q1.1",
+        "M0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-mix",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": []
+    }
+  }
+}
