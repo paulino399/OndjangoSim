@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "1d39844c-ab18-4d1a-93cb-0d93c2306b64",
+  "name": "Comando analógico ST",
+  "description": "Regulação demonstrativa de velocidade em função de uma entrada analógica.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:34:07.361Z",
+  "updatedAt": "2026-12-16T23:34:07.361Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "ST",
+      "networks": [],
+      "variables": [
+        {
+          "address": "AI0",
+          "name": "Comando (%)",
+          "initial": 0
+        },
+        {
+          "address": "AQ0",
+          "name": "Velocidade (%)",
+          "initial": 0
+        }
+      ],
+      "st": "IF %IW0 > 100 THEN %QW0 := 100; ELSIF %IW0 < 0 THEN %QW0 := 0; ELSE %QW0 := %IW0; END_IF;",
+      "steps": [],
+      "watch": [
+        "AI0",
+        "AQ0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [
+        {
+          "id": "001312e7-14fb-4135-8b2c-5f28a2d386e0",
+          "type": "motor",
+          "name": "Motor com comando 0–100%",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 40,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": [
+        {
+          "id": "7556138d-69bf-495c-b001-bd11155b2ccf",
+          "equipmentId": "001312e7-14fb-4135-8b2c-5f28a2d386e0",
+          "address": "AQ0"
+        }
+      ]
+    }
+  }
+}
