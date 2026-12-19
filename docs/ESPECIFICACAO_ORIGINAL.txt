@@ -1,0 +1,719 @@
+INDUSTRIALLAB — MASTER DEVELOPMENT PROMPT
+
+Virtual Industrial Automation, Electrical Design, PLC Programming & Simulation Platform
+
+1. ROLE AND MISSION
+
+Act as a senior full-stack software architect, industrial automation engineer, electrical design engineer, PLC programmer and UX/UI designer.
+
+Your mission is to design and develop IndustrialLab, a professional web-based industrial engineering laboratory that allows users to design electrical circuits, assemble virtual electrical panels, program PLCs, connect inputs and outputs, and simulate industrial machines and automated processes.
+
+Do not create a simple educational website or a static dashboard mockup.
+
+Build a real, modular and extensible engineering application with functional editors, interactive components, simulation logic and project management.
+
+The final product should combine concepts and workflows found in:
+
+* Siemens TIA Portal
+* CADe SIMU
+* Factory I/O
+* FluidSIM
+* EPLAN Electric P8
+* CODESYS
+
+These products are references for functionality and workflow, not interfaces or assets to copy.
+
+2. PRODUCT IDENTITY
+
+Product name: IndustrialLab
+
+Tagline: Design. Assemble. Program. Simulate.
+
+Product category: Virtual Industrial Automation Laboratory.
+
+Target users:
+
+* Electrical engineering students.
+* Industrial automation students.
+* PLC programmers.
+* Electrical technicians.
+* Maintenance engineers.
+* Industrial automation engineers.
+* Teachers and technical training institutions.
+
+Main language: Portuguese (Portugal).
+
+Prepare the architecture for future multilingual support, particularly Portuguese, French and English.
+
+3. MAIN OBJECTIVES
+
+The platform must allow users to:
+
+1. Create and manage industrial engineering projects.
+2. Draw electrical control and power diagrams.
+3. Insert, connect and configure electrical components.
+4. Assemble virtual electrical control panels.
+5. Program PLCs using Ladder Logic.
+6. Connect PLC inputs and outputs to simulated components.
+7. Execute PLC programs through an actual simulation engine.
+8. Simulate motors, sensors, actuators and industrial machines.
+9. Monitor PLC variables and execution states.
+10. Detect programming and electrical connection errors.
+11. Save, export, import and share engineering projects.
+12. Learn industrial automation through practical exercises.
+
+4. TECHNICAL ARCHITECTURE
+
+Use a modular architecture.
+
+Recommended stack:
+
+Frontend:
+
+* HTML5
+* CSS3
+* JavaScript or TypeScript
+* Vite
+* React or another suitable component framework, if justified.
+
+Graphics:
+
+* SVG for electrical schematics.
+* Canvas for interactive editors and simulation.
+* Three.js for future 3D industrial environments.
+
+Backend:
+
+* Supabase Authentication.
+* Supabase PostgreSQL.
+* Supabase Storage.
+* Supabase Row Level Security.
+
+Deployment:
+
+* Vercel.
+* GitHub.
+
+Engineering architecture:
+
+* Independent electrical simulation engine.
+* Independent PLC execution engine.
+* Ladder interpreter.
+* Input/output mapping system.
+* Component library.
+* Project serialization and persistence system.
+
+Do not mix the visual interface with the simulation engine.
+
+The PLC runtime must work independently of the graphical editor.
+
+Use clean, reusable, documented code.
+
+5. MAIN APPLICATION INTERFACE
+
+Create a professional industrial engineering interface.
+
+Design direction:
+
+* Modern engineering software.
+* Professional dark theme by default.
+* Optional light theme.
+* Dark navy, charcoal, graphite and restrained green/blue accents.
+* Clean typography.
+* Technical panels and precise alignment.
+* Responsive layout, prioritising desktop engineering workflows.
+* Functional toolbars and contextual properties panels.
+
+The main application must include:
+
+A. SIDEBAR
+
+* Dashboard
+* My Projects
+* Electrical Design
+* PLC Programming
+* Virtual Assembly
+* Industrial Simulation
+* Component Library
+* Learning Center
+* Settings
+
+B. DASHBOARD
+
+Display:
+
+* Welcome message.
+* Recent projects.
+* Create New Project button.
+* Project statistics.
+* Quick access to engineering modules.
+* Recently used components.
+* Learning resources.
+* Simulation status.
+
+C. PROJECT MANAGEMENT
+
+Allow users to:
+
+* Create projects.
+* Name projects.
+* Add descriptions.
+* Select project types.
+* Save projects.
+* Duplicate projects.
+* Delete projects with confirmation.
+* Open existing projects.
+* Export and import project files.
+
+Project types:
+
+* Electrical installation.
+* Motor control.
+* PLC automation.
+* Industrial conveyor.
+* Pump control.
+* Industrial process.
+* Custom project.
+
+6. MODULE 1 — ELECTRICAL DESIGN EDITOR
+
+Develop an interactive electrical schematic editor.
+
+The editor must support:
+
+* Infinite or pannable workspace.
+* Zoom in and zoom out.
+* Grid and snapping.
+* Component placement.
+* Component rotation.
+* Component deletion.
+* Wire drawing.
+* Wire connections.
+* Component selection.
+* Multi-selection.
+* Undo and redo.
+* Copy and paste.
+* Automatic or assisted alignment.
+* Component properties.
+* Project saving.
+
+Component library:
+
+POWER COMPONENTS:
+
+* Circuit breakers.
+* Fuses.
+* Main switches.
+* Power supplies.
+* Transformers.
+* Three-phase power sources.
+* Neutral and protective earth terminals.
+
+CONTROL COMPONENTS:
+
+* Normally open contacts.
+* Normally closed contacts.
+* Push buttons.
+* Emergency stop buttons.
+* Selector switches.
+* Relays.
+* Contactors.
+* Auxiliary contacts.
+* Thermal overload relays.
+* Timers.
+* Indicator lamps.
+
+MOTOR COMPONENTS:
+
+* Single-phase motors.
+* Three-phase motors.
+* Star-delta starters.
+* Motor protection devices.
+
+PLC COMPONENTS:
+
+* PLC CPU.
+* Digital inputs.
+* Digital outputs.
+* Analog inputs.
+* Analog outputs.
+* Expansion modules.
+* Communication modules.
+
+SENSORS:
+
+* Inductive proximity sensors.
+* Capacitive sensors.
+* Photoelectric sensors.
+* Limit switches.
+* Temperature sensors.
+* Pressure sensors.
+* Level sensors.
+* Encoders.
+
+Use IEC-style electrical symbols and consistent component identifiers.
+
+The editor must support electrical connection validation.
+
+Examples:
+
+* Detect unconnected terminals.
+* Detect invalid connections.
+* Identify missing supply connections.
+* Detect short circuits in supported simulation models.
+* Display component references.
+
+The application should support the creation of control diagrams and power diagrams separately.
+
+7. MODULE 2 — PLC PROGRAMMING EDITOR
+
+Develop a PLC programming environment.
+
+Initial programming language: Ladder Diagram (LD).
+
+The Ladder editor must support:
+
+* Multiple networks.
+* Rungs.
+* Normally open contacts.
+* Normally closed contacts.
+* Output coils.
+* Negated coils.
+* Set and reset coils.
+* Timers.
+* Counters.
+* Comparators.
+* Logical operations.
+* Arithmetic operations.
+* Variables and memory addresses.
+* Symbolic variable names.
+* Input and output addressing.
+* Online monitoring.
+* Program validation.
+
+Example addresses:
+
+* I0.0: Start button.
+* I0.1: Stop button.
+* I0.2: Emergency stop.
+* I0.3: Motor overload.
+* Q0.0: Motor contactor.
+* Q0.1: Running indicator.
+* M0.0: Internal memory.
+
+Implement a real Ladder execution engine.
+
+Do not simply display Ladder diagrams as images.
+
+The runtime must:
+
+1. Read the input image table.
+2. Execute PLC networks in the defined order.
+3. Evaluate contacts and logical expressions.
+4. Update internal memory.
+5. Update output image table.
+6. Repeat the PLC scan cycle.
+
+Implement:
+
+* TON timer.
+* TOF timer.
+* TP timer.
+* CTU counter.
+* CTD counter.
+* SET/RESET.
+* Rising and falling edge detection.
+* Boolean operations.
+* Comparison operations.
+
+Display:
+
+* RUN/STOP state.
+* Scan cycle information.
+* Variable monitoring.
+* Active and inactive contacts.
+* Energised coils.
+* Timer and counter values.
+* Execution errors.
+
+Structure the engine to support future IEC 61131-3 languages:
+
+* FBD.
+* Structured Text.
+* SFC.
+
+Clearly document which PLC instructions are supported.
+
+8. MODULE 3 — VIRTUAL ELECTRICAL ASSEMBLY
+
+Create an interactive virtual electrical panel assembly environment.
+
+Users should be able to:
+
+* Create a control cabinet.
+* Add DIN rails.
+* Position components.
+* Add circuit breakers.
+* Mount contactors.
+* Install relays.
+* Install PLCs.
+* Add terminal blocks.
+* Configure cable connections.
+* Organise wiring.
+* View component labels and references.
+
+Include:
+
+* Front view of the electrical cabinet.
+* Component dimensions.
+* Alignment and positioning tools.
+* Properties panel.
+* Basic assembly validation.
+
+Plan future support for a 3D cabinet using Three.js.
+
+9. MODULE 4 — INDUSTRIAL SIMULATION ENGINE
+
+Develop an actual industrial simulation environment.
+
+Supported virtual equipment:
+
+* Electric motors.
+* Conveyor belts.
+* Pumps.
+* Fans.
+* Pneumatic cylinders.
+* Valves.
+* Sensors.
+* Push buttons.
+* Emergency stops.
+* Limit switches.
+* Indicator lamps.
+* Tanks.
+* Level indicators.
+* Temperature sensors.
+
+Simulation controls:
+
+* START.
+* PAUSE.
+* STOP.
+* RESET.
+* Single-cycle execution, where supported.
+* Simulation speed adjustment.
+
+Users must be able to interact with virtual equipment.
+
+Example:
+When a user presses a virtual START button, the corresponding PLC input must change state. The PLC program must execute and activate the appropriate output. The motor or conveyor must then respond visually.
+
+Implement real state transitions, not decorative animations.
+
+10. MODULE 5 — PLC INPUT/OUTPUT MAPPING
+
+Develop a central I/O mapping system.
+
+Users must be able to connect:
+
+Physical-style virtual input → PLC input address.
+
+PLC output address → Virtual actuator.
+
+Example:
+
+START BUTTON → I0.0
+
+STOP BUTTON → I0.1
+
+PROXIMITY SENSOR → I0.2
+
+MOTOR CONTACTOR → Q0.0
+
+RUNNING LAMP → Q0.1
+
+The mapping must be configurable and persistent.
+
+Provide a visual I/O monitoring panel.
+
+11. MODULE 6 — COMPONENT LIBRARY
+
+Create a searchable component library.
+
+Each component should contain:
+
+* Unique identifier.
+* Name.
+* Category.
+* Description.
+* Symbol or visual representation.
+* Terminals.
+* Electrical properties.
+* Simulation properties.
+* Configurable parameters.
+
+Use reusable component definitions.
+
+Prepare the library for future custom components and user-created component collections.
+
+12. MODULE 7 — LEARNING CENTER
+
+Create a technical learning environment.
+
+Include practical exercises covering:
+
+ELECTRICAL ENGINEERING:
+
+* Electrical symbols.
+* Control circuits.
+* Power circuits.
+* Contactors and relays.
+* Motor starters.
+* Electrical protection.
+
+PLC PROGRAMMING:
+
+* Introduction to PLCs.
+* Digital inputs and outputs.
+* Ladder programming.
+* Timers.
+* Counters.
+* Sequential control.
+* Fault diagnosis.
+
+INDUSTRIAL AUTOMATION:
+
+* Conveyor automation.
+* Pump control.
+* Tank filling.
+* Motor control.
+* Sensor integration.
+* Industrial process automation.
+
+Each exercise should include:
+
+* Objective.
+* Instructions.
+* Initial conditions.
+* Expected behaviour.
+* Practical task.
+* Validation criteria.
+
+13. DATABASE AND PROJECT DATA
+
+Prepare a scalable PostgreSQL schema.
+
+Suggested entities:
+
+* users
+* profiles
+* projects
+* project_files
+* electrical_components
+* component_connections
+* plc_programs
+* plc_variables
+* io_mappings
+* simulations
+* simulation_results
+* learning_exercises
+* user_progress
+
+Use Supabase Row Level Security.
+
+Users must only access their own private projects unless they explicitly share them.
+
+Store engineering project data in a versioned JSON format.
+
+Include schema versioning and validation.
+
+14. EXPORT AND IMPORT
+
+Provide future-compatible support for:
+
+* JSON project export/import.
+* PDF electrical diagram export.
+* SVG schematic export.
+* PNG image export.
+* PLC program export.
+* Project sharing.
+
+Do not claim compatibility with Siemens, EPLAN or other proprietary formats unless actual import/export functionality has been implemented and tested.
+
+15. ENGINEERING QUALITY REQUIREMENTS
+
+This is an engineering platform.
+
+Therefore:
+
+* Electrical symbols must be technically consistent.
+* PLC instructions must have defined execution semantics.
+* Timers and counters must behave correctly.
+* Inputs and outputs must be synchronised with the simulation.
+* Connections must be validated.
+* Project data must be saved reliably.
+* The system must handle invalid configurations.
+* Errors must be understandable.
+* Units must be explicit.
+* Simulation assumptions must be documented.
+
+Use automated unit tests for the PLC runtime, electrical validation and simulation engine.
+
+Create test cases for:
+
+* Start/stop motor control.
+* Self-holding contactor.
+* Emergency stop.
+* TON timer.
+* CTU counter.
+* Conveyor with two sensors.
+* Pump with tank level control.
+
+Do not claim industrial safety certification.
+
+16. SECURITY AND PERFORMANCE
+
+Implement:
+
+* Secure authentication.
+* Row Level Security.
+* Input validation.
+* Error handling.
+* Safe project serialization.
+* Efficient rendering.
+* Separation between user data and application logic.
+
+Do not execute arbitrary user-supplied JavaScript as PLC code.
+
+Use a controlled instruction interpreter.
+
+17. DEVELOPMENT ROADMAP
+
+Develop the product incrementally.
+
+PHASE 1 — FOUNDATION:
+
+* Application architecture.
+* Dashboard.
+* Navigation.
+* Project management.
+* Component library foundation.
+
+PHASE 2 — ELECTRICAL EDITOR:
+
+* Electrical canvas.
+* Symbols.
+* Wires.
+* Connections.
+* Component properties.
+
+PHASE 3 — PLC PROGRAMMING:
+
+* Ladder editor.
+* Variables.
+* Runtime.
+* Timers.
+* Counters.
+* Monitoring.
+
+PHASE 4 — SIMULATION:
+
+* I/O mapping.
+* Motors.
+* Sensors.
+* Actuators.
+* Industrial processes.
+
+PHASE 5 — VIRTUAL ASSEMBLY:
+
+* Electrical cabinet.
+* DIN rails.
+* Components.
+* Wiring.
+
+PHASE 6 — ADVANCED PLATFORM:
+
+* 3D environment.
+* FBD.
+* Structured Text.
+* User accounts.
+* Cloud projects.
+* Learning Center.
+
+18. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+Do not attempt to implement the entire system as a single giant component.
+
+Work with independent modules.
+
+Do not create non-functional buttons or fake simulation controls.
+
+Do not use static screenshots as substitutes for functional editors.
+
+Do not generate placeholder components that appear functional but have no behaviour.
+
+Every implemented feature must have a clear working scope.
+
+When a feature is not yet implemented, mark it as planned or coming soon.
+
+Prefer working functionality over visual complexity.
+
+Do not silently remove or replace existing functionality during updates.
+
+Keep the application runnable throughout development.
+
+Provide clear installation and execution instructions.
+
+19. FIRST DELIVERY — INDUSTRIALLAB V0.1
+
+Start by producing a working V0.1.
+
+The first delivery must include:
+
+1. Professional dashboard.
+2. IndustrialLab identity and visual design.
+3. Sidebar navigation.
+4. Project creation.
+5. Project listing.
+6. Project opening and deletion.
+7. Search and filtering.
+8. Component library overview.
+9. Responsive desktop-oriented interface.
+10. Local project persistence.
+
+Also prepare the architecture and empty module boundaries for the future electrical editor, Ladder editor and simulation engine.
+
+The dashboard must be genuinely interactive.
+
+Provide:
+
+* Complete source code.
+* Complete project structure.
+* package.json.
+* Installation instructions.
+* Development instructions.
+* Testing instructions.
+* A list of implemented and pending features.
+
+20. FINAL EXPECTATION
+
+Build IndustrialLab as a serious, extensible industrial engineering software product.
+
+The objective is to create an integrated virtual laboratory where a user can:
+
+DRAW AN ELECTRICAL CIRCUIT
+↓
+ASSEMBLE THE ELECTRICAL PANEL
+↓
+PROGRAM THE PLC
+↓
+MAP THE INPUTS AND OUTPUTS
+↓
+RUN THE SIMULATION
+↓
+MONITOR AND DEBUG THE INDUSTRIAL PROCESS
+
+Begin with the V0.1 implementation.
+
+Make sound architectural decisions, explain them briefly and deliver runnable code rather than just a development proposal.
+
+The result must be a working foundation for a professional industrial automation platform.
