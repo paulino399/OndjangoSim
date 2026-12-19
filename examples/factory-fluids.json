@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "id": "0d73a1dd-ca43-409a-8d01-8173f91d90d6",
+  "name": "Terminal de transferência personalizável",
+  "description": "IndustrialLab V1.8 · Exemplo editável",
+  "type": "plc",
+  "createdAt": "2026-12-18T15:18:40.645Z",
+  "updatedAt": "2026-12-18T15:18:40.645Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "ST",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Marcha",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Paragem",
+          "initial": false
+        },
+        {
+          "address": "I0.2",
+          "name": "Nível alto",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Bomba",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Válvula",
+          "initial": false
+        }
+      ],
+      "st": "Q0.0 := (I0.0 OR Q0.0) AND NOT I0.1 AND NOT I0.2; Q0.1 := Q0.0;",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "Q0.0",
+        "Q0.1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "factory": {
+      "enabled": true,
+      "width": 20,
+      "depth": 12,
+      "objects": [
+        {
+          "id": "d1d9c49b-2bde-454f-b915-47357b1aa463",
+          "type": "tank",
+          "name": "TK-01 · Origem",
+          "x": 3,
+          "z": 5,
+          "rotation": 0,
+          "width": 2,
+          "depth": 2,
+          "height": 3,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "capacity": 2000,
+          "initialLevel": 1600,
+          "levelLimit": 1800
+        },
+        {
+          "id": "048995a7-71f9-4b2c-8dd5-1b5073334851",
+          "type": "tank",
+          "name": "TK-02 · Destino",
+          "x": 14,
+          "z": 5,
+          "rotation": 0,
+          "width": 2,
+          "depth": 2,
+          "height": 3,
+          "speed": 1,
+          "tag": "I0.2",
+          "active": false,
+          "capacity": 1200,
+          "initialLevel": 100,
+          "levelLimit": 1000
+        },
+        {
+          "id": "ddbd631e-7412-4d4d-835c-31d3d3622871",
+          "type": "pump",
+          "name": "P-01 · Bomba",
+          "x": 6,
+          "z": 5,
+          "rotation": 0,
+          "width": 1.45,
+          "depth": 0.85,
+          "height": 0.85,
+          "speed": 1,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "bb139280-60d4-46ec-8cb9-f1d2b8b3eba9",
+          "type": "valve",
+          "name": "V-01 · Válvula",
+          "x": 10,
+          "z": 5,
+          "rotation": 0,
+          "width": 1,
+          "depth": 0.65,
+          "height": 1.05,
+          "speed": 1,
+          "tag": "Q0.1",
+          "active": false
+        },
+        {
+          "id": "dbf9e41e-559a-4571-84d7-09c6b49e1f72",
+          "type": "centrifuge",
+          "name": "Centrifugadora demonstrativa",
+          "x": 8,
+          "z": 2.5,
+          "rotation": 0,
+          "width": 1.65,
+          "depth": 1.15,
+          "height": 1.35,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "2821ae46-c9cc-4490-9972-202abab0927c",
+          "type": "compressor",
+          "name": "Compressor (cenário) 6",
+          "x": 11,
+          "z": 2.5,
+          "rotation": 0,
+          "width": 1.8,
+          "depth": 0.85,
+          "height": 1.2,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "60ebdc22-0892-4c42-9901-2c12ed7aab29",
+          "type": "cabinet",
+          "name": "Armário de controlo 7",
+          "x": 4,
+          "z": 8,
+          "rotation": 0,
+          "width": 0.85,
+          "depth": 0.65,
+          "height": 1.9,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "3ea43f13-e34a-4741-9c7e-368899ab8db4",
+          "type": "button",
+          "name": "Marcha",
+          "x": 6,
+          "z": 8,
+          "rotation": 0,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 1,
+          "speed": 1,
+          "tag": "I0.0",
+          "active": false
+        },
+        {
+          "id": "28100bbd-cba2-4dad-b507-b06970bbf0b4",
+          "type": "button",
+          "name": "Paragem",
+          "x": 7,
+          "z": 8,
+          "rotation": 0,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 1,
+          "speed": 1,
+          "tag": "I0.1",
+          "active": false
+        },
+        {
+          "id": "e3eb19fe-cfa0-457e-a252-9d359aafe77e",
+          "type": "hmi-terminal",
+          "name": "Terminal HMI (cenário) 10",
+          "x": 9,
+          "z": 8,
+          "rotation": 0,
+          "width": 0.8,
+          "depth": 0.65,
+          "height": 1.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        }
+      ],
+      "fluidLinks": [
+        {
+          "id": "83729530-6cb1-4948-a3ac-454c67c97708",
+          "from": "d1d9c49b-2bde-454f-b915-47357b1aa463",
+          "to": "048995a7-71f9-4b2c-8dd5-1b5073334851",
+          "pump": "ddbd631e-7412-4d4d-835c-31d3d3622871",
+          "valve": "bb139280-60d4-46ec-8cb9-f1d2b8b3eba9",
+          "rate": 20
+        }
+      ],
+      "environment": "warehouse"
+    }
+  }
+}
