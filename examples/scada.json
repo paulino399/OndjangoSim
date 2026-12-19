@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "368ca78a-b9d4-49b0-9c48-a83c1d61cc0d",
+  "name": "Estação HMI / SCADA",
+  "description": "Sinótico, setpoint analógico, tendência, alarmes e receitas.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:52:20.581Z",
+  "updatedAt": "2026-12-16T23:52:20.581Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "ST",
+      "networks": [],
+      "variables": [
+        {
+          "address": "AI0",
+          "name": "Setpoint",
+          "initial": 60
+        },
+        {
+          "address": "AQ0",
+          "name": "Comando",
+          "initial": 0
+        }
+      ],
+      "st": "Q0.0 := (I0.0 OR Q0.0) AND NOT I0.1; IF Q0.0 THEN IF AI0 > 100 THEN AQ0 := 100; ELSIF AI0 < 0 THEN AQ0 := 0; ELSE AQ0 := AI0; END_IF; ELSE AQ0 := 0; END_IF;",
+      "steps": [],
+      "watch": [
+        "AI0",
+        "AQ0",
+        "Q0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [
+        {
+          "id": "6a3a6086-373e-4598-8e6e-528b75f476b4",
+          "type": "motor",
+          "name": "Motor",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 40,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": [
+        {
+          "id": "1ae61fcf-2dff-4340-950d-d1f2919aa884",
+          "equipmentId": "6a3a6086-373e-4598-8e6e-528b75f476b4",
+          "address": "AQ0"
+        }
+      ]
+    },
+    "hmi": {
+      "width": 900,
+      "height": 520,
+      "widgets": [
+        {
+          "id": "f421e56c-8bc9-48fe-bca5-cccd4bd86684",
+          "type": "label",
+          "label": "ESTAÇÃO DE PRODUÇÃO",
+          "tag": "",
+          "x": 20,
+          "y": 15,
+          "width": 860,
+          "height": 55,
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "e9794acb-84e2-457d-b6dd-5085d1ef4f03",
+          "type": "button",
+          "label": "Marcha",
+          "tag": "I0.0",
+          "x": 20,
+          "y": 84,
+          "width": 190,
+          "height": 105,
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "bb902165-a43d-4224-a0ed-90042f3aa5a1",
+          "type": "button",
+          "label": "Paragem",
+          "tag": "I0.1",
+          "x": 230,
+          "y": 84,
+          "width": 190,
+          "height": 105,
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "bd747eda-cd47-4477-b9a8-728d846c527e",
+          "type": "indicator",
+          "label": "Motor",
+          "tag": "Q0.0",
+          "x": 440,
+          "y": 84,
+          "width": 190,
+          "height": 105,
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "a2b9ce9c-282b-40cb-ad3b-60125e7f5dee",
+          "type": "indicator",
+          "label": "Sensor",
+          "tag": "I0.2",
+          "x": 650,
+          "y": 84,
+          "width": 190,
+          "height": 105,
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "5b2428a5-1473-4cc4-937e-deab368a2cf4",
+          "type": "setpoint",
+          "label": "Velocidade solicitada",
+          "tag": "AI0",
+          "x": 20,
+          "y": 204,
+          "width": 190,
+          "height": 115,
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "value": 1
+        },
+        {
+          "id": "e8567528-0736-49ac-9bfb-70c90b0c121e",
+          "type": "gauge",
+          "label": "Comando motor",
+          "tag": "AQ0",
+          "x": 230,
+          "y": 204,
+          "width": 190,
+          "height": 115,
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "value": 1
+        },
+        {
+          "id": "7c431212-2629-4a5f-94c4-30dda7ef22b6",
+          "type": "trend",
+          "label": "Velocidade / comando",
+          "tag": "AQ0",
+          "x": 440,
+          "y": 204,
+          "width": 400,
+          "height": 190,
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "value": 1
+        },
+        {
+          "id": "75fa977e-167c-4b22-84f9-ccc7621a882a",
+          "type": "numeric",
+          "label": "Setpoint",
+          "tag": "AI0",
+          "x": 20,
+          "y": 334,
+          "width": 190,
+          "height": 105,
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        }
+      ],
+      "alarms": [
+        {
+          "id": "000c1e57-3483-4939-a5d6-7120d4f738a3",
+          "label": "Setpoint elevado",
+          "tag": "AI0",
+          "op": ">",
+          "threshold": 80,
+          "priority": "warning"
+        }
+      ],
+      "recipes": [
+        {
+          "id": "4c92dae3-b024-4eb1-b163-41435a7600c0",
+          "name": "Produção lenta",
+          "values": [
+            {
+              "tag": "AI0",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "id": "902949ff-9b7e-438b-929e-7229c52c8aa2",
+          "name": "Produção rápida",
+          "values": [
+            {
+              "tag": "AI0",
+              "value": 75
+            }
+          ]
+        }
+      ],
+      "historyTags": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "Q0.0",
+        "AI0",
+        "AQ0"
+      ]
+    }
+  }
+}
