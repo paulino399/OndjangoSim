@@ -1,0 +1,2278 @@
+{
+  "schemaVersion": 1,
+  "id": "8c8d4d2b-cffa-405a-b306-a21a84ea0835",
+  "name": "Complexo industrial integrado · IL-901",
+  "description": "IndustrialLab V1.9 · 73 equipamentos em 6 setores, com PLC, SCADA, receitas e redes industriais virtuais.",
+  "type": "plc",
+  "createdAt": "2026-12-18T15:38:44.605Z",
+  "updatedAt": "2026-12-18T15:38:44.605Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "ST",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Marcha física",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Paragem física",
+          "initial": false
+        },
+        {
+          "address": "I2.0",
+          "name": "Marcha HMI",
+          "initial": false
+        },
+        {
+          "address": "I2.1",
+          "name": "Paragem HMI",
+          "initial": false
+        },
+        {
+          "address": "M0",
+          "name": "Sistema em marcha",
+          "initial": false
+        },
+        {
+          "address": "I3.0",
+          "name": "Falha de ar comprimido",
+          "initial": false
+        },
+        {
+          "address": "I3.1",
+          "name": "Falha da centrifugadora",
+          "initial": false
+        },
+        {
+          "address": "I3.2",
+          "name": "Bloqueio da encaixotadora",
+          "initial": false
+        },
+        {
+          "address": "I3.3",
+          "name": "Expedição indisponível",
+          "initial": false
+        },
+        {
+          "address": "I3.4",
+          "name": "Defeitos de inspeção",
+          "initial": false
+        },
+        {
+          "address": "I10.0",
+          "name": "Preparação cheia",
+          "initial": false
+        },
+        {
+          "address": "I10.1",
+          "name": "Pulmão cheio",
+          "initial": false
+        },
+        {
+          "address": "I10.2",
+          "name": "Água insuficiente",
+          "initial": false
+        },
+        {
+          "address": "I10.3",
+          "name": "Concentrado insuficiente",
+          "initial": false
+        },
+        {
+          "address": "I10.4",
+          "name": "Bebida insuficiente",
+          "initial": false
+        },
+        {
+          "address": "I10.5",
+          "name": "Ar disponível",
+          "initial": false
+        },
+        {
+          "address": "I10.6",
+          "name": "Palete cheia",
+          "initial": false
+        },
+        {
+          "address": "I10.7",
+          "name": "Armazém cheio",
+          "initial": false
+        },
+        {
+          "address": "I11.0",
+          "name": "Diesel tratado cheio",
+          "initial": false
+        },
+        {
+          "address": "I11.1",
+          "name": "Rejeitado cheio",
+          "initial": false
+        },
+        {
+          "address": "I11.2",
+          "name": "Diesel bruto vazio",
+          "initial": false
+        },
+        {
+          "address": "I11.3",
+          "name": "Carga diesel cheia",
+          "initial": false
+        },
+        {
+          "address": "I11.4",
+          "name": "Diesel tratado vazio",
+          "initial": false
+        },
+        {
+          "address": "I11.5",
+          "name": "Grades à espera",
+          "initial": false
+        },
+        {
+          "address": "I11.6",
+          "name": "Armazém com paletes",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Transportadores / alimentação",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Lavadora",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Inspetora",
+          "initial": false
+        },
+        {
+          "address": "Q0.3",
+          "name": "Enchedora",
+          "initial": false
+        },
+        {
+          "address": "Q0.4",
+          "name": "Capsuladora",
+          "initial": false
+        },
+        {
+          "address": "Q0.5",
+          "name": "Rotuladora",
+          "initial": false
+        },
+        {
+          "address": "Q0.6",
+          "name": "Encaixotadora",
+          "initial": false
+        },
+        {
+          "address": "Q0.7",
+          "name": "Robô paletizador",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Bomba água",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Válvula água",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Bomba concentrado",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Válvula concentrado",
+          "initial": false
+        },
+        {
+          "address": "Q1.4",
+          "name": "Misturador",
+          "initial": false
+        },
+        {
+          "address": "Q1.5",
+          "name": "Compressor",
+          "initial": false
+        },
+        {
+          "address": "Q1.6",
+          "name": "Bomba bebida",
+          "initial": false
+        },
+        {
+          "address": "Q1.7",
+          "name": "Válvula bebida",
+          "initial": false
+        },
+        {
+          "address": "Q2.0",
+          "name": "Bomba diesel bruto",
+          "initial": false
+        },
+        {
+          "address": "Q2.1",
+          "name": "Válvula diesel bruto",
+          "initial": false
+        },
+        {
+          "address": "Q2.2",
+          "name": "Centrifugadora",
+          "initial": false
+        },
+        {
+          "address": "Q2.3",
+          "name": "Bomba carga diesel",
+          "initial": false
+        },
+        {
+          "address": "Q2.4",
+          "name": "Válvula carga diesel",
+          "initial": false
+        },
+        {
+          "address": "Q2.5",
+          "name": "AGV armazém",
+          "initial": false
+        },
+        {
+          "address": "Q2.6",
+          "name": "Expedição",
+          "initial": false
+        },
+        {
+          "address": "Q2.7",
+          "name": "Indicadores marcha",
+          "initial": false
+        },
+        {
+          "address": "AI0",
+          "name": "Receita virtual",
+          "initial": 0
+        },
+        {
+          "address": "AI10",
+          "name": "Bebida no pulmão (L)",
+          "initial": 0
+        },
+        {
+          "address": "AI11",
+          "name": "Pressão virtual (bar)",
+          "initial": 0
+        },
+        {
+          "address": "AI12",
+          "name": "Garrafas embaladas",
+          "initial": 0
+        },
+        {
+          "address": "AI13",
+          "name": "Grades produzidas",
+          "initial": 0
+        },
+        {
+          "address": "AI14",
+          "name": "Paletes no armazém",
+          "initial": 0
+        },
+        {
+          "address": "AI15",
+          "name": "Paletes expedidas",
+          "initial": 0
+        },
+        {
+          "address": "AI16",
+          "name": "Diesel tratado (L)",
+          "initial": 0
+        },
+        {
+          "address": "AI17",
+          "name": "Diesel carregado (L)",
+          "initial": 0
+        },
+        {
+          "address": "AI18",
+          "name": "Rejeitado diesel (L)",
+          "initial": 0
+        },
+        {
+          "address": "AI19",
+          "name": "Garrafas rejeitadas",
+          "initial": 0
+        },
+        {
+          "address": "AI20",
+          "name": "Bebida envasada (L)",
+          "initial": 0
+        },
+        {
+          "address": "AI21",
+          "name": "Preparação (L)",
+          "initial": 0
+        },
+        {
+          "address": "AI22",
+          "name": "Água (L)",
+          "initial": 0
+        },
+        {
+          "address": "AI23",
+          "name": "Concentrado (L)",
+          "initial": 0
+        },
+        {
+          "address": "AI24",
+          "name": "Diesel bruto (L)",
+          "initial": 0
+        },
+        {
+          "address": "AI25",
+          "name": "Grades na palete",
+          "initial": 0
+        }
+      ],
+      "st": "M0 := (I0.0 OR I2.0 OR M0) AND NOT (I0.1 OR I2.1);\nQ1.5 := M0 AND NOT I3.0;\nQ0.0 := M0 AND I10.5 AND NOT I11.5 AND NOT I3.2;\nQ0.1 := M0 AND I10.5;\nQ0.2 := M0 AND I10.5;\nQ0.3 := M0 AND I10.5 AND NOT I10.4;\nQ0.4 := M0 AND I10.5;\nQ0.5 := M0 AND I10.5;\nQ0.6 := M0 AND I10.5 AND NOT I3.2 AND NOT I11.5;\nQ0.7 := M0 AND NOT I10.6;\nQ1.0 := M0 AND NOT I10.0 AND NOT I10.2 AND NOT I10.3;\nQ1.1 := Q1.0;\nQ1.2 := Q1.0;\nQ1.3 := Q1.2;\nQ1.4 := M0;\nQ1.6 := M0 AND NOT I10.1;\nQ1.7 := Q1.6;\nQ2.0 := M0 AND NOT I11.0 AND NOT I11.1 AND NOT I11.2 AND NOT I3.1;\nQ2.1 := Q2.0;\nQ2.2 := Q2.0;\nQ2.3 := M0 AND NOT I11.3 AND NOT I11.4;\nQ2.4 := Q2.3;\nQ2.5 := M0;\nQ2.6 := M0 AND NOT I3.3;\nQ2.7 := M0;",
+      "steps": [],
+      "watch": [
+        "M0",
+        "I10.5",
+        "I10.4",
+        "I10.6",
+        "I11.5",
+        "Q0.0",
+        "Q0.3",
+        "Q0.6",
+        "Q0.7",
+        "Q1.5",
+        "Q2.2",
+        "Q2.5",
+        "Q2.6",
+        "AI10",
+        "AI11",
+        "AI12",
+        "AI13",
+        "AI14",
+        "AI15",
+        "AI17",
+        "AI18",
+        "AI20"
+      ]
+    },
+    "assembly": {
+      "cabinet": {
+        "width": 850,
+        "height": 900,
+        "depth": 260
+      },
+      "rails": [
+        {
+          "id": "730414a4-daa6-401b-b645-dce275b76d42",
+          "x": 40,
+          "y": 160,
+          "width": 770
+        },
+        {
+          "id": "9ddf20ab-9ebd-4692-85ce-1f6719858d71",
+          "x": 40,
+          "y": 360,
+          "width": 770
+        }
+      ],
+      "components": [
+        {
+          "id": "efd88995-c0d9-4670-8299-cf5b718b4592",
+          "ref": "QF",
+          "label": "QF-1",
+          "railId": "730414a4-daa6-401b-b645-dce275b76d42",
+          "x": 40,
+          "y": 117.5,
+          "width": 36,
+          "height": 85,
+          "depth": 60
+        },
+        {
+          "id": "d7eb0956-87eb-4734-8e08-8b945d3ffd2f",
+          "ref": "PS",
+          "label": "PS-2",
+          "railId": "730414a4-daa6-401b-b645-dce275b76d42",
+          "x": 79,
+          "y": 105,
+          "width": 90,
+          "height": 110,
+          "depth": 60
+        },
+        {
+          "id": "2c834f63-043d-46ff-bd33-e21b9c7630c1",
+          "ref": "CPU",
+          "label": "CPU-3",
+          "railId": "730414a4-daa6-401b-b645-dce275b76d42",
+          "x": 172,
+          "y": 110,
+          "width": 72,
+          "height": 100,
+          "depth": 60
+        },
+        {
+          "id": "3560b690-569f-4d7e-ae30-47f023e9a04a",
+          "ref": "DI",
+          "label": "DI-4",
+          "railId": "730414a4-daa6-401b-b645-dce275b76d42",
+          "x": 247,
+          "y": 110,
+          "width": 72,
+          "height": 100,
+          "depth": 60
+        },
+        {
+          "id": "85fee0f9-fd31-4eec-89e3-3f238682601c",
+          "ref": "DO",
+          "label": "DO-5",
+          "railId": "730414a4-daa6-401b-b645-dce275b76d42",
+          "x": 322,
+          "y": 110,
+          "width": 72,
+          "height": 100,
+          "depth": 60
+        },
+        {
+          "id": "aad01417-7ccf-493f-9a66-c676ae56140b",
+          "ref": "AI",
+          "label": "AI-6",
+          "railId": "730414a4-daa6-401b-b645-dce275b76d42",
+          "x": 397,
+          "y": 110,
+          "width": 72,
+          "height": 100,
+          "depth": 60
+        },
+        {
+          "id": "f96b8c77-128c-4b4c-aa11-42b9f55a9301",
+          "ref": "AO",
+          "label": "AO-7",
+          "railId": "730414a4-daa6-401b-b645-dce275b76d42",
+          "x": 472,
+          "y": 110,
+          "width": 72,
+          "height": 100,
+          "depth": 60
+        },
+        {
+          "id": "8d21c9fc-e64f-489f-ba5b-5546a467954b",
+          "ref": "COM",
+          "label": "COM-8",
+          "railId": "730414a4-daa6-401b-b645-dce275b76d42",
+          "x": 547,
+          "y": 110,
+          "width": 72,
+          "height": 100,
+          "depth": 60
+        },
+        {
+          "id": "fadbc547-1137-4778-8f5d-c28806dc9c96",
+          "ref": "KM",
+          "label": "KM-9",
+          "railId": "9ddf20ab-9ebd-4692-85ce-1f6719858d71",
+          "x": 40,
+          "y": 315,
+          "width": 50,
+          "height": 90,
+          "depth": 60
+        },
+        {
+          "id": "f71db4d6-7206-4c19-a922-e9c99d8e98fc",
+          "ref": "FR",
+          "label": "FR-10",
+          "railId": "9ddf20ab-9ebd-4692-85ce-1f6719858d71",
+          "x": 93,
+          "y": 315,
+          "width": 50,
+          "height": 90,
+          "depth": 60
+        },
+        {
+          "id": "7934d3ea-b719-4c4e-bfd6-ab7951d7e43a",
+          "ref": "N",
+          "label": "N-11",
+          "railId": "9ddf20ab-9ebd-4692-85ce-1f6719858d71",
+          "x": 146,
+          "y": 327.5,
+          "width": 15,
+          "height": 65,
+          "depth": 60
+        },
+        {
+          "id": "457dfce3-7aa4-4755-bd59-5e52181da019",
+          "ref": "PE",
+          "label": "PE-12",
+          "railId": "9ddf20ab-9ebd-4692-85ce-1f6719858d71",
+          "x": 164,
+          "y": 327.5,
+          "width": 15,
+          "height": 65,
+          "depth": 60
+        }
+      ],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "factory": {
+      "enabled": true,
+      "width": 48,
+      "depth": 38,
+      "environment": "campus",
+      "objects": [
+        {
+          "id": "campus-water",
+          "type": "tank",
+          "name": "TK-101 · Água de processo",
+          "x": 3.3,
+          "z": 4.7,
+          "rotation": 0,
+          "width": 2.7,
+          "depth": 2.7,
+          "height": 3.75,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "capacity": 1600,
+          "initialLevel": 1300,
+          "levelLimit": 1550,
+          "fluid": "water"
+        },
+        {
+          "id": "campus-syrup",
+          "type": "tank",
+          "name": "TK-102 · Concentrado",
+          "x": 3.3,
+          "z": 9,
+          "rotation": 0,
+          "width": 2.7,
+          "depth": 2.7,
+          "height": 3.75,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "capacity": 500,
+          "initialLevel": 350,
+          "levelLimit": 480,
+          "fluid": "syrup"
+        },
+        {
+          "id": "campus-mix",
+          "type": "tank",
+          "name": "TK-103 · Preparação",
+          "x": 14.3,
+          "z": 6.6,
+          "rotation": 0,
+          "width": 2.7,
+          "depth": 2.7,
+          "height": 3.75,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "capacity": 180,
+          "initialLevel": 25,
+          "levelLimit": 140,
+          "fluid": "beverage"
+        },
+        {
+          "id": "campus-buffer",
+          "type": "tank",
+          "name": "TK-104 · Pulmão de produto",
+          "x": 23.2,
+          "z": 6.6,
+          "rotation": 0,
+          "width": 2.7,
+          "depth": 2.7,
+          "height": 3.75,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "capacity": 140,
+          "initialLevel": 12,
+          "levelLimit": 105,
+          "fluid": "beverage"
+        },
+        {
+          "id": "ed5f0056-e844-4d9e-be46-bb5aa1225170",
+          "type": "pump",
+          "name": "P-101 · Água",
+          "x": 7,
+          "z": 4.7,
+          "rotation": 0,
+          "width": 1.45,
+          "depth": 0.85,
+          "height": 0.85,
+          "speed": 1,
+          "tag": "Q1.0",
+          "active": false
+        },
+        {
+          "id": "d55328ee-7556-4417-8880-1db083634a36",
+          "type": "valve",
+          "name": "V-101 · Água",
+          "x": 10.2,
+          "z": 4.7,
+          "rotation": 0,
+          "width": 1,
+          "depth": 0.65,
+          "height": 1.05,
+          "speed": 1,
+          "tag": "Q1.1",
+          "active": false
+        },
+        {
+          "id": "a7d8ae88-3d1e-4e86-ac79-cdb4952cd722",
+          "type": "pump",
+          "name": "P-102 · Concentrado",
+          "x": 7,
+          "z": 9,
+          "rotation": 0,
+          "width": 1.45,
+          "depth": 0.85,
+          "height": 0.85,
+          "speed": 1,
+          "tag": "Q1.2",
+          "active": false
+        },
+        {
+          "id": "7484a0bd-eb74-43ab-9927-3da77cb9b37b",
+          "type": "valve",
+          "name": "V-102 · Concentrado",
+          "x": 10.2,
+          "z": 9,
+          "rotation": 0,
+          "width": 1,
+          "depth": 0.65,
+          "height": 1.05,
+          "speed": 1,
+          "tag": "Q1.3",
+          "active": false
+        },
+        {
+          "id": "campus-mixer",
+          "type": "mixer",
+          "name": "MX-101 · Misturador",
+          "x": 14.3,
+          "z": 9.5,
+          "rotation": 0,
+          "width": 1.7,
+          "depth": 1.7,
+          "height": 2.4,
+          "speed": 1,
+          "tag": "Q1.4",
+          "active": false
+        },
+        {
+          "id": "6fd0aa7e-1c90-4d3d-9a95-39f4e086caf0",
+          "type": "pump",
+          "name": "P-103 · Bebida",
+          "x": 17.9,
+          "z": 6.6,
+          "rotation": 0,
+          "width": 1.45,
+          "depth": 0.85,
+          "height": 0.85,
+          "speed": 1,
+          "tag": "Q1.6",
+          "active": false
+        },
+        {
+          "id": "c76641db-00e1-4757-ba77-9c66bc03d0bc",
+          "type": "valve",
+          "name": "V-103 · Bebida",
+          "x": 20.5,
+          "z": 6.6,
+          "rotation": 0,
+          "width": 1,
+          "depth": 0.65,
+          "height": 1.05,
+          "speed": 1,
+          "tag": "Q1.7",
+          "active": false
+        },
+        {
+          "id": "campus-air",
+          "type": "compressor",
+          "name": "CP-201 · Ar comprimido",
+          "x": 30.5,
+          "z": 5,
+          "rotation": 0,
+          "width": 2.5,
+          "depth": 1.35,
+          "height": 1.55,
+          "speed": 1,
+          "tag": "Q1.5",
+          "active": false
+        },
+        {
+          "id": "8d5cbd2b-5eb6-4230-8420-5c8d5a911085",
+          "type": "cabinet",
+          "name": "QE-201 · Distribuição",
+          "x": 34,
+          "z": 3.8,
+          "rotation": 0,
+          "width": 0.85,
+          "depth": 0.65,
+          "height": 1.9,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "8f6357e4-85f7-4a6f-b08b-63508523d57a",
+          "type": "cabinet",
+          "name": "PLC-201 · Controlo central",
+          "x": 35.3,
+          "z": 3.8,
+          "rotation": 0,
+          "width": 0.85,
+          "depth": 0.65,
+          "height": 1.9,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "e7e3f6b5-2448-4a35-aba8-803c3c85fb30",
+          "type": "cabinet",
+          "name": "VFD-201 · Variadores",
+          "x": 36.6,
+          "z": 3.8,
+          "rotation": 0,
+          "width": 0.85,
+          "depth": 0.65,
+          "height": 1.9,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "4611364a-0d9c-4f52-86f8-8f74325a6589",
+          "type": "hmi-terminal",
+          "name": "HMI · Sala de controlo",
+          "x": 38.5,
+          "z": 5,
+          "rotation": 0,
+          "width": 0.8,
+          "depth": 0.65,
+          "height": 1.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "bde09200-254c-497d-bfc7-369aa90f5cb8",
+          "type": "rack",
+          "name": "Oficina · Peças de manutenção",
+          "x": 42.5,
+          "z": 4.3,
+          "rotation": 0,
+          "width": 5.5,
+          "depth": 1,
+          "height": 3,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "20c14284-fdcb-4f11-8119-b7a1b4b84665",
+          "type": "button",
+          "name": "S-01 · Marcha central",
+          "x": 29.6,
+          "z": 8,
+          "rotation": 0,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 1,
+          "speed": 1,
+          "tag": "I0.0",
+          "active": false
+        },
+        {
+          "id": "88780894-e6bf-483d-abe8-fd45096a9495",
+          "type": "button",
+          "name": "S-02 · Paragem central",
+          "x": 31.1,
+          "z": 8,
+          "rotation": 0,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 1,
+          "speed": 1,
+          "tag": "I0.1",
+          "active": false
+        },
+        {
+          "id": "6c32a92d-51c5-4307-8db9-4e58ffc2fb70",
+          "type": "lamp",
+          "name": "Estado do sistema",
+          "x": 38,
+          "z": 8,
+          "rotation": 0,
+          "width": 0.5,
+          "depth": 0.5,
+          "height": 1.7,
+          "speed": 1,
+          "tag": "Q2.7",
+          "active": false
+        },
+        {
+          "id": "dac089db-75b6-4a9d-8ae1-5b0dce876405",
+          "type": "bottle-source",
+          "name": "AL-301 · Garrafas vazias",
+          "x": 2.4,
+          "z": 18,
+          "rotation": 0,
+          "width": 1.2,
+          "depth": 1.3,
+          "height": 1.8,
+          "speed": 2.5,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "2cdd0db1-6409-435d-96b7-0ee68b625e82",
+          "type": "conveyor",
+          "name": "TR-307 · Transporte",
+          "x": 6.8,
+          "z": 18,
+          "rotation": 0,
+          "width": 9.5,
+          "depth": 1.5,
+          "height": 0.65,
+          "speed": 2.4,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "632c9d22-2cf2-42e6-b5b1-04aa7f4f6139",
+          "type": "conveyor",
+          "name": "TR-3016 · Transporte",
+          "x": 16.3,
+          "z": 18,
+          "rotation": 0,
+          "width": 9.5,
+          "depth": 1.5,
+          "height": 0.65,
+          "speed": 2.4,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "89675d6c-0e66-4793-b15c-9f5976cb5b8b",
+          "type": "conveyor",
+          "name": "TR-3024 · Transporte",
+          "x": 23.9,
+          "z": 18,
+          "rotation": 0,
+          "width": 9.5,
+          "depth": 1.5,
+          "height": 0.65,
+          "speed": 2.4,
+          "tag": "Q0.0",
+          "active": false
+        },
+        {
+          "id": "5372c111-6925-4ba9-8221-fa7d39932dd8",
+          "type": "conveyor",
+          "name": "TR-307 · Saída de grades",
+          "x": 30.5,
+          "z": 18,
+          "rotation": 0,
+          "width": 7.8,
+          "depth": 1.5,
+          "height": 0.65,
+          "speed": 2,
+          "tag": "Q2.5",
+          "active": false
+        },
+        {
+          "id": "be55fff6-c198-4a8b-af18-5c672822ef75",
+          "type": "washer",
+          "name": "LV-301 · Lavagem",
+          "x": 5,
+          "z": 18,
+          "rotation": 0,
+          "width": 2.1,
+          "depth": 2.3,
+          "height": 2.4,
+          "speed": 3.4,
+          "tag": "Q0.1",
+          "active": false
+        },
+        {
+          "id": "f0d58945-22e2-4344-a3bb-02c7b1bb00d5",
+          "type": "inspector",
+          "name": "IN-302 · Inspeção",
+          "x": 9.05,
+          "z": 18,
+          "rotation": 0,
+          "width": 2.1,
+          "depth": 2.3,
+          "height": 2.4,
+          "speed": 3.4,
+          "tag": "Q0.2",
+          "active": false
+        },
+        {
+          "id": "1c829a56-f804-4123-bbad-4af54d099650",
+          "type": "filler",
+          "name": "EN-303 · Enchimento",
+          "x": 13.1,
+          "z": 18,
+          "rotation": 0,
+          "width": 2.1,
+          "depth": 2.3,
+          "height": 2.9,
+          "speed": 3.4,
+          "tag": "Q0.3",
+          "active": false
+        },
+        {
+          "id": "85326f9c-fc6b-4ff2-a3d7-eb191d6c580f",
+          "type": "capper",
+          "name": "CP-304 · Capsulagem",
+          "x": 17.15,
+          "z": 18,
+          "rotation": 0,
+          "width": 2.1,
+          "depth": 2.3,
+          "height": 2.4,
+          "speed": 3.4,
+          "tag": "Q0.4",
+          "active": false
+        },
+        {
+          "id": "efa03276-0ca8-4471-a979-8a3fa130657f",
+          "type": "labeler",
+          "name": "RT-305 · Rotulagem",
+          "x": 21.2,
+          "z": 18,
+          "rotation": 0,
+          "width": 2.1,
+          "depth": 2.3,
+          "height": 2.4,
+          "speed": 3.4,
+          "tag": "Q0.5",
+          "active": false
+        },
+        {
+          "id": "campus-packer",
+          "type": "packer",
+          "name": "PK-306 · Grades de 24",
+          "x": 25.5,
+          "z": 18,
+          "rotation": 0,
+          "width": 2.5,
+          "depth": 2.6,
+          "height": 2.8,
+          "speed": 3,
+          "tag": "Q0.6",
+          "active": false
+        },
+        {
+          "id": "376e3ae7-2573-4eb7-9745-026f9935a3d1",
+          "type": "sensor",
+          "name": "B-301 · Presença",
+          "x": 3.7,
+          "z": 18,
+          "rotation": 0,
+          "width": 1.1,
+          "depth": 1.6,
+          "height": 0.12,
+          "speed": 1,
+          "tag": "I1.0",
+          "active": false
+        },
+        {
+          "id": "fe332349-0490-4d1e-8041-770b14505a1c",
+          "type": "sensor",
+          "name": "B-302 · Presença",
+          "x": 11,
+          "z": 18,
+          "rotation": 0,
+          "width": 1.1,
+          "depth": 1.6,
+          "height": 0.12,
+          "speed": 1,
+          "tag": "I1.1",
+          "active": false
+        },
+        {
+          "id": "c59be7d0-b95d-4eb8-9413-5fe72af388df",
+          "type": "sensor",
+          "name": "B-303 · Presença",
+          "x": 15,
+          "z": 18,
+          "rotation": 0,
+          "width": 1.1,
+          "depth": 1.6,
+          "height": 0.12,
+          "speed": 1,
+          "tag": "I1.2",
+          "active": false
+        },
+        {
+          "id": "eef05f73-fd6d-45f7-9bf5-6853bd97ab2f",
+          "type": "sensor",
+          "name": "B-304 · Presença",
+          "x": 23,
+          "z": 18,
+          "rotation": 0,
+          "width": 1.1,
+          "depth": 1.6,
+          "height": 0.12,
+          "speed": 1,
+          "tag": "I1.3",
+          "active": false
+        },
+        {
+          "id": "b7398416-79e1-47f4-bdb5-80292119b85b",
+          "type": "sensor",
+          "name": "B-305 · Presença",
+          "x": 29.4,
+          "z": 18,
+          "rotation": 0,
+          "width": 1.1,
+          "depth": 1.6,
+          "height": 0.12,
+          "speed": 1,
+          "tag": "I1.4",
+          "active": false
+        },
+        {
+          "id": "e4266318-6dca-4529-8ba5-2541a38d1ae9",
+          "type": "fence",
+          "name": "Guarda da linha",
+          "x": 3.6,
+          "z": 15.9,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 5.1,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "ad56f7cc-c54b-4729-a6d0-2169a8982693",
+          "type": "fence",
+          "name": "Guarda da linha",
+          "x": 8.85,
+          "z": 15.9,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 5.1,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "c1074679-ae08-4336-acec-1b85f662f683",
+          "type": "fence",
+          "name": "Guarda da linha",
+          "x": 14.1,
+          "z": 15.9,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 5.1,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "3c4478a1-6aa8-474e-8652-a52b5ca8c6a5",
+          "type": "fence",
+          "name": "Guarda da linha",
+          "x": 19.35,
+          "z": 15.9,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 5.1,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "437d7fa3-b906-4500-a1dd-5a766cdf26f3",
+          "type": "fence",
+          "name": "Guarda da linha",
+          "x": 24.6,
+          "z": 15.9,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 5.1,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "c44c094d-3656-4ff5-88c8-1759043a0a82",
+          "type": "cabinet",
+          "name": "QE-301 · Linha de bebidas",
+          "x": 10,
+          "z": 21.5,
+          "rotation": 0,
+          "width": 0.85,
+          "depth": 0.65,
+          "height": 1.9,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "d7b2c1af-dd02-4051-892e-32739eb8c53c",
+          "type": "hmi-terminal",
+          "name": "HMI · Linha",
+          "x": 14.6,
+          "z": 21.5,
+          "rotation": 0,
+          "width": 0.8,
+          "depth": 0.65,
+          "height": 1.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "e3ab68ea-d13e-4380-8ca4-054d300fb342",
+          "type": "lamp",
+          "name": "Estado da linha",
+          "x": 24,
+          "z": 21.5,
+          "rotation": 0,
+          "width": 0.5,
+          "depth": 0.5,
+          "height": 1.7,
+          "speed": 1,
+          "tag": "Q2.7",
+          "active": false
+        },
+        {
+          "id": "campus-robot",
+          "type": "robot",
+          "name": "RB-401 · Paletizador",
+          "x": 33.1,
+          "z": 16,
+          "rotation": 0,
+          "width": 1.65,
+          "depth": 1.65,
+          "height": 3.8,
+          "speed": 2.2,
+          "tag": "Q0.7",
+          "active": false
+        },
+        {
+          "id": "campus-pallet",
+          "type": "pallet",
+          "name": "PL-401 · Palete produto",
+          "x": 35.2,
+          "z": 16,
+          "rotation": 0,
+          "width": 1.6,
+          "depth": 1.6,
+          "height": 0.3,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "gradePallet": true
+        },
+        {
+          "id": "07d1fa89-265f-4961-a27a-4d07992a0ff9",
+          "type": "conveyor",
+          "name": "TR-401 · Mesa de palete",
+          "x": 35.2,
+          "z": 16,
+          "rotation": 0,
+          "width": 2,
+          "depth": 1.8,
+          "height": 0.15,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "de50aecb-51c9-46c4-bbb5-43f9622d25de",
+          "type": "fence",
+          "name": "Vedação de segurança 48",
+          "x": 32,
+          "z": 13.2,
+          "rotation": 0,
+          "width": 0.12,
+          "depth": 3.5,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "3767a7a3-fe62-45cb-b299-92620a144ef1",
+          "type": "fence",
+          "name": "Vedação de segurança 49",
+          "x": 35.3,
+          "z": 12,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 6.4,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "04a4fbc2-e85f-42f0-ba1d-e411695ade05",
+          "type": "fence",
+          "name": "Vedação de segurança 50",
+          "x": 38.6,
+          "z": 14,
+          "rotation": 0,
+          "width": 0.12,
+          "depth": 4,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "campus-agv",
+          "type": "agv",
+          "name": "AGV-401 · Transporte paletes",
+          "x": 36.8,
+          "z": 17.8,
+          "rotation": 0,
+          "width": 1.9,
+          "depth": 1.3,
+          "height": 0.65,
+          "speed": 2.2,
+          "tag": "Q2.5",
+          "active": false
+        },
+        {
+          "id": "campus-storage",
+          "type": "rack",
+          "name": "WH-401 · Stock de paletes",
+          "x": 43.2,
+          "z": 19.5,
+          "rotation": 0,
+          "width": 5.7,
+          "depth": 1.6,
+          "height": 3.6,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "virtualStock": true
+        },
+        {
+          "id": "be75b1b2-5039-45df-91f8-935c43f2bdf7",
+          "type": "rack",
+          "name": "WH-402 · Stock auxiliar",
+          "x": 43.2,
+          "z": 23,
+          "rotation": 0,
+          "width": 5.7,
+          "depth": 1.5,
+          "height": 3.6,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "4779b993-84a8-4339-aee7-583cc2f40b56",
+          "type": "hmi-terminal",
+          "name": "HMI · Logística",
+          "x": 39.8,
+          "z": 25,
+          "rotation": 0,
+          "width": 0.8,
+          "depth": 0.65,
+          "height": 1.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "campus-rawDiesel",
+          "type": "tank",
+          "name": "TK-501 · Diesel bruto",
+          "x": 3.5,
+          "z": 30.5,
+          "rotation": 0,
+          "width": 2.7,
+          "depth": 2.7,
+          "height": 3.75,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "capacity": 2600,
+          "initialLevel": 2100,
+          "levelLimit": 2500,
+          "fluid": "diesel"
+        },
+        {
+          "id": "campus-cleanDiesel",
+          "type": "tank",
+          "name": "TK-502 · Diesel tratado",
+          "x": 20.5,
+          "z": 30.5,
+          "rotation": 0,
+          "width": 2.7,
+          "depth": 2.7,
+          "height": 3.75,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "capacity": 1500,
+          "initialLevel": 100,
+          "levelLimit": 1300,
+          "fluid": "diesel"
+        },
+        {
+          "id": "campus-wasteDiesel",
+          "type": "tank",
+          "name": "TK-503 · Rejeitado",
+          "x": 16,
+          "z": 35,
+          "rotation": 0,
+          "width": 2.7,
+          "depth": 2.7,
+          "height": 3.75,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "capacity": 350,
+          "initialLevel": 0,
+          "levelLimit": 320,
+          "fluid": "waste"
+        },
+        {
+          "id": "campus-loadDiesel",
+          "type": "tank",
+          "name": "TK-504 · Carga / descarga",
+          "x": 27.4,
+          "z": 34,
+          "rotation": 0,
+          "width": 2.7,
+          "depth": 2.7,
+          "height": 3.75,
+          "speed": 1,
+          "tag": "",
+          "active": false,
+          "capacity": 1700,
+          "initialLevel": 0,
+          "levelLimit": 1600,
+          "fluid": "diesel"
+        },
+        {
+          "id": "4efa2b1c-b5e4-493e-80ab-1b68f587f933",
+          "type": "pump",
+          "name": "P-501 · Alimentação diesel",
+          "x": 7.4,
+          "z": 30.5,
+          "rotation": 0,
+          "width": 1.45,
+          "depth": 0.85,
+          "height": 0.85,
+          "speed": 1,
+          "tag": "Q2.0",
+          "active": false
+        },
+        {
+          "id": "f4c196f3-4378-4e6d-8357-98733598a33a",
+          "type": "valve",
+          "name": "V-501 · Alimentação",
+          "x": 10.2,
+          "z": 30.5,
+          "rotation": 0,
+          "width": 1,
+          "depth": 0.65,
+          "height": 1.05,
+          "speed": 1,
+          "tag": "Q2.1",
+          "active": false
+        },
+        {
+          "id": "campus-separator",
+          "type": "centrifuge",
+          "name": "CF-501 · Centrifugadora",
+          "x": 14,
+          "z": 30.5,
+          "rotation": 0,
+          "width": 2.3,
+          "depth": 1.7,
+          "height": 1.9,
+          "speed": 1,
+          "tag": "Q2.2",
+          "active": false
+        },
+        {
+          "id": "0565d263-50cd-4a5b-8698-aa52730fa7e5",
+          "type": "pump",
+          "name": "P-502 · Carga diesel",
+          "x": 23.5,
+          "z": 32.4,
+          "rotation": 0,
+          "width": 1.45,
+          "depth": 0.85,
+          "height": 0.85,
+          "speed": 1,
+          "tag": "Q2.3",
+          "active": false
+        },
+        {
+          "id": "9e0a0cbb-f949-45ef-a214-925922eb9fb6",
+          "type": "valve",
+          "name": "V-502 · Carga",
+          "x": 25.5,
+          "z": 33.2,
+          "rotation": 0,
+          "width": 1,
+          "depth": 0.65,
+          "height": 1.05,
+          "speed": 1,
+          "tag": "Q2.4",
+          "active": false
+        },
+        {
+          "id": "71d5bcbe-b43c-484c-a1ef-1fa24d8a33e2",
+          "type": "cabinet",
+          "name": "QE-501 · Terminal",
+          "x": 5.5,
+          "z": 34.8,
+          "rotation": 0,
+          "width": 0.85,
+          "depth": 0.65,
+          "height": 1.9,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "d7dfd04a-5301-4449-b8c5-57123b2aee4b",
+          "type": "hmi-terminal",
+          "name": "HMI · Diesel",
+          "x": 8.4,
+          "z": 34.8,
+          "rotation": 0,
+          "width": 0.8,
+          "depth": 0.65,
+          "height": 1.65,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "5c4e6600-179e-4859-837e-a35c517a3a6f",
+          "type": "fence",
+          "name": "Separação da área diesel",
+          "x": 3.9,
+          "z": 26.8,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 6.7,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "d403912e-1809-48fc-a77e-372c9ec83c54",
+          "type": "fence",
+          "name": "Separação da área diesel",
+          "x": 10.8,
+          "z": 26.8,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 6.7,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "a674b257-74ba-4f5f-9668-25da6ceb6d5a",
+          "type": "fence",
+          "name": "Separação da área diesel",
+          "x": 17.7,
+          "z": 26.8,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 6.7,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "0474633b-2c5d-4fb5-9f08-fdb321c584a9",
+          "type": "fence",
+          "name": "Separação da área diesel",
+          "x": 24.6,
+          "z": 26.8,
+          "rotation": 90,
+          "width": 0.12,
+          "depth": 6.7,
+          "height": 2.1,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "campus-truck",
+          "type": "truck",
+          "name": "EXP-601 · Camião expedição",
+          "x": 41.2,
+          "z": 32.6,
+          "rotation": 0,
+          "width": 6.2,
+          "depth": 2.5,
+          "height": 2.9,
+          "speed": 2,
+          "tag": "Q2.6",
+          "active": false
+        },
+        {
+          "id": "b33faea3-8445-4099-ac13-d2e5b314f0e4",
+          "type": "dock",
+          "name": "DO-601 · Cais de carga",
+          "x": 36.4,
+          "z": 32.6,
+          "rotation": 0,
+          "width": 3.7,
+          "depth": 3.2,
+          "height": 1.15,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "ff172448-3ed9-4326-8802-0a8dcc217592",
+          "type": "cabinet",
+          "name": "QE-601 · Expedição",
+          "x": 33.5,
+          "z": 35.6,
+          "rotation": 0,
+          "width": 0.85,
+          "depth": 0.65,
+          "height": 1.9,
+          "speed": 1,
+          "tag": "",
+          "active": false
+        },
+        {
+          "id": "06bc7c1b-41f4-496a-b0ca-65c67ae114a3",
+          "type": "lamp",
+          "name": "Sinal do cais",
+          "x": 46,
+          "z": 35.8,
+          "rotation": 0,
+          "width": 0.5,
+          "depth": 0.5,
+          "height": 1.7,
+          "speed": 1,
+          "tag": "Q2.6",
+          "active": false
+        }
+      ],
+      "fluidLinks": [
+        {
+          "id": "campus-link-water",
+          "from": "campus-water",
+          "to": "campus-mix",
+          "pump": "ed5f0056-e844-4d9e-be46-bb5aa1225170",
+          "valve": "d55328ee-7556-4417-8880-1db083634a36",
+          "rate": 4
+        },
+        {
+          "id": "campus-link-syrup",
+          "from": "campus-syrup",
+          "to": "campus-mix",
+          "pump": "a7d8ae88-3d1e-4e86-ac79-cdb4952cd722",
+          "valve": "7484a0bd-eb74-43ab-9927-3da77cb9b37b",
+          "rate": 1
+        },
+        {
+          "id": "campus-link-drink",
+          "from": "campus-mix",
+          "to": "campus-buffer",
+          "pump": "6fd0aa7e-1c90-4d3d-9a95-39f4e086caf0",
+          "valve": "c76641db-00e1-4757-ba77-9c66bc03d0bc",
+          "rate": 3,
+          "requires": "campus-mixer"
+        },
+        {
+          "id": "campus-link-diesel",
+          "from": "campus-rawDiesel",
+          "to": "campus-cleanDiesel",
+          "pump": "4efa2b1c-b5e4-493e-80ab-1b68f587f933",
+          "valve": "f4c196f3-4378-4e6d-8357-98733598a33a",
+          "rate": 7,
+          "requires": "campus-separator",
+          "waste": "campus-wasteDiesel",
+          "yield": 0.91
+        },
+        {
+          "id": "campus-link-loading",
+          "from": "campus-cleanDiesel",
+          "to": "campus-loadDiesel",
+          "pump": "0565d263-50cd-4a5b-8698-aa52730fa7e5",
+          "valve": "9e0a0cbb-f949-45ef-a214-925922eb9fb6",
+          "rate": 5
+        }
+      ],
+      "campus": {
+        "version": 1,
+        "palletCapacity": 12,
+        "warehouseCapacity": 4
+      }
+    },
+    "hmi": {
+      "width": 1200,
+      "height": 840,
+      "widgets": [
+        {
+          "id": "505f5086-b636-4ba2-9018-3638114c1778",
+          "type": "label",
+          "label": "IL-901 · SUPERVISÃO DO COMPLEXO",
+          "x": 18,
+          "y": 12,
+          "width": 1164,
+          "height": 55,
+          "tag": "",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "3451f3a0-492b-4b1f-b087-778685c22db5",
+          "type": "button",
+          "label": "Marcha",
+          "x": 18,
+          "y": 80,
+          "width": 178,
+          "height": 100,
+          "tag": "I2.0",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "001ddbcc-bdec-48c6-a260-6f592c824de1",
+          "type": "button",
+          "label": "Paragem",
+          "x": 210,
+          "y": 80,
+          "width": 178,
+          "height": 100,
+          "tag": "I2.1",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "c97e8f77-2692-4b07-9e88-b06935a80cf7",
+          "type": "indicator",
+          "label": "Sistema",
+          "x": 402,
+          "y": 80,
+          "width": 178,
+          "height": 100,
+          "tag": "M0",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "78aa506e-7b2d-439d-b029-398cd7b182ae",
+          "type": "indicator",
+          "label": "Engarrafamento",
+          "x": 594,
+          "y": 80,
+          "width": 178,
+          "height": 100,
+          "tag": "Q0.0",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "02b22d53-82aa-409b-bead-6bc2e424c932",
+          "type": "gauge",
+          "label": "Ar comprimido",
+          "x": 786,
+          "y": 80,
+          "width": 196,
+          "height": 100,
+          "tag": "AI11",
+          "min": 0,
+          "max": 8,
+          "unit": "bar",
+          "value": 1
+        },
+        {
+          "id": "bdf948a2-1614-4193-ac41-16714c9958c5",
+          "type": "numeric",
+          "label": "Garrafas",
+          "x": 996,
+          "y": 80,
+          "width": 186,
+          "height": 100,
+          "tag": "AI12",
+          "min": 0,
+          "max": 100,
+          "unit": "un",
+          "value": 1
+        },
+        {
+          "id": "5b1d0312-f91e-46af-95af-53a00d545970",
+          "type": "label",
+          "label": "PREPARAÇÃO · LINHA · PRODUÇÃO",
+          "x": 18,
+          "y": 198,
+          "width": 1164,
+          "height": 55,
+          "tag": "",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "cd45d986-4fed-403c-9710-b0214b24e538",
+          "type": "gauge",
+          "label": "Preparação",
+          "x": 18,
+          "y": 259,
+          "width": 178,
+          "height": 100,
+          "tag": "AI21",
+          "min": 0,
+          "max": 180,
+          "unit": "L",
+          "value": 1
+        },
+        {
+          "id": "43f50101-0265-4d8b-8589-9abe06eb0092",
+          "type": "gauge",
+          "label": "Pulmão bebida",
+          "x": 210,
+          "y": 259,
+          "width": 178,
+          "height": 100,
+          "tag": "AI10",
+          "min": 0,
+          "max": 140,
+          "unit": "L",
+          "value": 1
+        },
+        {
+          "id": "ca571a7a-44ba-4c76-bc9d-ea615094c47c",
+          "type": "numeric",
+          "label": "Grades de 24",
+          "x": 402,
+          "y": 259,
+          "width": 178,
+          "height": 100,
+          "tag": "AI13",
+          "min": 0,
+          "max": 100,
+          "unit": "un",
+          "value": 1
+        },
+        {
+          "id": "e675774c-7843-444b-b803-de7057bb63bb",
+          "type": "numeric",
+          "label": "Embalagem (volume)",
+          "x": 594,
+          "y": 259,
+          "width": 178,
+          "height": 100,
+          "tag": "AI20",
+          "min": 0,
+          "max": 100,
+          "unit": "L",
+          "value": 1
+        },
+        {
+          "id": "ab044c73-ea3f-441c-a11c-f29ccee13b7f",
+          "type": "numeric",
+          "label": "Rejeições",
+          "x": 786,
+          "y": 259,
+          "width": 196,
+          "height": 100,
+          "tag": "AI19",
+          "min": 0,
+          "max": 100,
+          "unit": "un",
+          "value": 1
+        },
+        {
+          "id": "a18e451f-3e47-4d20-b2ad-bb31d90a4acf",
+          "type": "numeric",
+          "label": "Paletes expedidas",
+          "x": 996,
+          "y": 259,
+          "width": 186,
+          "height": 100,
+          "tag": "AI15",
+          "min": 0,
+          "max": 100,
+          "unit": "un",
+          "value": 1
+        },
+        {
+          "id": "7cb19682-5c7a-44c9-bcb8-e968255deb4f",
+          "type": "label",
+          "label": "DIESEL · LOGÍSTICA",
+          "x": 18,
+          "y": 380,
+          "width": 1164,
+          "height": 55,
+          "tag": "",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "50e199e2-00dd-4a6b-bdd2-e861bb7a18eb",
+          "type": "gauge",
+          "label": "Diesel tratado",
+          "x": 18,
+          "y": 440,
+          "width": 178,
+          "height": 100,
+          "tag": "AI16",
+          "min": 0,
+          "max": 1500,
+          "unit": "L",
+          "value": 1
+        },
+        {
+          "id": "1c433e98-d1b2-4a84-92f4-61e1f20db1b4",
+          "type": "gauge",
+          "label": "Diesel carregado",
+          "x": 210,
+          "y": 440,
+          "width": 178,
+          "height": 100,
+          "tag": "AI17",
+          "min": 0,
+          "max": 1700,
+          "unit": "L",
+          "value": 1
+        },
+        {
+          "id": "3734a0c2-667a-4090-9ff9-91b2954f77d0",
+          "type": "gauge",
+          "label": "Diesel rejeitado",
+          "x": 402,
+          "y": 440,
+          "width": 178,
+          "height": 100,
+          "tag": "AI18",
+          "min": 0,
+          "max": 350,
+          "unit": "L",
+          "value": 1
+        },
+        {
+          "id": "ad54445c-0feb-4997-8f90-3a9670366cda",
+          "type": "indicator",
+          "label": "Centrifugadora",
+          "x": 594,
+          "y": 440,
+          "width": 178,
+          "height": 100,
+          "tag": "Q2.2",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "71fe089f-6398-4c48-ba4a-d31961ed8627",
+          "type": "numeric",
+          "label": "Paletes no stock",
+          "x": 786,
+          "y": 440,
+          "width": 196,
+          "height": 100,
+          "tag": "AI14",
+          "min": 0,
+          "max": 100,
+          "unit": "un",
+          "value": 1
+        },
+        {
+          "id": "955c06f2-ae36-45a1-a09a-90c0f942daae",
+          "type": "indicator",
+          "label": "AGV",
+          "x": 996,
+          "y": 440,
+          "width": 186,
+          "height": 100,
+          "tag": "Q2.5",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "d5c310ad-11eb-4991-9dbb-67291a42f374",
+          "type": "trend",
+          "label": "Nível de bebida",
+          "x": 18,
+          "y": 559,
+          "width": 573,
+          "height": 150,
+          "tag": "AI10",
+          "min": 0,
+          "max": 140,
+          "unit": "L",
+          "value": 1
+        },
+        {
+          "id": "761b0b86-cea4-4a93-9086-a389cf06c3d3",
+          "type": "trend",
+          "label": "Pressão virtual",
+          "x": 609,
+          "y": 559,
+          "width": 573,
+          "height": 150,
+          "tag": "AI11",
+          "min": 0,
+          "max": 8,
+          "unit": "bar",
+          "value": 1
+        },
+        {
+          "id": "eecf114f-b706-4ed5-b2ef-96b0c9271f41",
+          "type": "toggle",
+          "label": "Falha de ar comprimido",
+          "x": 18,
+          "y": 725,
+          "width": 222,
+          "height": 102,
+          "tag": "I3.0",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "f682f036-f81c-4db2-9d71-552385996240",
+          "type": "toggle",
+          "label": "Falha da centrifugadora",
+          "x": 252,
+          "y": 725,
+          "width": 222,
+          "height": 102,
+          "tag": "I3.1",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "2bf8edf6-805c-4acc-8ff0-4f6fb71d6989",
+          "type": "toggle",
+          "label": "Bloqueio da encaixotadora",
+          "x": 486,
+          "y": 725,
+          "width": 222,
+          "height": 102,
+          "tag": "I3.2",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "01bfd3f1-4987-4e8b-9fd7-6872df722471",
+          "type": "toggle",
+          "label": "Expedição indisponível",
+          "x": 720,
+          "y": 725,
+          "width": 222,
+          "height": 102,
+          "tag": "I3.3",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "1d9d27b5-95f6-4cee-93d4-f327466e6788",
+          "type": "toggle",
+          "label": "Defeitos de inspeção",
+          "x": 954,
+          "y": 725,
+          "width": 222,
+          "height": 102,
+          "tag": "I3.4",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        }
+      ],
+      "alarms": [
+        {
+          "id": "7ef5be7e-119f-46eb-b16b-cdc31422838e",
+          "tag": "I3.0",
+          "label": "Falha de ar comprimido",
+          "priority": "critical",
+          "op": "==",
+          "threshold": 1
+        },
+        {
+          "id": "ebb6cf9c-2312-4b34-b813-28500ab550d8",
+          "tag": "I3.1",
+          "label": "Centrifugadora indisponível",
+          "priority": "critical",
+          "op": "==",
+          "threshold": 1
+        },
+        {
+          "id": "f9b0d917-e502-40ea-adbc-d419ac88b952",
+          "tag": "I3.2",
+          "label": "Encaixotadora bloqueada",
+          "priority": "warning",
+          "op": "==",
+          "threshold": 1
+        },
+        {
+          "id": "34d76243-9834-44ee-a132-1c9fcbc96491",
+          "tag": "I3.3",
+          "label": "Expedição indisponível",
+          "priority": "warning",
+          "op": "==",
+          "threshold": 1
+        },
+        {
+          "id": "6a390bd2-7d04-4d2a-abf5-6392c02a9f86",
+          "tag": "I10.7",
+          "label": "Armazém cheio",
+          "priority": "warning",
+          "op": "==",
+          "threshold": 1
+        },
+        {
+          "id": "6f8e45dc-37ab-413d-a129-be25a198c2d8",
+          "tag": "I10.4",
+          "label": "Produto insuficiente",
+          "priority": "warning",
+          "op": "==",
+          "threshold": 1
+        },
+        {
+          "id": "03fded46-7cd0-40c0-8849-325d6be87eaa",
+          "tag": "I11.1",
+          "label": "Reservatório de rejeitado cheio",
+          "priority": "warning",
+          "op": "==",
+          "threshold": 1
+        }
+      ],
+      "recipes": [
+        {
+          "id": "cb96516f-e395-486a-819c-827bf9d1e707",
+          "name": "Garrafa 330 mL",
+          "values": [
+            {
+              "tag": "AI0",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "18d1bb3e-e5e3-4292-b8a5-d1be3c0fe31d",
+          "name": "Garrafa 500 mL",
+          "values": [
+            {
+              "tag": "AI0",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "f2ce7b99-6db9-4e62-80ed-af995df54c20",
+          "name": "Garrafa 750 mL",
+          "values": [
+            {
+              "tag": "AI0",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "historyTags": [
+        "AI10",
+        "AI11",
+        "AI12",
+        "AI13",
+        "AI14",
+        "AI15",
+        "AI16",
+        "AI17",
+        "AI18",
+        "AI19",
+        "AI20",
+        "AI21",
+        "AI25",
+        "M0",
+        "Q0.0",
+        "Q0.3",
+        "Q2.2",
+        "Q2.6"
+      ]
+    },
+    "network": {
+      "enabled": true,
+      "localIP": "192.168.10.1",
+      "prefix": 24,
+      "nodes": [
+        {
+          "id": "9be6b670-5d16-4ea8-8788-c48feda03afa",
+          "name": "PLC · Linha",
+          "protocol": "Modbus TCP",
+          "ip": "192.168.10.10",
+          "port": 502,
+          "unit": 1,
+          "register": 0,
+          "fc": 3,
+          "topic": "industriallab/value",
+          "nodeId": "ns=2;s=Value",
+          "serial": "RS485-1",
+          "baud": 9600,
+          "latency": 100,
+          "timeout": 1000,
+          "online": true,
+          "direction": "publish",
+          "tag": "Q0.0",
+          "value": 0
+        },
+        {
+          "id": "550a906d-da78-41f7-97c6-0c481103eb07",
+          "name": "PLC · Diesel",
+          "protocol": "Modbus RTU",
+          "ip": "192.168.10.11",
+          "port": 9000,
+          "unit": 1,
+          "register": 0,
+          "fc": 3,
+          "topic": "industriallab/value",
+          "nodeId": "ns=2;s=Value",
+          "serial": "RS485-1",
+          "baud": 9600,
+          "latency": 100,
+          "timeout": 1000,
+          "online": true,
+          "direction": "publish",
+          "tag": "Q2.2",
+          "value": 0
+        },
+        {
+          "id": "5a3d753e-3dd5-43e6-bda5-e2562c222ecb",
+          "name": "SCADA · Produção",
+          "protocol": "MQTT",
+          "ip": "192.168.10.12",
+          "port": 1883,
+          "unit": 1,
+          "register": 0,
+          "fc": 3,
+          "topic": "industriallab/value",
+          "nodeId": "ns=2;s=Value",
+          "serial": "RS485-1",
+          "baud": 9600,
+          "latency": 100,
+          "timeout": 1000,
+          "online": true,
+          "direction": "publish",
+          "tag": "Q1.5",
+          "value": 0
+        },
+        {
+          "id": "83682c31-345d-48c9-9e41-33ec8091f9fa",
+          "name": "Supervisão · Logística",
+          "protocol": "OPC UA",
+          "ip": "192.168.10.13",
+          "port": 4840,
+          "unit": 1,
+          "register": 0,
+          "fc": 3,
+          "topic": "industriallab/value",
+          "nodeId": "ns=2;s=Value",
+          "serial": "RS485-1",
+          "baud": 9600,
+          "latency": 100,
+          "timeout": 1000,
+          "online": true,
+          "direction": "publish",
+          "tag": "Q2.6",
+          "value": 0
+        },
+        {
+          "id": "9aedcb41-ef90-4c1d-89c4-97e5cf87ee75",
+          "name": "Sala de controlo",
+          "protocol": "Ethernet TCP/IP",
+          "ip": "192.168.10.14",
+          "port": 9000,
+          "unit": 1,
+          "register": 0,
+          "fc": 3,
+          "topic": "industriallab/value",
+          "nodeId": "ns=2;s=Value",
+          "serial": "RS485-1",
+          "baud": 9600,
+          "latency": 100,
+          "timeout": 1000,
+          "online": true,
+          "direction": "publish",
+          "tag": "M0",
+          "value": 0
+        }
+      ]
+    }
+  }
+}
