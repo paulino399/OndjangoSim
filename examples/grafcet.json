@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "24158d8b-30e7-4a44-8ea3-e51d9160b39d",
+  "name": "GRAFCET paralelo",
+  "description": "Divergência e convergência AND, temporização e reinício.",
+  "type": "custom",
+  "createdAt": "2026-12-16T23:34:07.361Z",
+  "updatedAt": "2026-12-16T23:34:07.361Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "GRAFCET",
+      "networks": [],
+      "variables": [],
+      "st": "",
+      "steps": [],
+      "grafcet": {
+        "steps": [
+          {
+            "id": "6eba6446-4bba-416a-bfbf-11bf6e54a3d0",
+            "name": "Espera",
+            "initial": true,
+            "x": 350,
+            "y": 55,
+            "outputs": []
+          },
+          {
+            "id": "1aa7084e-d1ab-489e-9a08-58b908ccf92e",
+            "name": "Motor A",
+            "initial": false,
+            "x": 120,
+            "y": 240,
+            "outputs": [
+              "Q0.0"
+            ]
+          },
+          {
+            "id": "7fd29773-a70f-4471-8b55-bad79f2f6f5e",
+            "name": "Motor B",
+            "initial": false,
+            "x": 580,
+            "y": 240,
+            "outputs": [
+              "Q0.1"
+            ]
+          },
+          {
+            "id": "e86350e1-94f5-4f69-97df-bc565e9cc399",
+            "name": "Fim",
+            "initial": false,
+            "x": 350,
+            "y": 460,
+            "outputs": [
+              "Q0.2"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "d66135d0-f72c-4728-8f60-c5686bcf0616",
+            "name": "Marcha",
+            "from": [
+              "6eba6446-4bba-416a-bfbf-11bf6e54a3d0"
+            ],
+            "to": [
+              "1aa7084e-d1ab-489e-9a08-58b908ccf92e",
+              "7fd29773-a70f-4471-8b55-bad79f2f6f5e"
+            ],
+            "condition": "I0.0",
+            "delay": 0
+          },
+          {
+            "id": "8ca76b46-7d3a-4655-89d1-1833686bd259",
+            "name": "Junção AND",
+            "from": [
+              "1aa7084e-d1ab-489e-9a08-58b908ccf92e",
+              "7fd29773-a70f-4471-8b55-bad79f2f6f5e"
+            ],
+            "to": [
+              "e86350e1-94f5-4f69-97df-bc565e9cc399"
+            ],
+            "condition": "I0.1",
+            "delay": 500
+          },
+          {
+            "id": "a364cbcb-2820-4736-8c80-8277375fa958",
+            "name": "Reiniciar",
+            "from": [
+              "e86350e1-94f5-4f69-97df-bc565e9cc399"
+            ],
+            "to": [
+              "6eba6446-4bba-416a-bfbf-11bf6e54a3d0"
+            ],
+            "condition": "I0.2",
+            "delay": 0
+          }
+        ]
+      },
+      "watch": [
+        "Q0.0",
+        "Q0.1",
+        "Q0.2"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [
+        {
+          "id": "6219031e-6dbc-41f8-9d86-d872b4253ca7",
+          "type": "motor",
+          "name": "Motor A",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "c748a9a4-3862-4ad7-bc53-6a996e3f4de1",
+          "type": "motor",
+          "name": "Motor B",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "71c04b6d-9fae-4c48-8e87-eeb96f1e4ae8",
+          "type": "lamp",
+          "name": "Fim",
+          "source": "",
+          "threshold": 50,
+          "mode": "above",
+          "rate": 15,
+          "initial": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": [
+        {
+          "id": "23a9875d-9d7b-4192-a9c4-4a76111ecfa0",
+          "equipmentId": "6219031e-6dbc-41f8-9d86-d872b4253ca7",
+          "address": "Q0.0"
+        },
+        {
+          "id": "0b4eb8ec-16ca-45ad-b88c-d15db8ea9cec",
+          "equipmentId": "c748a9a4-3862-4ad7-bc53-6a996e3f4de1",
+          "address": "Q0.1"
+        },
+        {
+          "id": "6e184eb6-beae-4a2c-8491-b9748cdc9a88",
+          "equipmentId": "71c04b6d-9fae-4c48-8e87-eeb96f1e4ae8",
+          "address": "Q0.2"
+        }
+      ]
+    }
+  }
+}
