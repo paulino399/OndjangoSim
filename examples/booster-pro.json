@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "id": "3447e19b-a98d-4ce8-9fab-9094ecf89714",
+  "name": "Estação de pressurização · HMI profissional",
+  "description": "Três bombas, regulação de pressão, sinótico de processo, tendências e alarmes em tempo real.",
+  "type": "custom",
+  "createdAt": "2026-12-17T00:16:50.321Z",
+  "updatedAt": "2026-12-17T00:16:50.321Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "ST",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "Marcha",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "Paragem",
+          "initial": false
+        },
+        {
+          "address": "I0.2",
+          "name": "Inibir bomba 1",
+          "initial": false
+        },
+        {
+          "address": "I0.3",
+          "name": "Inibir bomba 2",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Inibir bomba 3",
+          "initial": false
+        },
+        {
+          "address": "M0",
+          "name": "Sistema em marcha",
+          "initial": false
+        },
+        {
+          "address": "M10",
+          "name": "Pressão baixa",
+          "initial": false
+        },
+        {
+          "address": "M11",
+          "name": "Pressão alta",
+          "initial": false
+        },
+        {
+          "address": "M12",
+          "name": "Sem bombas disponíveis",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Bomba 1",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Bomba 2",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Bomba 3",
+          "initial": false
+        },
+        {
+          "address": "AI0",
+          "name": "Setpoint (bar)",
+          "initial": 6
+        },
+        {
+          "address": "AI1",
+          "name": "Demanda (%)",
+          "initial": 60
+        },
+        {
+          "address": "AI10",
+          "name": "Pressão (bar)",
+          "initial": 0
+        },
+        {
+          "address": "AI11",
+          "name": "Caudal (m³/h)",
+          "initial": 0
+        },
+        {
+          "address": "AI12",
+          "name": "Demanda",
+          "initial": 60
+        },
+        {
+          "address": "AI13",
+          "name": "Tempo pressão baixa",
+          "initial": 0
+        },
+        {
+          "address": "AQ0",
+          "name": "Velocidade 1",
+          "initial": 0
+        },
+        {
+          "address": "AQ1",
+          "name": "Velocidade 2",
+          "initial": 0
+        },
+        {
+          "address": "AQ2",
+          "name": "Velocidade 3",
+          "initial": 0
+        }
+      ],
+      "st": "\nM0 := (I0.0 OR M0) AND NOT I0.1;\nQ0.0 := M0 AND NOT I0.2;\nQ0.1 := M0 AND NOT I0.3 AND (AI1 >= 35 OR I0.2 OR I0.4);\nQ0.2 := M0 AND NOT I0.4 AND (I0.2 OR I0.3 OR AI1 > 90);\nD0 := 0;\nIF Q0.0 THEN D0 := D0 + 1; END_IF;\nIF Q0.1 THEN D0 := D0 + 1; END_IF;\nIF Q0.2 THEN D0 := D0 + 1; END_IF;\nD1 := 0;\nIF D0 > 0 THEN\n D1 := ((AI0 + AI1 * 0.046) / 0.073) / D0 + (AI0 - AI10) * 7;\n IF D1 > 100 THEN D1 := 100; ELSIF D1 < 0 THEN D1 := 0; END_IF;\nEND_IF;\nAQ0 := 0; AQ1 := 0; AQ2 := 0;\nIF Q0.0 THEN AQ0 := D1; END_IF;\nIF Q0.1 THEN AQ1 := D1; END_IF;\nIF Q0.2 THEN AQ2 := D1; END_IF;\nM10 := M0 AND AI13 > 8;\nM11 := AI10 > 8.5;\nM12 := M0 AND NOT (Q0.0 OR Q0.1 OR Q0.2);\n",
+      "steps": [],
+      "watch": [
+        "M0",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "AI0",
+        "AI10",
+        "AI11",
+        "AQ0",
+        "AQ1",
+        "AQ2"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "booster": {
+      "enabled": true
+    },
+    "hmi": {
+      "width": 900,
+      "height": 520,
+      "widgets": [
+        {
+          "id": "406001f6-cbbc-400a-9170-14d36455c955",
+          "type": "button",
+          "label": "Marcha",
+          "x": 20,
+          "y": 20,
+          "width": 190,
+          "height": 105,
+          "tag": "I0.0",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "700e3fad-21f1-43cc-8bfa-94a6c9c04a65",
+          "type": "button",
+          "label": "Paragem",
+          "x": 230,
+          "y": 20,
+          "width": 190,
+          "height": 105,
+          "tag": "I0.1",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "d2f737aa-c993-48c8-a1a2-96f332a59d7b",
+          "type": "gauge",
+          "label": "Pressão",
+          "x": 440,
+          "y": 20,
+          "width": 190,
+          "height": 105,
+          "tag": "AI10",
+          "min": 0,
+          "max": 10,
+          "unit": "bar",
+          "value": 1
+        },
+        {
+          "id": "d9942034-b13c-4963-8810-af89b572f8a9",
+          "type": "numeric",
+          "label": "Caudal",
+          "x": 650,
+          "y": 20,
+          "width": 190,
+          "height": 105,
+          "tag": "AI11",
+          "min": 0,
+          "max": 100,
+          "unit": "m³/h",
+          "value": 1
+        },
+        {
+          "id": "2e031a03-11b7-4d3c-9548-142393f55e2d",
+          "type": "setpoint",
+          "label": "Setpoint",
+          "x": 20,
+          "y": 150,
+          "width": 190,
+          "height": 105,
+          "tag": "AI0",
+          "min": 3,
+          "max": 8,
+          "unit": "bar",
+          "value": 1
+        },
+        {
+          "id": "6e1235fd-f6cd-4490-876d-d0eef6a53bbd",
+          "type": "setpoint",
+          "label": "Demanda",
+          "x": 230,
+          "y": 150,
+          "width": 190,
+          "height": 105,
+          "tag": "AI1",
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "value": 1
+        },
+        {
+          "id": "a58a19ac-81b2-4694-ae80-e6820de49419",
+          "type": "trend",
+          "label": "Pressão",
+          "x": 440,
+          "y": 150,
+          "width": 400,
+          "height": 180,
+          "tag": "AI10",
+          "min": 0,
+          "max": 10,
+          "unit": "bar",
+          "value": 1
+        },
+        {
+          "id": "cabba3ba-4fca-45aa-b7f7-8354b5adb6ae",
+          "type": "indicator",
+          "label": "Bomba 1",
+          "x": 20,
+          "y": 280,
+          "width": 190,
+          "height": 105,
+          "tag": "Q0.0",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "8376deb1-39cc-4e0e-af02-3e493ea0205c",
+          "type": "indicator",
+          "label": "Bomba 2",
+          "x": 230,
+          "y": 280,
+          "width": 190,
+          "height": 105,
+          "tag": "Q0.1",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        },
+        {
+          "id": "f41b41cc-ebc9-498b-a9ab-ad38ae2cce66",
+          "type": "indicator",
+          "label": "Bomba 3",
+          "x": 440,
+          "y": 350,
+          "width": 190,
+          "height": 105,
+          "tag": "Q0.2",
+          "min": 0,
+          "max": 100,
+          "unit": "",
+          "value": 1
+        }
+      ],
+      "alarms": [
+        {
+          "id": "0ae15a82-8540-42a7-8067-0bffc2a32ace",
+          "tag": "M10",
+          "label": "Pressão insuficiente",
+          "priority": "warning",
+          "op": "==",
+          "threshold": 1
+        },
+        {
+          "id": "8628b0eb-6504-4f73-9d8d-6e5da0f11c3b",
+          "tag": "M11",
+          "label": "Pressão de descarga elevada",
+          "priority": "critical",
+          "op": "==",
+          "threshold": 1
+        },
+        {
+          "id": "dd594151-6f1f-4865-95b9-a79b388dfdbf",
+          "tag": "M12",
+          "label": "Nenhuma bomba disponível",
+          "priority": "critical",
+          "op": "==",
+          "threshold": 1
+        }
+      ],
+      "recipes": [
+        {
+          "id": "07ded5b1-e09c-44b6-995a-411eaadd88a5",
+          "name": "Baixa procura",
+          "values": [
+            {
+              "tag": "AI0",
+              "value": 4.5
+            },
+            {
+              "tag": "AI1",
+              "value": 25
+            }
+          ]
+        },
+        {
+          "id": "8661ba18-d4ec-4f26-be33-57c49ef79651",
+          "name": "Turno normal",
+          "values": [
+            {
+              "tag": "AI0",
+              "value": 6
+            },
+            {
+              "tag": "AI1",
+              "value": 60
+            }
+          ]
+        },
+        {
+          "id": "ab057510-26ee-4b11-a24a-e5b630d7cd99",
+          "name": "Pico de procura",
+          "values": [
+            {
+              "tag": "AI0",
+              "value": 6.5
+            },
+            {
+              "tag": "AI1",
+              "value": 95
+            }
+          ]
+        }
+      ],
+      "historyTags": [
+        "AI0",
+        "AI1",
+        "AI10",
+        "AI11",
+        "AQ0",
+        "AQ1",
+        "AQ2",
+        "M10",
+        "M11",
+        "M12"
+      ]
+    }
+  }
+}
