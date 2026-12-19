@@ -1,0 +1,7 @@
+IndustrialLab V1.5.0 — validação em Chromium/WebGL
+V1.5 browser OK: WebGL, contactos Ladder, TON, enchimento, produção, emergência, 9/9 ensaios, CSV, edição, persistência e largura móvel.
+
+Regressão funcional V1.4:
+V1.4 navegador: catálogo, 3D, câmera, segurança, testes, Ladder/ST, exportação, diagnóstico, reparação e persistência OK.
+
+106 testes Node passaram. Build estático concluído. Não foram efetuados testes em PLC ou máquina física.
