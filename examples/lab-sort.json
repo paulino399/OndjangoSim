@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "id": "43ce237f-d9b8-407f-bb07-2f29100b9625",
+  "name": "TR-601 · Triagem de peças por cor e altura",
+  "description": "Transportador, sensores de cor e altura e três desviadores para separar peças automaticamente.",
+  "type": "plc",
+  "createdAt": "2026-12-18T14:29:56.402Z",
+  "updatedAt": "2026-12-18T14:29:56.402Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "355e4b9a-a92e-4c48-a3d5-73e8bc95bc4a",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "dd450631-a061-44b0-b9c5-80d7c2da42c5",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "377aefd8-bb7c-4c3a-b374-48f196577c73",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "df885ad8-f2e4-41bc-9a52-0884b68a38ff",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "4402149d-2d8d-43db-b791-b724c189c025",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "e1d35910-8e5d-4478-b1e9-2b04cb1a39ed",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "6eea3b08-13bf-48c3-b51b-38743f9c53f7",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "61f86d9d-6f14-4cfe-8906-24b4e3ebb3b5",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "f3732aea-4ebb-486a-adb5-4970784c6017",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "0761faf7-47a8-4c62-9cba-ac9d2088bb76",
+          "name": "Esteira entre peças",
+          "branches": [
+            [
+              {
+                "id": "c7de0f54-ae92-460a-9848-396ba485a59b",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "3d6e32a9-790d-400a-a77a-a201c18b041a",
+                "type": "NC",
+                "address": "I0.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "637bf5c0-196e-4972-942a-a56eee615c05",
+          "name": "Separar vermelho",
+          "branches": [
+            [
+              {
+                "id": "d0e02c06-11ce-4828-8669-bf06d0d8c52c",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "b7318896-499b-44bb-a22b-2850088ddf29",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "4ea1c7b5-4c5a-4aed-9af6-3f428057a75b",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "a992353a-b645-4fa3-92ef-54ddec284533",
+          "name": "Separar peças altas",
+          "branches": [
+            [
+              {
+                "id": "e1272c90-a9f6-4fce-ab59-cf734844cc74",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "ec7d6f9a-243f-4fad-96d1-c562670bd33b",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "4df84139-509d-4608-8422-441faa5a0080",
+                "type": "NC",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "1e85c23e-226d-456b-bb6a-70ad042d598d",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "838d5a67-2989-4420-beb2-e10dba13e756",
+          "name": "Separar restantes",
+          "branches": [
+            [
+              {
+                "id": "edc9850f-8070-4015-945f-0d88586c0d6d",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "2fa8875f-8453-46c5-9065-56672e9d3a11",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "d148b544-47b3-4815-8d66-7302a08ce04e",
+                "type": "NC",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "a6488434-ef4f-45de-8cf9-9aa6a69e7ee7",
+                "type": "NC",
+                "address": "I1.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "6af6eb73-c106-4bdd-a204-a269db504a03",
+          "name": "Proteção simulada",
+          "branches": [
+            [
+              {
+                "id": "5cc7b2fb-f553-4b4e-a9d0-33200c6fbe4b",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "94a45ce3-ffc6-46a7-bf44-2f26b43339aa",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Peça na estação",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Sensor cor vermelha",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Sensor peça alta",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Esteira principal",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Desviador A · vermelho",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Falha proteção",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Desviador B · alto",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Desviador C · restantes",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q1.0",
+        "Q1.1",
+        "M0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-sort",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": []
+    }
+  }
+}
