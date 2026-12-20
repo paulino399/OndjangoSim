@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message);});page.on('dialog',d=>d.accept());
+const click=(a,id)=>page.locator('[data-eng="'+a+'"]'+(id===undefined?'':'[data-id="'+id+'"]')).first().click();
+try{
+ await page.goto((process.env.INDUSTRIALLAB_URL||'http://127.0.0.1:5173')+'/#lab');
+ await page.locator('[data-action="create-lab"][data-id="lab-filling:reference"]').first().click();
+ await page.locator('#factory-stage canvas').waitFor({timeout:30000});
+ await page.waitForFunction(()=>document.querySelector('#factory-renderer').textContent.includes('3D em tempo real'),{},{timeout:20000});
+ await page.waitForTimeout(1000);
+ assert.equal(await page.locator('.ll-network').count(),5);
+ await click('lab-control','start');
+ await page.waitForFunction(()=>document.querySelector('#fill-percent').textContent.match(/^[1-9][0-9]?%$/)&&Number.parseInt(document.querySelector('#fill-percent').textContent)>=25,{},{timeout:25000});
+ await click('pause');
+ assert.match(await page.locator('#fill-phase').textContent(),/Enchimento/);assert.ok(await page.locator('.ll-on').count()>4);
+ const timerText=await page.locator('.ll-timer-value').textContent();assert.notEqual(timerText,'0,00 s');
+ await page.locator('#factory-stage').screenshot({path:'/tmp/il15-scene.png'});await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'/tmp/il15-desktop.png'});
+ await page.locator('.live-ladder').screenshot({path:'/tmp/il15-ladder.png'});
+ await click('run');await page.waitForFunction(()=>Number.parseInt(document.querySelector('#fill-good').textContent)>=1,{},{timeout:60000});
+ await click('lab-control','emergency');assert.match(await page.locator('#fill-phase').textContent(),/Emergência/);assert.equal(await page.locator('#fill-valve-side').textContent(),'OFF');
+ await click('lab-control','emergency');await click('lab-control','reset');await click('lab-tab','tests');await click('lab-test');assert.match(await page.locator('.lab-test-summary').textContent(),/9\/9/);
+ const download=page.waitForEvent('download');await click('lab-report');assert.match((await download).suggestedFilename(),/ensaio\.csv$/);
+ await click('lab-tab','program');await click('lab-blank');await click('lab-test');assert.equal(await page.locator('.lab-test-summary.passed').count(),0);
+ await click('lab-tab','program');await click('lab-reference');await click('lab-tab','machine');await page.locator('.ll-network').first().waitFor();
+ await page.reload();await page.locator('.lab-workspace').waitFor();await click('lab-tab','machine');assert.equal(await page.locator('.ll-network').count(),5);
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(900);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true);
+ await click('lab-control','start');await page.waitForTimeout(900);await click('pause');await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'/tmp/il15-mobile.png'});
+ assert.deepEqual(errors,[]);console.log('V1.5 browser OK: WebGL, contactos Ladder, TON, enchimento, produção, emergência, 9/9 ensaios, CSV, edição, persistência e largura móvel.');
+}finally{await browser.close();}
