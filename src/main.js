@@ -1,3 +1,5 @@
+import {mountPLCConfig} from './modules/plc-config/view.js';
+import {mountNetworkLab} from './modules/network-lab/view.js';
 import {modelsView} from './ui/models.js';
 import {listModels,modelBytes,importModel,removeModel} from './modules/models/store.js';
 import {mountModel} from './ui/workbench/hardware-3d.js';
@@ -56,6 +58,7 @@ function render(){
   else if(page==='models')content=modelsView(state.models,!state.modelsLoaded||state.modelsLoading);
   else if(page==='study')content=studyHome(readStudy(localStorage),state.studyMaterials,state.studyFilter,!state.studyLoaded||state.studyLoading);
   else if(page==='course'){if(state.studyCourseId!==id){state.studyCourseId=id;state.studyChapter=0;state.studyResult=null;}content=courseView(courseById(id),readStudy(localStorage),state.studyChapter,state.studyResult);}
+  else if(page==='plc-config'||page==='net-sim')content='<div id="simulation-lab"></div>';
   else if(page==='settings')content=settingsView(prefs,projects);
   else if(MODULES.some(m=>m.id===page))content=wb.renderView(page,id,projects);
   else content='<section class="empty"><h1>Página não encontrada</h1><a href="#dashboard" class="btn secondary">Voltar ao painel</a></section>';
@@ -63,6 +66,8 @@ function render(){
  if(!MODULES.some(m=>m.id===page))wb.leave();
  app.innerHTML=shell(page,prefs,content);
  wb.mount();
+ if(page==='plc-config')mountPLCConfig(document.querySelector('#simulation-lab'));
+ if(page==='net-sim')mountNetworkLab(document.querySelector('#simulation-lab'));
  if(page==='models'&&!state.modelsLoaded&&!state.modelsLoading)refreshModels();
  if(page==='study'&&!state.studyLoaded&&!state.studyLoading)refreshMaterials();
  if(page==='dashboard'){const stage=document.querySelector('#home-3d-stage');if(stage){const f=campusFactoryV2();homePreview=mountFactory(stage,f,initFactory(f),'',{pick:()=>{},move:()=>{},dragMode:false,onStatus:t=>{const el=document.querySelector('#home-render-status');if(el)el.textContent=t;}});}}
