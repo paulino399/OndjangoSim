@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {COMPONENTS,CATEGORIES,queryComponents,componentById} from '../src/data/components.js';
+import {MODULES} from '../src/modules/index.js';
+import {dashboard,projectsView,projectView,libraryView,projectForm,esc,settingsView,componentDetail,shell} from '../src/ui/views.js';
+import {createProject} from '../src/core/project.js';
+test('referências únicas e propriedades completas',()=>{assert.equal(COMPONENTS.length,38);assert.equal(new Set(COMPONENTS.map(c=>c.id)).size,COMPONENTS.length);for(const c of COMPONENTS){assert.ok(CATEGORIES.some(x=>x.id===c.category));for(const key of ['name','description','symbol','id'])assert.ok(c[key]);for(const key of ['terminals','properties','simulation'])assert.ok(c[key].length);}});
+test('pesquisa por nome sem acentos, ID e categoria',()=>{assert.ok(queryComponents({search:'termico'}).some(x=>x.id==='FR'));assert.equal(queryComponents({search:'CPU',category:'plc'})[0].id,'CPU');assert.ok(queryComponents({category:'sensor'}).every(c=>c.category==='sensor'));assert.equal(componentById('KM').name,'Contactor');});
+test('módulos integrados têm referências únicas, funções e versões',()=>{assert.equal(MODULES.length,15);assert.equal(new Set(MODULES.map(m=>m.id)).size,15);for(const m of MODULES){assert.ok(m.scope.length);assert.match(m.phase,/V[01]\./);}});
+test('vistas de base geram conteúdo e dados de projeto',()=>{const p=createProject({name:'Motor',type:'motor'});assert.match(dashboard([p],{recentComponents:[]}),/Motor/);assert.match(projectsView([p],{search:'',type:'all',sort:'recent'}),/Motor/);assert.match(projectView(p),/Motor/);assert.match(libraryView({search:'',category:'all'}),/38 componentes/);assert.match(settingsView({theme:'dark'},[p]),/Português/);assert.match(componentDetail(componentById('KM')),/Terminais/);assert.match(shell('projects',{theme:'dark'},'conteúdo'),/aria-current="page"/);});
+test('escapa texto de utilizador em HTML e atributos',()=>{const p=createProject({name:'<img src=x onerror=alert(1)>',type:'custom'});assert.ok(!projectView(p).includes('<img src=x'));assert.ok(!projectForm(p).includes('<img src=x'));assert.equal(esc('a&"<>'), 'a&amp;&quot;&lt;&gt;');});
