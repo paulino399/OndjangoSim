@@ -1,0 +1,15 @@
+// Protocol codecs. Modbus addresses are zero-based; only FC 1/2/3/4 reads in gateway.
+export function crc16(bytes){let crc=0xffff;for(const byte of bytes){crc^=byte;for(let i=0;i<8;i++)crc=crc&1?(crc>>>1)^0xa001:crc>>>1;}return crc;}
+const u16=n=>[(n>>>8)&255,n&255];
+export function readPDU(fc,address,count=1){if(![1,2,3,4].includes(fc)||!Number.isInteger(address)||address<0||address>65535||!Number.isInteger(count)||count<1||count>(fc<3?2000:125)||address+count>65536)throw Error('Pedido Modbus inválido.');return Uint8Array.from([fc,...u16(address),...u16(count)]);}
+export function tcpFrame(unit,pdu,transaction=1){if(!Number.isInteger(unit)||unit<0||unit>247||pdu.length>253)throw Error('Unidade Modbus inválida.');return Uint8Array.from([...u16(transaction),0,0,...u16(pdu.length+1),unit,...pdu]);}
+export function rtuFrame(unit,pdu){if(!Number.isInteger(unit)||unit<1||unit>247||pdu.length>253)throw Error('Unidade RTU inválida.');const data=Uint8Array.from([unit,...pdu]),crc=crc16(data);return Uint8Array.from([...data,crc&255,crc>>>8]);}
+export function parseTCP(frame,transaction,unit){if(frame.length<9||frame[2]||frame[3]||(frame[0]*256+frame[1])!==transaction||(frame[4]*256+frame[5])!==frame.length-6||frame[6]!==unit)throw Error('MBAP inválido.');return frame.slice(7);}
+export function parseRTU(frame,unit){if(frame.length<5||frame[0]!==unit||crc16(frame.slice(0,-2))!==(frame.at(-2)|(frame.at(-1)<<8)))throw Error('CRC / unidade RTU inválido.');return frame.slice(1,-2);}
+export function modbusResponse(fc,value){const n=Math.max(0,Math.min(65535,Math.round(Number(value)||0)));return Uint8Array.from(fc<3?[fc,1,n?1:0]:[fc,2,...u16(n)]);}
+export function parseReadResponse(pdu,fc,count=1){if(pdu[0]===(fc|128))throw Error('Exceção Modbus '+pdu[1]);const bytes=fc<3?Math.ceil(count/8):count*2;if(pdu[0]!==fc||pdu[1]!==bytes||pdu.length!==bytes+2)throw Error('Resposta Modbus inválida.');return Array.from({length:count},(_,i)=>fc<3?!!(pdu[2+(i>>3)]&(1<<(i%8))):pdu[2+i*2]*256+pdu[3+i*2]);}
+const enc=new TextEncoder(),dec=new TextDecoder();
+function remaining(n){const bytes=[];do{let b=n%128;n=Math.floor(n/128);if(n)b|=128;bytes.push(b);}while(n);return bytes;}
+export function mqttPublish(topic,value){const t=enc.encode(topic),payload=enc.encode(JSON.stringify(value));if(!t.length||t.length>256||/[+#\u0000]/.test(topic)||payload.length>4096)throw Error('Tópico ou payload MQTT inválido.');return Uint8Array.from([0x30,...remaining(2+t.length+payload.length),...u16(t.length),...t,...payload]);}
+export function parseMQTT(frame){if(frame[0]!==0x30)throw Error('Esperado PUBLISH QoS 0.');let n=0,m=1,i=1,b;do{if(i>4||i>=frame.length)throw Error('MQTT comprimento inválido.');b=frame[i++];n+=(b&127)*m;m*=128;}while(b&128);if(i+n!==frame.length||n<3)throw Error('MQTT inválido.');const l=frame[i]*256+frame[i+1];i+=2;if(!l||i+l>frame.length)throw Error('Tópico inválido.');return {topic:dec.decode(frame.slice(i,i+l)),value:JSON.parse(dec.decode(frame.slice(i+l)))};}
+export const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0').toUpperCase()).join(' ');
