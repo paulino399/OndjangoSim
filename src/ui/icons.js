@@ -1,0 +1,63 @@
+const paths={
+ dashboard:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ folder:'<path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+ circuit:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 3v4m0 10v4M3 12h4m10 0h4M9 10h6m-3 0v4"/>',
+ code:'<path d="m8 6-5 6 5 6m8-12 5 6-5 6M14 4l-4 16"/>',
+ activity:'<path d="M2 12h5l3-7 4 14 3-7h5"/>',
+ panel:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 10h16M4 15h16m-11 0v6m6-11v5"/>',
+ link:'<path d="M9 15l6-6m-7 8-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m4 6a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2" transform="translate(0 0) scale(.96)"/>',
+ library:'<path d="M3 4h4v16H3zm6 0h4v16H9zm6 1 4-1 4 15-4 1z"/>',
+ book:'<path d="M12 7c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V5c-3-1-7-1-10 2Zm0 0v15"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3-.8 2.4-2.1 1L4.8 6 3 9l1.5 2v2L3 15l1.8 3 2.3-.4 2.1 1 .8 2.4h4l.8-2.4 2.1-1 2.3.4 1.8-3-1.5-2v-2L21 9l-1.8-3-2.3.4-2.1-1L14 3z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
+ chevron:'<path d="m9 6 6 6-6 6"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
+ upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4"/>',
+ more:'<circle cx="4" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="20" cy="12" r="1"/>',
+ trash:'<path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+ edit:'<path d="m4 16 13-13 4 4L8 20H4zM14 6l4 4"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ check:'<path d="m5 12 4 4 10-10"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ bolt:'<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',
+ switch:'<path d="M2 14h5m10 0h5M7 14l10-7"/><circle cx="7" cy="14" r="1.5"/><circle cx="17" cy="14" r="1.5"/>',
+ motor:'<circle cx="12" cy="12" r="8"/><path d="M7 16V8l5 6 5-6v8M12 1v3m0 16v3"/>',
+ chip:'<rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/>',
+ sensor:'<rect x="4" y="7" width="7" height="10" rx="1"/><path d="M14 8q5 4 0 8m3-11q8 7 0 14"/>',
+ menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+ moon:'<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>',
+ back:'<path d="M19 12H5m6-6-6 6 6 6"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ grid:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/>',
+ file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 1-1 2-1 3m0 2v1"/>'
+};
+export const icon=(name,size=20)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.info)+'</svg>';
+export function symbol(kind){
+ const lead='<path d="M0 24h18m60 0h18"/>';
+ const content={
+ breaker:lead+'<circle cx="18" cy="24" r="2"/><circle cx="78" cy="24" r="2"/><path d="M20 24 72 9m-27 4 7 13 8-4"/>',
+ fuse:lead+'<rect x="18" y="15" width="60" height="18"/><path d="M18 24h60"/>',
+ contact:lead+'<circle cx="18" cy="24" r="2"/><circle cx="78" cy="24" r="2"/><path d="M20 24 72 10"/>',
+ nc:lead+'<circle cx="18" cy="24" r="2"/><circle cx="78" cy="24" r="2"/><path d="M20 24h56m-30-13 10 26"/>',
+ button:lead+'<circle cx="18" cy="24" r="2"/><circle cx="78" cy="24" r="2"/><path d="M20 24 72 10M48 4v10m-9-10h18"/>',
+ coil:lead+'<rect x="18" y="12" width="60" height="24"/><path d="M38 12v24m20-24v24"/>',
+ timer:lead+'<rect x="18" y="9" width="60" height="30"/><circle cx="48" cy="24" r="10"/><path d="M48 18v6l5 3"/>',
+ lamp: '<path d="M0 24h29m38 0h29"/><circle cx="48" cy="24" r="19"/><path d="m35 11 26 26m0-26L35 37"/>',
+ motor:'<path d="M0 24h29m38 0h29"/><circle cx="48" cy="24" r="19"/><path d="M38 33V14l10 12 10-12v19"/>',
+ transformer:'<path d="M0 24h20m56 0h20M20 24c0-16 16-16 16 0s-16 16-16 0m16 0c0-16 16-16 16 0m8 0c0-16 16-16 16 0s-16 16-16 0M55 8v32"/>',
+ supply:lead+'<rect x="18" y="7" width="60" height="34"/><path d="M28 20q6-10 12 0t12 0m4-3h14m-14 8h14"/>',
+ source:'<path d="M0 24h28m40 0h28"/><circle cx="48" cy="24" r="20"/><path d="M35 24q6-10 13 0t13 0"/>',
+ terminal:'<path d="M0 24h40m16 0h40"/><circle cx="48" cy="24" r="8"/>',
+ earth:'<path d="M48 4v22m-19 0h38m-31 7h24m-17 7h10"/>',
+ plc:'<rect x="20" y="4" width="56" height="40" rx="3"/><path d="M30 0v4m12-4v4m12-4v4m12-4v4M30 44v4m12-4v4m12-4v4m12-4v4M30 15h36m-36 8h24m-24 8h16"/>',
+ sensor:'<rect x="20" y="10" width="28" height="28"/><path d="M0 24h20m36-11q12 11 0 22m7-28q21 17 0 34"/>'
+ };
+ return '<svg class="symbol" viewBox="0 0 96 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(content[kind]||content.terminal)+'</svg>';
+}
