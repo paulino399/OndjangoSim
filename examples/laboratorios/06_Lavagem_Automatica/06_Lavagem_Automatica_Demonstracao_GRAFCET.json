@@ -1,0 +1,793 @@
+{
+  "schemaVersion": 1,
+  "id": "2b0dea38-588d-4481-a913-8002c01e53ed",
+  "name": "Estação automática de lavagem de veículos · Demonstração GRAFCET",
+  "description": "Organizar cinco estações em sequência com tempos PLC e interbloqueio transporte/tratamento.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:46:00.786Z",
+  "updatedAt": "2026-12-20T18:46:00.786Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "GRAFCET",
+      "networks": [],
+      "st": "",
+      "steps": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "START",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "STOP saudável",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "Segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Presença à entrada",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Presença · Pré-lavagem",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Presença · Espuma",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Presença · Escovas",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Presença · Enxaguamento",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Presença · Secagem",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Veículo em transferência",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Alimentação autorizada",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Água disponível",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM · Transporte",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Pré-lavagem",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Espuma",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Escovas",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Enxaguamento",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Secagem",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Alarme proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha",
+          "initial": false
+        }
+      ],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "Q0.0",
+        "Q0.1",
+        "Q1.0",
+        "Q1.1",
+        "Q1.2",
+        "Q1.3",
+        "Q0.2",
+        "M0.0"
+      ],
+      "grafcet": {
+        "steps": [
+          {
+            "id": "161df835-bae8-497a-b347-4f905b23fd7e",
+            "name": "Espera START",
+            "initial": true,
+            "x": 350,
+            "y": 55,
+            "outputs": []
+          },
+          {
+            "id": "6d290338-c9ef-4352-adb1-e08068960cb3",
+            "name": "Proteção / rearme",
+            "initial": false,
+            "x": 750,
+            "y": 55,
+            "outputs": [
+              "Q0.2"
+            ]
+          },
+          {
+            "id": "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8",
+            "name": "Transportar veículo",
+            "initial": false,
+            "x": 350,
+            "y": 245,
+            "outputs": [
+              "M0.0",
+              "Q0.0"
+            ]
+          },
+          {
+            "id": "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7",
+            "name": "Aguardar água",
+            "initial": false,
+            "x": 750,
+            "y": 245,
+            "outputs": [
+              "M0.0"
+            ]
+          },
+          {
+            "id": "a993efe6-4ed6-4561-9905-c2431d220dee",
+            "name": "Pré-lavagem",
+            "initial": false,
+            "x": 90,
+            "y": 470,
+            "outputs": [
+              "M0.0",
+              "Q0.1"
+            ]
+          },
+          {
+            "id": "e51fe6d9-24c7-4221-8f3e-3a619ff952e2",
+            "name": "Espuma",
+            "initial": false,
+            "x": 295,
+            "y": 470,
+            "outputs": [
+              "M0.0",
+              "Q1.0"
+            ]
+          },
+          {
+            "id": "b5578d38-c74a-4064-8c65-720c069de6db",
+            "name": "Escovas",
+            "initial": false,
+            "x": 500,
+            "y": 470,
+            "outputs": [
+              "M0.0",
+              "Q1.1"
+            ]
+          },
+          {
+            "id": "76f3302b-3afc-4aca-ac09-ac8d8e9f4f7d",
+            "name": "Enxaguamento",
+            "initial": false,
+            "x": 705,
+            "y": 470,
+            "outputs": [
+              "M0.0",
+              "Q1.2"
+            ]
+          },
+          {
+            "id": "671f2800-9de2-4655-b6a0-a4d43528ab95",
+            "name": "Secagem",
+            "initial": false,
+            "x": 910,
+            "y": 470,
+            "outputs": [
+              "M0.0",
+              "Q1.3"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "a2b05907-d8f2-46d4-bda1-c894338a4707",
+            "name": "Proteção",
+            "from": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "to": [
+              "6d290338-c9ef-4352-adb1-e08068960cb3"
+            ],
+            "condition": "NOT I0.2 OR NOT I0.3",
+            "delay": 0
+          },
+          {
+            "id": "843ba3f6-0aeb-417f-b246-44efaa1e872e",
+            "name": "Proteção",
+            "from": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "to": [
+              "6d290338-c9ef-4352-adb1-e08068960cb3"
+            ],
+            "condition": "NOT I0.2 OR NOT I0.3",
+            "delay": 0
+          },
+          {
+            "id": "46f90de0-5352-44de-b996-cbed2c2f86db",
+            "name": "Proteção",
+            "from": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "to": [
+              "6d290338-c9ef-4352-adb1-e08068960cb3"
+            ],
+            "condition": "NOT I0.2 OR NOT I0.3",
+            "delay": 0
+          },
+          {
+            "id": "b859acda-eed5-4341-83bc-92e9d2ca35ce",
+            "name": "Proteção",
+            "from": [
+              "a993efe6-4ed6-4561-9905-c2431d220dee"
+            ],
+            "to": [
+              "6d290338-c9ef-4352-adb1-e08068960cb3"
+            ],
+            "condition": "NOT I0.2 OR NOT I0.3",
+            "delay": 0
+          },
+          {
+            "id": "57a2d993-9307-4a85-8b90-9d7375f970b6",
+            "name": "Proteção",
+            "from": [
+              "e51fe6d9-24c7-4221-8f3e-3a619ff952e2"
+            ],
+            "to": [
+              "6d290338-c9ef-4352-adb1-e08068960cb3"
+            ],
+            "condition": "NOT I0.2 OR NOT I0.3",
+            "delay": 0
+          },
+          {
+            "id": "b9826427-87ba-4032-9013-9cf54d132abb",
+            "name": "Proteção",
+            "from": [
+              "b5578d38-c74a-4064-8c65-720c069de6db"
+            ],
+            "to": [
+              "6d290338-c9ef-4352-adb1-e08068960cb3"
+            ],
+            "condition": "NOT I0.2 OR NOT I0.3",
+            "delay": 0
+          },
+          {
+            "id": "bba29d24-ece6-460c-a96e-c623069c748e",
+            "name": "Proteção",
+            "from": [
+              "76f3302b-3afc-4aca-ac09-ac8d8e9f4f7d"
+            ],
+            "to": [
+              "6d290338-c9ef-4352-adb1-e08068960cb3"
+            ],
+            "condition": "NOT I0.2 OR NOT I0.3",
+            "delay": 0
+          },
+          {
+            "id": "780c007a-4677-4d2b-b808-558a7403e579",
+            "name": "Proteção",
+            "from": [
+              "671f2800-9de2-4655-b6a0-a4d43528ab95"
+            ],
+            "to": [
+              "6d290338-c9ef-4352-adb1-e08068960cb3"
+            ],
+            "condition": "NOT I0.2 OR NOT I0.3",
+            "delay": 0
+          },
+          {
+            "id": "1ca7ae61-23e0-4819-9db4-7baecad8a111",
+            "name": "STOP",
+            "from": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "to": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "condition": "NOT I0.1 AND I0.2 AND I0.3",
+            "delay": 0
+          },
+          {
+            "id": "5dceea3f-6bc9-4b97-8746-a14f707013ac",
+            "name": "STOP",
+            "from": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "to": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "condition": "NOT I0.1 AND I0.2 AND I0.3",
+            "delay": 0
+          },
+          {
+            "id": "464597f1-acef-46e7-9743-2f5d11d83fc1",
+            "name": "STOP",
+            "from": [
+              "a993efe6-4ed6-4561-9905-c2431d220dee"
+            ],
+            "to": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "condition": "NOT I0.1 AND I0.2 AND I0.3",
+            "delay": 0
+          },
+          {
+            "id": "4e7fc215-ab28-4b09-8f6a-f98fac00eb85",
+            "name": "STOP",
+            "from": [
+              "e51fe6d9-24c7-4221-8f3e-3a619ff952e2"
+            ],
+            "to": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "condition": "NOT I0.1 AND I0.2 AND I0.3",
+            "delay": 0
+          },
+          {
+            "id": "85c04be3-b21a-4d9b-8c55-346b3d9c3d9d",
+            "name": "STOP",
+            "from": [
+              "b5578d38-c74a-4064-8c65-720c069de6db"
+            ],
+            "to": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "condition": "NOT I0.1 AND I0.2 AND I0.3",
+            "delay": 0
+          },
+          {
+            "id": "371638bf-4ff2-4b5a-9a63-405864c3d1a1",
+            "name": "STOP",
+            "from": [
+              "76f3302b-3afc-4aca-ac09-ac8d8e9f4f7d"
+            ],
+            "to": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "condition": "NOT I0.1 AND I0.2 AND I0.3",
+            "delay": 0
+          },
+          {
+            "id": "0080a97e-9767-4923-a41c-1309fa8dd3d6",
+            "name": "STOP",
+            "from": [
+              "671f2800-9de2-4655-b6a0-a4d43528ab95"
+            ],
+            "to": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "condition": "NOT I0.1 AND I0.2 AND I0.3",
+            "delay": 0
+          },
+          {
+            "id": "0382b052-8265-4fe2-aff3-3f5922c75fa1",
+            "name": "Rearmado",
+            "from": [
+              "6d290338-c9ef-4352-adb1-e08068960cb3"
+            ],
+            "to": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3",
+            "delay": 0
+          },
+          {
+            "id": "e093d0fb-7469-4e54-a074-982381388445",
+            "name": "Retomar Pré-lavagem",
+            "from": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "to": [
+              "a993efe6-4ed6-4561-9905-c2431d220dee"
+            ],
+            "condition": "I0.0 AND I0.1 AND I0.2 AND I0.3 AND I1.0 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "94651d96-2bf4-4baa-b7c4-fde6aaf5f1db",
+            "name": "Posição Pré-lavagem",
+            "from": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "to": [
+              "a993efe6-4ed6-4561-9905-c2431d220dee"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.0 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "f99e4768-cf86-4bbb-ad07-94e124a86b90",
+            "name": "Água restabelecida Pré-lavagem",
+            "from": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "to": [
+              "a993efe6-4ed6-4561-9905-c2431d220dee"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.0 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "19531a6d-9e90-4751-a5ce-c01803ab3ec7",
+            "name": "Retomar Espuma",
+            "from": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "to": [
+              "e51fe6d9-24c7-4221-8f3e-3a619ff952e2"
+            ],
+            "condition": "I0.0 AND I0.1 AND I0.2 AND I0.3 AND I1.1 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "080873f1-637c-487e-8fa8-72fe90a06bcc",
+            "name": "Posição Espuma",
+            "from": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "to": [
+              "e51fe6d9-24c7-4221-8f3e-3a619ff952e2"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.1 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "9e1cf54a-7bc0-456f-81ed-2d70a0c30a6d",
+            "name": "Água restabelecida Espuma",
+            "from": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "to": [
+              "e51fe6d9-24c7-4221-8f3e-3a619ff952e2"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.1 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "de52a10e-1826-47e0-83d2-016463022f3a",
+            "name": "Retomar Escovas",
+            "from": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "to": [
+              "b5578d38-c74a-4064-8c65-720c069de6db"
+            ],
+            "condition": "I0.0 AND I0.1 AND I0.2 AND I0.3 AND I1.2 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "a36903b2-9a3c-4256-bb99-e030f054743e",
+            "name": "Posição Escovas",
+            "from": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "to": [
+              "b5578d38-c74a-4064-8c65-720c069de6db"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.2 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "57a8871c-9afc-4279-927d-9dba1e94d868",
+            "name": "Água restabelecida Escovas",
+            "from": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "to": [
+              "b5578d38-c74a-4064-8c65-720c069de6db"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.2 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "3710c769-eb4d-4948-9f7e-07e02c70e71a",
+            "name": "Retomar Enxaguamento",
+            "from": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "to": [
+              "76f3302b-3afc-4aca-ac09-ac8d8e9f4f7d"
+            ],
+            "condition": "I0.0 AND I0.1 AND I0.2 AND I0.3 AND I1.3 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "47e52da4-d31b-4b04-8181-1f0422c0511e",
+            "name": "Posição Enxaguamento",
+            "from": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "to": [
+              "76f3302b-3afc-4aca-ac09-ac8d8e9f4f7d"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.3 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "f4c8bd66-d7bd-4eee-a541-b3f98059b867",
+            "name": "Água restabelecida Enxaguamento",
+            "from": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "to": [
+              "76f3302b-3afc-4aca-ac09-ac8d8e9f4f7d"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.3 AND I1.7",
+            "delay": 0
+          },
+          {
+            "id": "b76e32d0-8f24-4c73-9519-50d9b35674c3",
+            "name": "Retomar Secagem",
+            "from": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "to": [
+              "671f2800-9de2-4655-b6a0-a4d43528ab95"
+            ],
+            "condition": "I0.0 AND I0.1 AND I0.2 AND I0.3 AND I1.4 AND TRUE",
+            "delay": 0
+          },
+          {
+            "id": "f4621829-93bc-4fd4-8f4b-e02cbdd81075",
+            "name": "Posição Secagem",
+            "from": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "to": [
+              "671f2800-9de2-4655-b6a0-a4d43528ab95"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.4 AND TRUE",
+            "delay": 0
+          },
+          {
+            "id": "f812f044-80fc-4ed2-9bae-e1790d61e3de",
+            "name": "START sem tratamento ativo",
+            "from": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "to": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "condition": "I0.0 AND I0.1 AND I0.2 AND I0.3 AND NOT I1.0 AND NOT I1.1 AND NOT I1.2 AND NOT I1.3 AND NOT I1.4",
+            "delay": 0
+          },
+          {
+            "id": "369b1933-2a92-495d-a11a-31fe60a66b0f",
+            "name": "START sem água",
+            "from": [
+              "161df835-bae8-497a-b347-4f905b23fd7e"
+            ],
+            "to": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "condition": "I0.0 AND I0.1 AND I0.2 AND I0.3 AND (I1.0 OR I1.1 OR I1.2 OR I1.3) AND NOT I1.7",
+            "delay": 0
+          },
+          {
+            "id": "5ce13e50-10fd-4094-9477-b70c709d1a61",
+            "name": "Aguardar água no posto",
+            "from": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "to": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND (I1.0 OR I1.1 OR I1.2 OR I1.3) AND NOT I1.7",
+            "delay": 0
+          },
+          {
+            "id": "7253b4e9-4139-4521-8097-7740e6984290",
+            "name": "Perda de água",
+            "from": [
+              "a993efe6-4ed6-4561-9905-c2431d220dee"
+            ],
+            "to": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND NOT I1.7",
+            "delay": 0
+          },
+          {
+            "id": "dd1f61f6-fd84-41fe-8c67-6d66ef56e5bf",
+            "name": "Tratamento concluído 800 ms",
+            "from": [
+              "a993efe6-4ed6-4561-9905-c2431d220dee"
+            ],
+            "to": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.7",
+            "delay": 800
+          },
+          {
+            "id": "2aeac85f-63cb-485b-94dd-b61e796e615b",
+            "name": "Perda de água",
+            "from": [
+              "e51fe6d9-24c7-4221-8f3e-3a619ff952e2"
+            ],
+            "to": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND NOT I1.7",
+            "delay": 0
+          },
+          {
+            "id": "75d8827e-d252-4d88-9112-d203e3f8c7bb",
+            "name": "Tratamento concluído 600 ms",
+            "from": [
+              "e51fe6d9-24c7-4221-8f3e-3a619ff952e2"
+            ],
+            "to": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.7",
+            "delay": 600
+          },
+          {
+            "id": "5601ff18-4297-4eb2-a651-f482d24493f2",
+            "name": "Perda de água",
+            "from": [
+              "b5578d38-c74a-4064-8c65-720c069de6db"
+            ],
+            "to": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND NOT I1.7",
+            "delay": 0
+          },
+          {
+            "id": "c60a4c5b-3c2c-4dd5-b85c-5b1e561be4ba",
+            "name": "Tratamento concluído 1000 ms",
+            "from": [
+              "b5578d38-c74a-4064-8c65-720c069de6db"
+            ],
+            "to": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.7",
+            "delay": 1000
+          },
+          {
+            "id": "16e1785b-a5f0-4795-b620-9e4675497984",
+            "name": "Perda de água",
+            "from": [
+              "76f3302b-3afc-4aca-ac09-ac8d8e9f4f7d"
+            ],
+            "to": [
+              "a0b74ecd-3537-4586-ac0a-e251cd7c2eb7"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND NOT I1.7",
+            "delay": 0
+          },
+          {
+            "id": "2a512b65-2aad-4062-87cc-dba5e5442d5e",
+            "name": "Tratamento concluído 800 ms",
+            "from": [
+              "76f3302b-3afc-4aca-ac09-ac8d8e9f4f7d"
+            ],
+            "to": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3 AND I1.7",
+            "delay": 800
+          },
+          {
+            "id": "0e1a3ada-c7f6-4a18-bb40-35d00844cb17",
+            "name": "Tratamento concluído 900 ms",
+            "from": [
+              "671f2800-9de2-4655-b6a0-a4d43528ab95"
+            ],
+            "to": [
+              "b92c0d96-26fe-4c97-95b2-d3fc01b8e9f8"
+            ],
+            "condition": "I0.1 AND I0.2 AND I0.3",
+            "delay": 900
+          }
+        ]
+      }
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-car-wash",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
