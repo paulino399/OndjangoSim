@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "99876e8a-169b-455b-a74f-a00c3a6153fd",
+  "name": "Trieuse de caixas grandes e pequenas · Prática",
+  "description": "Separar caixas por altura, sem movimentos incompatíveis.",
+  "type": "plc",
+  "createdAt": "2026-12-20T08:11:28.901Z",
+  "updatedAt": "2026-12-20T08:11:28.901Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "B1 · Caixa na triagem",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "B2 · Caixa grande",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "B3 · Caixa na alimentação",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "B4 · Caixa via pequena",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "B5 · Caixa via grande",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "V1 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "V1 estendido",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Alimentação disponível",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM1 · Transportador principal",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "V1 · Desviar caixa grande",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "H2 · Falha",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "KM2 · Via pequena",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "KM3 · Via grande",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q1.0",
+        "Q1.1",
+        "M0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-box-size",
+      "mode": "practice"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
