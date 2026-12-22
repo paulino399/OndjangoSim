@@ -1,0 +1,10 @@
+CW-606 · GRAFCET · 9/9
+OK | Repouso seguro | Sem movimento antes de START.
+OK | Autorização de marcha | START e inicialização quando aplicável.
+OK | Auto-retenção | START libertado.
+OK | Ciclo completo | 7 ciclos; 7 conformes.
+OK | Qualidade e interbloqueios | Erros 0; conflitos 0.
+OK | Limites e balanço | Verificados durante todos os ciclos.
+OK | STOP sem rearranque | Desliga todas as saídas de atuação.
+OK | Emergência e rearme | Rearme não inicia movimento.
+OK | Proteção motor | Saídas desligadas e falha sinalizada.
