@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "id": "439d09f3-06bd-41ca-868b-69d2ab8b146e",
+  "name": "Armazém automático inteligente AS/RS · Demonstração LD",
+  "description": "Armazenar e recuperar cargas mantendo inventário e evitando movimentos com garfos estendidos.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:46:01.514Z",
+  "updatedAt": "2026-12-20T18:46:01.514Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "0ea40fea-638a-438f-bec7-4b5051eb2156",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "c28dd0eb-3dce-41d6-b8fe-5b18b48d7936",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "a65f31fa-26e3-4189-ac46-d7b9f85bd9de",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "8548fbf0-537f-4d2b-9ae9-431f1b6f05f7",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "57d12403-69cc-4ddd-a955-9281162f8be6",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "ad6101cf-d704-4cdf-b436-bb9653b20626",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "1bdb3d62-9589-4b5a-b2bf-a3f296efe170",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "ff10b9f4-0bb2-4e6d-b002-94d89f075690",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "5352c016-ca13-40c4-96df-844cddfd416d",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "261e83ea-5ccc-4574-b6c2-2c7036716472",
+          "name": "Transferir cais",
+          "branches": [
+            [
+              {
+                "id": "5c47e3c3-f2b9-4829-a375-05f3035973a3",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f470a88d-a93b-4fd1-870a-2b1cb8e3a91c",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "0e6e0349-f9a0-437b-89d3-1e8bb6f87a93",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "d4a9727d-2e14-460a-a208-74dd4114836f",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.4",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "1a95e1d2-1fd4-4c33-9bbe-5f464a9a4961",
+          "name": "Direita",
+          "branches": [
+            [
+              {
+                "id": "4117470e-e50a-4f02-b627-b857f7845a50",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "13d287de-a4c1-4e61-b80e-79b92f8061af",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "e2c800b9-a0cf-42a8-a457-4fba97395099",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "86b93cb7-b05e-42c5-9487-a72233935bb2",
+                "type": "LT",
+                "address": "AI0",
+                "value": "AI2"
+              }
+            ],
+            [
+              {
+                "id": "132a4cfa-d10e-4f3f-8fd7-86bf388dec21",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "089d6674-2ac1-4770-aa5c-571bd9aad5af",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "9d2a0228-91b3-45ff-b512-8985b12d675a",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "744a1e54-78b8-4279-ac2a-e7727cb02b71",
+                "type": "LT",
+                "address": "AI0",
+                "value": "AI2"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "bbbf13e6-675e-438e-b63b-da919f23bef8",
+          "name": "Esquerda",
+          "branches": [
+            [
+              {
+                "id": "0c38fe50-e54d-4813-b01f-36d99353fccd",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "ce2da3da-cd66-4946-be27-2febdad63a49",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "9d14a5be-9d28-4057-8f64-6e2a6fbd9989",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "1631e817-f3ea-4e91-a2a9-2bfcd91b8c4a",
+                "type": "GT",
+                "address": "AI0",
+                "value": "AI2"
+              }
+            ],
+            [
+              {
+                "id": "11f713ae-fdf7-408b-8b34-ead92505900c",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "fde8a77e-485a-4e77-b31a-1fc82a53ec36",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "bd373662-75c1-458a-9765-8ce34d7eefee",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "21a1cc8e-d987-4c6b-a4d4-4dd6973302c8",
+                "type": "GT",
+                "address": "AI0",
+                "value": "AI2"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "b8d4270f-fd59-470e-9b43-beb5fef3b4d3",
+          "name": "Subir",
+          "branches": [
+            [
+              {
+                "id": "22895ae7-8d83-4c82-a9e3-4297bc469ec0",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "3badf6c7-6048-412e-9fd5-3da451fd1b22",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "2b14256e-34e1-4c39-954d-187816b0b053",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "5e521614-d18d-45ee-924c-9264a116df0c",
+                "type": "EQ",
+                "address": "AI0",
+                "value": "AI2"
+              },
+              {
+                "id": "6cc6fb95-bb5f-47f5-948b-b0fe5b9c6249",
+                "type": "LT",
+                "address": "AI1",
+                "value": "AI3"
+              }
+            ],
+            [
+              {
+                "id": "778f8896-92cf-4719-bd01-ecdd8c3b7300",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "8544f76d-4d14-44e2-8b8d-df3a33f457ac",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "f5262f09-b2ea-4d46-aa97-441cf1a51f7a",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "b5139bca-52c4-42e0-85dc-db4cf28460aa",
+                "type": "EQ",
+                "address": "AI0",
+                "value": "AI2"
+              },
+              {
+                "id": "daea0926-e601-46a8-b84d-c78ee58b36bf",
+                "type": "LT",
+                "address": "AI1",
+                "value": "AI3"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "baf09a87-a497-431a-aeb4-89ce64d3263e",
+          "name": "Descer",
+          "branches": [
+            [
+              {
+                "id": "f7c1d609-cf7a-455a-9d1b-8e8e8918b207",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "6a0e1c30-e40e-4f6f-b54d-6185a7c63a19",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "194e112b-e67c-478a-8282-341d3c9c1475",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "59b54845-5153-4ddb-bd92-1120113ed26f",
+                "type": "EQ",
+                "address": "AI0",
+                "value": "AI2"
+              },
+              {
+                "id": "29dfc7a6-e02d-4c2f-93f9-07642306f355",
+                "type": "GT",
+                "address": "AI1",
+                "value": "AI3"
+              }
+            ],
+            [
+              {
+                "id": "c897db8c-300b-4324-9a85-8895639c091e",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f268a9f1-417b-411d-8a0b-0e2c34e84dab",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "4d0bff65-36e9-46ca-a0d2-0eea50db20d6",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "37d2dbf9-9f79-4a5c-b57e-3601018c8869",
+                "type": "EQ",
+                "address": "AI0",
+                "value": "AI2"
+              },
+              {
+                "id": "be03865a-4943-4461-9ce7-a0cd2863dd27",
+                "type": "GT",
+                "address": "AI1",
+                "value": "AI3"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "c89a6842-6c18-4344-a32b-6c0529fd763c",
+          "name": "Estender no destino",
+          "branches": [
+            [
+              {
+                "id": "2f14e198-8326-459e-842b-98d215b21a29",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "2bfc0cef-5c51-4ced-9762-69117b41de6c",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "542ea2c9-f59e-4145-89b2-da22f3823866",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "6238803e-8763-47f6-91a7-7e789b2a5fc2",
+          "name": "Recolher após transferência",
+          "branches": [
+            [
+              {
+                "id": "f93a707c-ca8c-4f17-9377-f9f99912b10d",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "6a2b77b3-5c9a-4d7f-8b6c-5d5106522e04",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "44582be6-96af-4f13-9f8d-ff4241eb204a",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "27ff4e42-57c9-479e-a2b8-a52ff478ed4e",
+          "name": "Sinalização de proteção",
+          "branches": [
+            [
+              {
+                "id": "3ab5c985-43d1-4b4f-9e74-7087d05cc23d",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "d153c52a-70eb-49ee-ae50-ee6217e1248b",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Pedido de operação no cais",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Em posicionamento",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Posição de transferência confirmada",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Recolha de garfos",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Garfos recolhidos",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Garfos estendidos",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Retorno ao cais",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Chegada ao cais",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Carga nos garfos",
+          "initial": false
+        },
+        {
+          "address": "AI0",
+          "name": "Posição X virtual",
+          "initial": 0
+        },
+        {
+          "address": "AI1",
+          "name": "Posição Y virtual",
+          "initial": 0
+        },
+        {
+          "address": "AI2",
+          "name": "Destino X",
+          "initial": 0
+        },
+        {
+          "address": "AI3",
+          "name": "Destino Y",
+          "initial": 0
+        },
+        {
+          "address": "Q0.0",
+          "name": "Eixo X direita",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Eixo X esquerda",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Eixo Y sobe",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Eixo Y desce",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Estender garfos",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Recolher garfos",
+          "initial": false
+        },
+        {
+          "address": "Q1.4",
+          "name": "Transferência no cais",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Alarme proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "AI0",
+        "AI1",
+        "AI2",
+        "AI3",
+        "Q0.0",
+        "Q0.1",
+        "Q1.0",
+        "Q1.1",
+        "Q1.2",
+        "Q1.3",
+        "Q1.4",
+        "Q0.2",
+        "M0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-asrs",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
