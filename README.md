@@ -1,3 +1,26 @@
+# OndjangoSim / IndustrialLab v3.0.0 — Realismo Industrial 3D
+
+**Versão completa e consolidada.** Inclui o site, a célula RC-711, os dez projetos adicionais, a academia, a fábrica 3D, a configuração de PLC, a rede virtual, os editores PLC/HMI, a nuvem e os ficheiros de formação.
+
+## Arranque rápido no Windows
+1. Crie uma cópia de segurança da instalação antiga e dos seus projetos.
+2. Extraia o ZIP para uma pasta independente, por exemplo `D:\OndjangoPLC\OndjangoSim-v3.0`.
+3. Abra um PowerShell na pasta onde está o `package.json`.
+4. Execute `npm start` (ou faça duplo clique em `Iniciar-OndjangoSim.bat`).
+5. Abra `http://localhost:5173`. Reutilize a mesma URL/origem do navegador para aceder aos projetos locais e à configuração Supabase existentes.
+
+O motor Three.js está incluído em `public/vendor`; para o modo local não precisa executar `npm install`. Para o gateway opcional, instale as dependências. Requer Node.js 20+ e navegador com WebGL 2.
+
+## Gráficos
+- 51 tipos de equipamentos industriais e 38 referências elétricas com materiais PBR, geometria procedural detalhada, arestas arredondadas e iluminação de estúdio.
+- 17 cenas 3D da academia, célula RC-711 em GLB, estações, fábrica editável e campus industrial.
+- Qualidade Eco / Full HD / Ultra 4K e exportação PNG **nativa** de 1920 × 1080 ou 3840 × 2160. Resolução ao vivo depende da dimensão do visor e da GPU.
+- Os modelos originais têm aparência industrial, mas não são digitalizações certificadas de máquinas reais nem CAD oficial de fabricantes.
+
+Veja [GUIA V3.0](docs/GUIA_V30.md) para os projetos, o modo de demonstração e a migração. Não repita as migrações Supabase se a base de dados já está a funcionar.
+
+---
+
 # IndustrialLab / OndjangoSim v2.2.0 — Autenticação e recuperação de conta
 
 **Novidades:** confirmação de email por link ou código OTP, reenvio de confirmação, recuperação de palavra-passe, tratamento de links expirados e mensagens de autenticação em português. A sincronização da V2.1.1 e os módulos industriais permanecem. Consulte [Guia V2.2](docs/GUIA_V22.md) e os modelos de email opcionais em supabase/email-templates. Não execute novamente as migrações se a nuvem já funciona.
