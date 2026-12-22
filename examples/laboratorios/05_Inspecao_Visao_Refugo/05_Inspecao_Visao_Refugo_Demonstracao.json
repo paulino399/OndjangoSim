@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "id": "f40249f9-152d-4dfb-a56a-d01a5b128e02",
+  "name": "Inspeção por visão · Rejeição automática · Demonstração",
+  "description": "Rejeitar componentes defeituosos com uma memória persistente até à confirmação de descarga.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:07:08.516Z",
+  "updatedAt": "2026-12-20T18:07:08.516Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "9f7428fa-69ed-492a-a212-bb5e3ba25804",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "15dd631d-40fc-42e1-b99d-32ea0e3d304f",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "62156ed8-4301-49fa-9da3-c9397ca9b49e",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "632b8fc3-0e68-4bf1-bd14-40da1fcad48d",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "e451ddc8-9113-49e2-b9ad-a92ecbfd92e2",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "13926ad5-814e-4493-ae5d-c89012dd9a4e",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "15068686-5e8a-4f90-a074-51c9e59bd681",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "f6d015d4-de50-4533-9dca-ca683a7b9211",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "8209dc0e-04ce-4183-bdf2-f6942f86d5ac",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "d235b146-e28f-4ffe-b939-f4206d7cddcc",
+          "name": "Memorizar classificação até confirmação",
+          "branches": [
+            [
+              {
+                "id": "62e126c7-173f-415c-9578-3d4df77bfb1a",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "9f29b03c-9527-463c-b8ac-903e266d78f0",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "ef86ab76-29a3-47d2-bd72-b35a6214e375",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "1e9ac763-3dd9-49ce-88e9-95e8b487405b",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "39f1aab6-1eac-4884-9bbc-b4dbe29fffcc",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "0b7a8281-8c0a-4e33-bd48-3651eec7fceb",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "77c8891d-e463-45c4-84a3-4e51b1f5c8d9",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "4d819903-a9dd-4c0d-82a2-45180743b116",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "6b01a3e6-3fb2-4329-b511-bbdc425b5f51",
+          "name": "Memorizar ciclo de expulsão",
+          "branches": [
+            [
+              {
+                "id": "0997da02-f73d-4c92-9ea1-69635c304813",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "da59f9df-af89-4648-acca-10b5913e659a",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "c376c25c-ee07-44fc-9571-6e7853193636",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "8961f260-09ee-4f34-8f6c-f87a4126fa8d",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "296f95e0-7ae9-41b7-88ed-52edc1968692",
+                "type": "NO",
+                "address": "M0.2",
+                "value": 0
+              },
+              {
+                "id": "1413bec7-cc4b-4dd5-8945-c04c88643658",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "2f3d474b-24e1-4957-8975-d71855e909de",
+          "name": "Temporizar o impulso de expulsão",
+          "branches": [
+            [
+              {
+                "id": "f70735d6-f778-4d63-8e8c-2ef171382eb6",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "fac3a92b-eafb-43b3-93d8-527ca42951cc",
+                "type": "NO",
+                "address": "M0.2",
+                "value": 0
+              },
+              {
+                "id": "b79d01a9-34a3-4c7d-b55c-4776497a863e",
+                "type": "NO",
+                "address": "Q0.1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "5c9f00e6-f88c-490e-b8b4-f2a296db0ec2",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "be3957df-fe5c-4bd4-a3c6-c91c5e9d3e3f",
+                "type": "NO",
+                "address": "M0.2",
+                "value": 0
+              },
+              {
+                "id": "cbcda61d-ca35-4142-8514-14639338084a",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T1",
+            "preset": 400,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "3c5a465a-b3fc-4d03-9dce-b87fe0ec2e95",
+          "name": "Expulsar com esteira parada",
+          "branches": [
+            [
+              {
+                "id": "2f871421-299b-41cd-b7c1-b0e57e4e0755",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "cc829550-93d7-456f-bc85-500e4c74e7f7",
+                "type": "NO",
+                "address": "M0.2",
+                "value": 0
+              },
+              {
+                "id": "d57acd86-aed6-4ccd-bfed-341bc0b1a0e1",
+                "type": "NC",
+                "address": "T1",
+                "value": 0
+              },
+              {
+                "id": "c11130d0-7cf1-4028-b490-ee1b26d05ff3",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "beafae01-4277-46b0-8aeb-15a15314203c",
+          "name": "Transportar com expulsor recolhido",
+          "branches": [
+            [
+              {
+                "id": "df139431-64dc-4a7c-bfaf-94d4e98d9cfd",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "70a0b867-a163-4af9-8800-a6002ad54914",
+                "type": "NC",
+                "address": "M0.2",
+                "value": 0
+              },
+              {
+                "id": "5ff2bb37-1444-4d3a-80d4-ccd70b329648",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "f7ac7210-0732-4151-afae-b77ed2eae0bc",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "e163292f-6cd6-4c03-99b0-7014783a9004",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "51f50245-671c-4d09-9091-f8598775e14f",
+                "type": "NC",
+                "address": "M0.2",
+                "value": 0
+              },
+              {
+                "id": "3398df20-1701-4e27-b79b-22473fc19a93",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "db6bf5b3-3556-4b8c-883b-a1a34b7fa6e5",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "a2188d65-fffc-444f-9eb5-f4bd1cb707ed",
+          "name": "Alarme proteção",
+          "branches": [
+            [
+              {
+                "id": "58468184-28c2-46ab-abae-25be57832055",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "64172ac6-7488-450f-a250-39f503eac8ad",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "B3 · Peça na expulsão",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "C1 · Câmara: defeito detetado",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "FC1 · Cilindro recolhido",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "FC2 · Cilindro estendido",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "B4 · Saída em frente confirmada",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "B5 · Saída lateral confirmada",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Peça admitida no transportador",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Alimentação autorizada",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "B1 · Peça sob a câmara",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM1 · Transportador",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "V1 · Expulsor pneumático",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "H2 · Alarme de proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        },
+        {
+          "address": "M0.1",
+          "name": "Memória de peça defeituosa",
+          "initial": false
+        },
+        {
+          "address": "M0.2",
+          "name": "Ciclo de expulsão memorizado",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Impulso 400 ms",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "M0.0",
+        "M0.1",
+        "M0.2",
+        "T1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-vision-reject",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
