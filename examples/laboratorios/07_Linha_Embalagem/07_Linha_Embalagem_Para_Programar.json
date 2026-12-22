@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "6a7302e1-2115-40f4-abd1-3f6f79da5a4d",
+  "name": "Linha automática de embalagem · Para programar",
+  "description": "Cumprir receita de produtos por caixa e separar embalagens incompletas.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:46:01.513Z",
+  "updatedAt": "2026-12-20T18:46:01.513Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Caixa na entrada",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Caixa na dosagem",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Caixa na seladora",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Caixa na inspeção",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Alimentador disponível",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Selo confirmado",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Caixa em deslocamento",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Alimentação de caixas",
+          "initial": false
+        },
+        {
+          "address": "AI0",
+          "name": "Produtos contados no enchimento",
+          "initial": 0
+        },
+        {
+          "address": "AI1",
+          "name": "Receita da caixa",
+          "initial": 0
+        },
+        {
+          "address": "AI2",
+          "name": "Quantidade na inspeção",
+          "initial": 0
+        },
+        {
+          "address": "Q0.0",
+          "name": "Transportador",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Alimentador de produtos",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Seladora",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Saída conforme",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Desviador de rejeição",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Alarme proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Selagem",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "AI0",
+        "AI1",
+        "AI2",
+        "Q0.0",
+        "Q0.1",
+        "Q1.0",
+        "Q1.2",
+        "Q1.3",
+        "Q0.2",
+        "M0.0",
+        "T1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-carton-pack",
+      "mode": "practice"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
