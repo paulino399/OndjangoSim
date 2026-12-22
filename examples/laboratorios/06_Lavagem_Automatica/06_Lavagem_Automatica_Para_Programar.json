@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "id": "2549793d-4dc1-42c1-9eef-df4e87103f44",
+  "name": "Estação automática de lavagem de veículos · Para programar",
+  "description": "Organizar cinco estações em sequência com tempos PLC e interbloqueio transporte/tratamento.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:46:00.785Z",
+  "updatedAt": "2026-12-20T18:46:00.785Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Presença à entrada",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Presença · Pré-lavagem",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Presença · Espuma",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Presença · Escovas",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Presença · Enxaguamento",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Presença · Secagem",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Veículo em transferência",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Alimentação autorizada",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Água disponível",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM · Transporte",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Pré-lavagem",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Espuma",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Escovas",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Enxaguamento",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Secagem",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Alarme proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Pré-lavagem",
+          "initial": false
+        },
+        {
+          "address": "T2",
+          "name": "TON · Espuma",
+          "initial": false
+        },
+        {
+          "address": "T3",
+          "name": "TON · Escovas",
+          "initial": false
+        },
+        {
+          "address": "T4",
+          "name": "TON · Enxaguamento",
+          "initial": false
+        },
+        {
+          "address": "T5",
+          "name": "TON · Secagem",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "Q0.0",
+        "Q0.1",
+        "Q1.0",
+        "Q1.1",
+        "Q1.2",
+        "Q1.3",
+        "Q0.2",
+        "M0.0",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-car-wash",
+      "mode": "practice"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
