@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "944ac690-51e1-41fe-bbb8-5394aed65460",
+  "name": "Transportador · Triagem temporizada · Para programar",
+  "description": "Separar caixas por altura com memória entre as estações e paragem da esteira durante o desvio.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:07:07.763Z",
+  "updatedAt": "2026-12-20T18:07:07.763Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "PE3 · Caixa no expulsor",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "PE2 · Caixa grande",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "FC1 · Cilindro recolhido",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "FC2 · Cilindro estendido",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "B4 · Saída em frente confirmada",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "B5 · Saída lateral confirmada",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Peça admitida no transportador",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Alimentação autorizada",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "PE1 · Presença na medição",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM1 · Transportador",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "V1 · Expulsor pneumático",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "H2 · Alarme de proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        },
+        {
+          "address": "M0.1",
+          "name": "Memória de caixa grande",
+          "initial": false
+        },
+        {
+          "address": "M0.2",
+          "name": "Ciclo de expulsão memorizado",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Impulso 600 ms",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "M0.0",
+        "M0.1",
+        "M0.2",
+        "T1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-timed-size",
+      "mode": "practice"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
