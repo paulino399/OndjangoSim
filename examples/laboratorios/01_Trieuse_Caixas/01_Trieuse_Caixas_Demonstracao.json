@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "id": "6834e35e-018c-48d7-bf4b-7cfebb7bc6b3",
+  "name": "Trieuse de caixas grandes e pequenas · Demonstração",
+  "description": "Separar caixas por altura, sem movimentos incompatíveis.",
+  "type": "plc",
+  "createdAt": "2026-12-20T08:11:28.771Z",
+  "updatedAt": "2026-12-20T08:11:28.771Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "73d569e8-ea2c-431d-8b1e-6d0ec28fa2b0",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "10d951d7-43d3-4715-9ce1-67439508a9e3",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "df0445a9-5d71-416b-9b56-e298793cb734",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "88598c5e-c710-494c-9c14-d8dcb2f7f44a",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "1a509119-b107-4224-82b9-10ff722970d4",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "130ff84c-1840-4cfd-ab07-d7b4de0eda78",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "445f1cd0-0961-45f7-b366-f77ef64f5a7e",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "15fd6b15-3b32-4636-97b5-d7f805233c50",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "0e211a29-1bbd-4e73-992a-d81da63ce090",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "90046865-711f-4fb9-aa72-249be10d5e5d",
+          "name": "Conduzir à triagem",
+          "branches": [
+            [
+              {
+                "id": "65c26408-50fa-4973-b182-52582961de7b",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "6f91b73f-a481-4f9d-be5e-44ede2833f01",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "7bf967c1-9b53-49be-b4c2-2028f2f1ed03",
+                "type": "NC",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "fbdbd7ad-b2c9-4f9f-8b9f-6ad8b3a47482",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "97bbaae1-91f5-41f2-a778-178527a53a8c",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "3d8503c5-1d04-4168-8d3e-2c51c5b6c04f",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "c17b1208-ddf4-4c39-aed1-cead5fcccde3",
+                "type": "NC",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "745a808a-3c98-462e-802e-d49a62e219bb",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "4d9cc6fa-185f-41bf-b4c6-928a843b1565",
+                "type": "NC",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "af3a49ac-287d-4d67-a188-7009c0f98a29",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "5b98ad96-e005-4949-9ce2-b53ced2890a0",
+          "name": "Desviar a caixa alta",
+          "branches": [
+            [
+              {
+                "id": "f5dc4c4d-980d-4dd8-982b-3a2c152d054c",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f7c1cb74-3f26-4d95-817a-3fb20802887f",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "9fce3316-26f4-4f8a-a8eb-194c4adb8ee3",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "c435512b-bb3a-47e2-a870-1ff8361df317",
+                "type": "NC",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "4b778e05-9edb-4b65-bbd1-ea0f445c7b48",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "d3137dd7-a12f-4524-a638-d679ed030a13",
+          "name": "Evacuar caixa pequena",
+          "branches": [
+            [
+              {
+                "id": "de906aaa-ab2e-4134-a1bf-7223fc23c595",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "a9a142f7-a6b6-4ec3-82f8-3315716f435b",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "aec74ce0-1bb5-4020-b929-e7fd10201472",
+          "name": "Evacuar caixa grande",
+          "branches": [
+            [
+              {
+                "id": "dfe3e879-aa02-41a2-b418-aa2a79f8066e",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "bd169f59-6238-45f3-bd89-5e0b284363bf",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "304675b2-e58d-44da-bcba-9b5d60f883cd",
+          "name": "Alarme proteção",
+          "branches": [
+            [
+              {
+                "id": "734a243b-1f73-458d-bee1-88100fb2ca67",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "404dc459-5482-46a6-b11a-09492dc81a57",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "B1 · Caixa na triagem",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "B2 · Caixa grande",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "B3 · Caixa na alimentação",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "B4 · Caixa via pequena",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "B5 · Caixa via grande",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "V1 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "V1 estendido",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Alimentação disponível",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM1 · Transportador principal",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "V1 · Desviar caixa grande",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "H2 · Falha",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "KM2 · Via pequena",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "KM3 · Via grande",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q1.0",
+        "Q1.1",
+        "M0.0"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-box-size",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
