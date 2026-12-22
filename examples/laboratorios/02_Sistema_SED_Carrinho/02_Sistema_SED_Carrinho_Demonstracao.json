@@ -1,0 +1,1359 @@
+{
+  "schemaVersion": 1,
+  "id": "a1cdaa57-83d6-4a40-a8f9-85541f09567a",
+  "name": "Bancada SED · Triagem e carrinho · Demonstração",
+  "description": "Coordenar a bancada do TP SED por sensores físicos e Ladder.",
+  "type": "plc",
+  "createdAt": "2026-12-20T08:11:28.902Z",
+  "updatedAt": "2026-12-20T08:11:28.902Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "38c91ffe-e44e-451b-88db-e5ea3a9c788e",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "f312527b-62ca-4670-86d6-84db907bc9d0",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "8353afee-2191-44cf-8c8c-fc4ce8f7eb90",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "27ad221d-a9c9-4768-b257-d77682be8e93",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "e0bb46db-6274-4bae-adfe-9e4a5890ef2f",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "f4c21266-4dc4-4e8c-80bc-09a36b2653c9",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f2894a41-399e-4be4-b6df-63dbc4f98c1f",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "50aa9d34-d3b4-4dd5-93e7-eef4da0ac557",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "a421d3d9-3fa1-40e7-a721-e5c0755e0927",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "186513de-9564-4263-9ecf-98c9be1e9f73",
+          "name": "Memorizar inicialização",
+          "branches": [
+            [
+              {
+                "id": "517d4dd7-5676-47ba-9742-2f2dc10d6175",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "ef4793b7-adb0-40d5-af0d-ea555401dc91",
+                "type": "NO",
+                "address": "I2.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "cb9b7dcf-139e-4a65-8390-885349fbda50",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "5a738e4b-d1da-4695-8ede-f792505963c8",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "441bd1b0-5bdb-410e-bbda-8d8a026ad72a",
+          "name": "V5 elevar e manter até V1",
+          "branches": [
+            [
+              {
+                "id": "238ba564-41c2-4ced-acbc-88e47b14fc8f",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "859faec2-064f-41d3-9f8d-329079709c7e",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "29190fbb-a09e-43f0-88a4-fb2bd1df7fe6",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "28f1270b-10fe-46c7-ae54-01b2f91e5bde",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "4c637d75-1f3e-417c-bf0b-803371db0230",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "1a82ab70-7241-4f13-a1be-4774d6b68cf6",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.4",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "f35f5ed2-4f46-4a9c-a83d-a2a9ff616f45",
+          "name": "V1 transferir peça elevada",
+          "branches": [
+            [
+              {
+                "id": "18af307b-fc94-4bf7-9c47-88e6d10d81b8",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "4ce4fa12-dc8f-4d51-8be4-855c553d5a7b",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "e041ac21-a9a7-4231-8b50-54ff2716e122",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "503aa2cc-4a46-40de-aac0-eae63fbe7004",
+                "type": "NO",
+                "address": "I4.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "f0c75253-6fdd-47cc-ab66-475ac170b4d3",
+          "name": "CV1 transportar",
+          "branches": [
+            [
+              {
+                "id": "6282a283-9c14-4fe7-ad60-14dd49bfefae",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "1b840d44-6951-47b7-8b65-a5b1b70fea50",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "267c3d56-12bd-4ef6-89ef-d69ace45bb36",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "ae7b2ae5-7cb6-4435-b190-20364554d1ea",
+                "type": "NC",
+                "address": "I0.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "9ec95fac-8632-420c-8a64-573ece6655ca",
+          "name": "Referência de velocidade zero",
+          "branches": [
+            []
+          ],
+          "action": {
+            "type": "MOV",
+            "address": "AQ0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "578c9bf0-e90a-4769-933f-7f0e18d1076d",
+          "name": "v0 inicial",
+          "branches": [
+            [
+              {
+                "id": "9978e7d3-1042-42b5-a826-e1cef5550576",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f9a8bc78-71fd-4312-ba03-c3cad35a6af8",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "c4dd8847-4483-42d0-a516-323d8cbe8515",
+                "type": "NO",
+                "address": "Q0.0",
+                "value": 0
+              },
+              {
+                "id": "55216d55-7630-479f-8182-fb31ae6661cb",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "MOV",
+            "address": "AQ0",
+            "preset": 1000,
+            "reset": "",
+            "source": 3500,
+            "value": 0
+          }
+        },
+        {
+          "id": "eb302040-91ed-45e0-8f46-a988d24107a9",
+          "name": "v1 pequena",
+          "branches": [
+            [
+              {
+                "id": "d3ae1c14-f8fe-4ce7-8ccb-24007993368f",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "c012a255-f1b6-486d-8854-defd039a29d7",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "2349c69c-4bde-4457-84db-0453640ceaae",
+                "type": "NO",
+                "address": "Q0.0",
+                "value": 0
+              },
+              {
+                "id": "653b0473-cdc9-431c-b865-32ed6bf14621",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "45bcc7aa-c5b4-49b6-a3aa-d1794f3cc6c8",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "MOV",
+            "address": "AQ0",
+            "preset": 1000,
+            "reset": "",
+            "source": 5500,
+            "value": 0
+          }
+        },
+        {
+          "id": "f3756ac0-3656-4511-99ed-3e603704638a",
+          "name": "v2 grande",
+          "branches": [
+            [
+              {
+                "id": "024cc905-ff58-4b97-97c2-32c10f992428",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "eaa5f968-f666-4e44-a533-1e5670d6a392",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "e7c10710-9669-4dca-80b4-56a3e75cc74b",
+                "type": "NO",
+                "address": "Q0.0",
+                "value": 0
+              },
+              {
+                "id": "3d88f3a5-45fd-488b-ad6d-a34a9137a08e",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "0a32940a-fade-4069-a404-a79be69aeb0f",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "MOV",
+            "address": "AQ0",
+            "preset": 1000,
+            "reset": "",
+            "source": 7500,
+            "value": 0
+          }
+        },
+        {
+          "id": "aa3a5257-59cb-4b72-b1fe-89b6d853c230",
+          "name": "V2 orientar peça pequena",
+          "branches": [
+            [
+              {
+                "id": "d286eeea-897c-4004-98ee-1948d3d1f2a8",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f9365731-9829-4e08-903c-62d5234c6401",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "1fb539bb-3b1c-483c-9a0d-7378d1266344",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "e2791ac6-fd86-4a1d-ba8a-9a67231eeb9e",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "1f52ef1e-14b6-4aa4-b438-b51c39af968f",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "c7d20221-7be2-4e7a-864e-42ba13d8146b",
+          "name": "V3 orientar peça grande",
+          "branches": [
+            [
+              {
+                "id": "3d98fd39-da8e-4552-9b2f-fb06e11f81e5",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "076dc921-515d-44a6-972f-ce347aa3308e",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "16afa166-7831-45cf-8f01-73e4b78fda32",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "fe0620b3-f75e-49e0-816a-b50f52334cee",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "05518490-2633-4bd1-8ad2-95d9a4c71f77",
+          "name": "CV2 transportar e carregar",
+          "branches": [
+            [
+              {
+                "id": "9a2a1a03-05c0-490a-a4d8-fc8b3733f4f2",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "5e6cd4d2-f8fc-4b94-bf7c-341d6c7fc9c2",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "b4348958-1888-4ceb-9250-a0ccca94805a",
+                "type": "NO",
+                "address": "I2.5",
+                "value": 0
+              },
+              {
+                "id": "a3ecff2e-525a-4c9a-ae96-ea2596d1c99c",
+                "type": "NC",
+                "address": "I1.5",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "855f041a-ed04-4ebd-a01d-27135abed5c9",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "27e4bc14-8079-4a7b-9fce-63dad04cee2a",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "ab341490-2f24-47e1-910f-a75f51746ba3",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "b152137b-e97b-40ea-af24-97ba55e7be15",
+                "type": "NO",
+                "address": "I2.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "a56264e6-c70c-4138-bf94-71edfd592896",
+          "name": "CV3 transportar e carregar",
+          "branches": [
+            [
+              {
+                "id": "3a13a0b1-7336-4588-a732-ea33963dfc82",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "cb9815bb-4cc8-4841-a87f-630e29c044b0",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "a5541459-1d76-48eb-b03d-1cf97e6b0c99",
+                "type": "NO",
+                "address": "I2.6",
+                "value": 0
+              },
+              {
+                "id": "fb962956-ab28-41da-8f4b-1422dd8e6ef9",
+                "type": "NC",
+                "address": "I1.6",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "41b507ad-a163-4fd0-a3c6-41dd8874858c",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "b1963a02-7274-4872-a3a0-b3c6ef3a7284",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "21cd8597-8abb-4189-a7b7-2a7ab6d0801e",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              },
+              {
+                "id": "da34ecf8-5c80-46b1-a54b-17ca96fece91",
+                "type": "NO",
+                "address": "I2.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "3358eb82-1322-4964-9182-5d9392999300",
+          "name": "Retorno da direita",
+          "branches": [
+            [
+              {
+                "id": "2b24c196-0ca8-4ce7-b40f-972bf4989fe0",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "eaa1c3c4-3d58-43bc-b137-31e1a2749bde",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "8f71abda-5a78-40c7-99ae-51fb0937befd",
+                "type": "NO",
+                "address": "I2.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "7b6e7d45-3d24-48a3-be09-501c4d2f82fc",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "080a3a8f-4216-4d10-b31a-ef86729cf373",
+                "type": "NO",
+                "address": "M1.0",
+                "value": 0
+              },
+              {
+                "id": "002ae98e-7380-4c8c-b080-fb6e5e2de361",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "65df8556-5deb-4bb2-8c7f-61fe8ce06d0c",
+                "type": "NC",
+                "address": "I2.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "ed2c861b-e16f-4c64-94cb-686bf7e83816",
+          "name": "Retorno da esquerda",
+          "branches": [
+            [
+              {
+                "id": "d7f9dcf0-0935-4faa-9a0d-f09184966a03",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "76b4db1a-383b-40ae-8763-50760c4d3d0d",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "09820786-6e39-4af8-a009-ebf710faf577",
+                "type": "NO",
+                "address": "I2.0",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "432cf16a-86fc-44bd-8b54-826c3817cbd8",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "222d0526-77e5-4274-940d-8b7ce144fc36",
+                "type": "NO",
+                "address": "M1.1",
+                "value": 0
+              },
+              {
+                "id": "c05dbd50-390e-401e-8c14-5e684b6ecd18",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "7bae23e6-ef98-42a9-b50a-392529f5d662",
+                "type": "NC",
+                "address": "I2.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "3e4be64b-a9bc-438e-aa39-13db1bde75d3",
+          "name": "Carrinho para esquerda",
+          "branches": [
+            [
+              {
+                "id": "20b347ec-aab6-43e1-8033-39a8d00ce27b",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "af9576a6-4060-40b0-9c2c-c899ed281cf4",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "331e5055-5517-4e77-8c92-0fafe9722608",
+                "type": "NO",
+                "address": "I2.5",
+                "value": 0
+              },
+              {
+                "id": "b620e572-5f48-4d9d-9c44-f4ff7882dc58",
+                "type": "NC",
+                "address": "I2.0",
+                "value": 0
+              },
+              {
+                "id": "ed887939-e5f9-4972-a40b-335425a888c4",
+                "type": "NC",
+                "address": "I1.7",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "d8ad4381-3429-4a13-ac61-53ad55937b2e",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "fadaa580-12cb-4bda-93d7-2f9d15df9dfa",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "d56b828d-4415-442e-8735-cfeb183606f2",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "0745acbc-6404-4e1c-b22b-7649252621ec",
+                "type": "NC",
+                "address": "I2.1",
+                "value": 0
+              },
+              {
+                "id": "7258e20d-e5c6-4b0d-a0dc-1dbfea4cfd06",
+                "type": "NO",
+                "address": "M1.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.5",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "6ca87920-18f6-4bdc-b662-be54b940798c",
+          "name": "Carrinho para direita",
+          "branches": [
+            [
+              {
+                "id": "1352e10e-9cd5-4273-9211-be57f9e84ddc",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "d4a0afd8-fd62-4091-b8d2-2f2b8622ca15",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "d82837b6-4054-4294-ac06-e630365ccdaa",
+                "type": "NO",
+                "address": "I2.6",
+                "value": 0
+              },
+              {
+                "id": "c8a7103d-5d64-4e68-a495-0ff801cbd172",
+                "type": "NC",
+                "address": "I2.2",
+                "value": 0
+              },
+              {
+                "id": "0fa0e709-831e-4946-8bbb-3be0d59eb1c0",
+                "type": "NC",
+                "address": "I1.7",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "bd25fc52-374d-4b6a-b9a8-282054e22c28",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "1cbb1db4-6471-4510-a916-c3fa6d8c6aca",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "475f248d-fd3f-41eb-a99a-833d92e1a195",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "c59afe6f-1e8f-4f95-a74c-11354a4e60c9",
+                "type": "NC",
+                "address": "I2.1",
+                "value": 0
+              },
+              {
+                "id": "f0adfba3-ee94-4652-b5d6-d3466d390805",
+                "type": "NO",
+                "address": "M1.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.6",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "039140ef-67d7-44d3-bd15-d30c69c2a911",
+          "name": "V4 transferir no centro",
+          "branches": [
+            [
+              {
+                "id": "9de195ce-1e65-4e93-b3af-0c3dabac7894",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "b891d715-06ac-422b-b8d2-464cbdbbe6ba",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "c6cdba07-944e-4af4-9f51-98607dde1d1c",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "6ec08531-20f4-473a-9996-6c09d720b778",
+                "type": "NO",
+                "address": "I2.1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "5834c6f1-8edc-4980-b6eb-370d8e3a8744",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "60e87c30-5291-4acc-9d61-101fefa8867a",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "e865c309-68b2-4b6e-b4c4-b1691dcb74b4",
+                "type": "NO",
+                "address": "I2.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "4b0386bf-67cd-4889-9694-f143f3a28a29",
+          "name": "CV4 retorno",
+          "branches": [
+            [
+              {
+                "id": "589a7c82-7eab-4d74-bac7-390ac84b7eec",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "014014f0-25de-4b8d-91e0-f3800954617d",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "0821d408-184e-4dbc-ac25-ae5389959f0c",
+                "type": "NO",
+                "address": "I2.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.4",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "87bb63f6-3b52-48cd-87d6-4f19a30e1801",
+          "name": "Alarme proteção",
+          "branches": [
+            [
+              {
+                "id": "5c7ee302-2204-4583-812c-ba53e39c3935",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "ba2b8620-1051-4ebe-8f69-d40f2a73415f",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "C2 · Peça no aiguillage",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Stock disponível / peça em V5",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "C1 · Peça elevada",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Peça sobre CV1",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "C4 · Altura baixa detetada",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "C3 · Altura alta detetada",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Peça no fim de CV2",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Peça no fim de CV3",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Peça no carrinho",
+          "initial": false
+        },
+        {
+          "address": "I2.0",
+          "name": "Butée esquerda",
+          "initial": false
+        },
+        {
+          "address": "I2.1",
+          "name": "C5 · Posição central",
+          "initial": false
+        },
+        {
+          "address": "I2.2",
+          "name": "Butée direita",
+          "initial": false
+        },
+        {
+          "address": "I2.3",
+          "name": "C6 · Peça no CV4",
+          "initial": false
+        },
+        {
+          "address": "I2.4",
+          "name": "Botão inicialização",
+          "initial": false
+        },
+        {
+          "address": "I2.5",
+          "name": "Peça em CV2",
+          "initial": false
+        },
+        {
+          "address": "I2.6",
+          "name": "Peça em CV3",
+          "initial": false
+        },
+        {
+          "address": "I2.7",
+          "name": "Peça em transferência V4",
+          "initial": false
+        },
+        {
+          "address": "I3.0",
+          "name": "V1 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I3.1",
+          "name": "V1 estendido",
+          "initial": false
+        },
+        {
+          "address": "I3.2",
+          "name": "V2 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I3.3",
+          "name": "V2 estendido",
+          "initial": false
+        },
+        {
+          "address": "I3.4",
+          "name": "V3 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I3.5",
+          "name": "V3 estendido",
+          "initial": false
+        },
+        {
+          "address": "I3.6",
+          "name": "V4 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I3.7",
+          "name": "V4 estendido",
+          "initial": false
+        },
+        {
+          "address": "I4.0",
+          "name": "V5 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I4.1",
+          "name": "V5 estendido",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "M1 · CV1",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "M2 · CV2 pequenas",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "H2 · Falha",
+          "initial": false
+        },
+        {
+          "address": "Q0.3",
+          "name": "M3 · CV3 grandes",
+          "initial": false
+        },
+        {
+          "address": "Q0.4",
+          "name": "M4 · CV4 retorno",
+          "initial": false
+        },
+        {
+          "address": "Q0.5",
+          "name": "Carrinho esquerda",
+          "initial": false
+        },
+        {
+          "address": "Q0.6",
+          "name": "Carrinho direita",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "V1 · Carregar CV1",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "V2 · Desviar pequenas",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "V3 · Desviar grandes",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "V4 · Transferir para CV4",
+          "initial": false
+        },
+        {
+          "address": "Q1.4",
+          "name": "V5 · Elevar peça",
+          "initial": false
+        },
+        {
+          "address": "AQ0",
+          "name": "Variador CV1 (mV)",
+          "initial": 0
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        },
+        {
+          "address": "M0.1",
+          "name": "Inicialização memorizada",
+          "initial": false
+        },
+        {
+          "address": "M1.0",
+          "name": "Retorno vindo da direita",
+          "initial": false
+        },
+        {
+          "address": "M1.1",
+          "name": "Retorno vindo da esquerda",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "I2.0",
+        "I2.1",
+        "I2.2",
+        "I2.3",
+        "I2.4",
+        "I2.5",
+        "I2.6",
+        "I2.7",
+        "I3.0",
+        "I3.1",
+        "I3.2",
+        "I3.3",
+        "I3.4",
+        "I3.5",
+        "I3.6",
+        "I3.7",
+        "I4.0",
+        "I4.1",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q0.3",
+        "Q0.4",
+        "Q0.5",
+        "Q0.6",
+        "Q1.0",
+        "Q1.1",
+        "Q1.2",
+        "Q1.3",
+        "Q1.4",
+        "AQ0",
+        "M0.0",
+        "M0.1",
+        "M1.0",
+        "M1.1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-sed-shuttle",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
