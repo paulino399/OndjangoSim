@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "id": "cf4dd1f5-3186-4f1f-99d9-0cc4f5485ad6",
+  "name": "Linha automática de embalagem · Demonstração LD",
+  "description": "Cumprir receita de produtos por caixa e separar embalagens incompletas.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:46:01.358Z",
+  "updatedAt": "2026-12-20T18:46:01.358Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "3d45206c-116d-4db5-b5c3-f87dba209e35",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "0f64518e-7bad-413e-9769-5e3d9ec03c68",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "f4df030f-232b-4c74-a9a2-26df65ee9794",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "98ef0e13-3e11-4a25-a7b0-e9d54c0a116d",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "7219759b-ab6c-415e-81b8-7de48d25b22a",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "3c4c7c47-0287-456e-aba2-94b0dc6f8982",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "0e8678a7-f185-4c8a-9da0-5872ca6242d7",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "2a490d7c-0718-495a-975d-3196bf0948f7",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "89337679-a8a4-4f9a-8b80-2cbc811d6a12",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "5ee03d82-7599-49f1-b0b2-152997bd9226",
+          "name": "Avançar caixa",
+          "branches": [
+            [
+              {
+                "id": "8b35508e-c904-48bf-8dab-fa4107f8eaff",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "44e8d728-a6c5-4368-8c58-475ffebbecfb",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "db04fea9-2937-4b7e-99a0-d56e850d1406",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "870d71db-fd99-454f-8ea7-458b1f35ea6c",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "b5f1150f-47f3-485e-9225-f7dd1c3649a3",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "7442ff12-d5a6-4603-b248-46bad1767b31",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "11fe2634-ca8e-4e35-a821-3af7d169b695",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "4456b38c-e4ef-4291-b600-98534856aa59",
+                "type": "GE",
+                "address": "AI0",
+                "value": "AI1"
+              }
+            ],
+            [
+              {
+                "id": "e87a4592-4d76-49b1-a611-48304e4b8bda",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "535e6235-0e07-4453-8394-0b720c2a6387",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "4b73e112-88eb-465e-bdea-e548c155472f",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "c329b6d3-c0f2-420c-9ed6-89af347ef574",
+          "name": "Dosear unidades",
+          "branches": [
+            [
+              {
+                "id": "3b6f420f-a307-4770-9b63-fce2f53cf82a",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "ec8e706e-f69f-4acc-a259-87be96bb6a48",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "412f4f14-9505-4d9a-ab0e-96d1876033a3",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "0fc25254-6e85-4d7f-8561-ce7be5c727db",
+                "type": "LT",
+                "address": "AI0",
+                "value": "AI1"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "e3049e84-d7a6-43d0-b6dc-c63f8697640d",
+          "name": "Tempo de selagem",
+          "branches": [
+            [
+              {
+                "id": "001fa6c6-3148-436a-9090-252678cc7319",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "04976107-87ff-4604-bff6-50a3d2a80bbe",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "34d20775-5dc2-4a4e-974f-a2d664641c5a",
+                "type": "NO",
+                "address": "Q1.0",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "f560ccbc-31c2-4c8b-afa9-004f872f9a30",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "3cefc304-5718-4b9c-a85e-5c1947acf29f",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "e4d27cca-1372-4406-9f4d-3ec97a67004d",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T1",
+            "preset": 700,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "35ac9039-e015-42c8-8f43-60325b3da005",
+          "name": "Selar caixa",
+          "branches": [
+            [
+              {
+                "id": "321c54c6-da86-4ede-b473-26228986b4df",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "fa7303c0-625a-46e3-907b-5d6ada67bca6",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "9fda034a-0e61-4d49-acd1-6659847015ef",
+                "type": "NC",
+                "address": "T1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "1529ab18-7ad6-49ae-ac3f-d297dce35dc5",
+          "name": "Encaminhar conforme",
+          "branches": [
+            [
+              {
+                "id": "94ef6927-4cfe-4aa1-9493-3e4ff952bdee",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "e8e7a370-dcdf-4d21-b9b5-66a2f6c44cf0",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "e607d6e6-5996-43a3-afef-d5c0c883343a",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "79a5452c-7f06-4923-a9e4-4fe6eaa73c16",
+                "type": "EQ",
+                "address": "AI2",
+                "value": "AI1"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "61e4a124-d787-4dd6-9d47-a9fd401cb9ab",
+          "name": "Encaminhar rejeição",
+          "branches": [
+            [
+              {
+                "id": "e2859c3d-8155-4f13-98b2-b3571e822ea7",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "fc0cd35b-4306-4975-ac2e-50db5dc33d76",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "14ab5b50-44de-4704-9ff7-4216e6126d04",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "6d6e7a28-81f6-4f18-82ff-7ccc1d78f189",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "1da3e084-134c-4b0e-b278-6e05bfda1d36",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "539f36e3-7c28-4701-b678-c8bb0554d7ca",
+                "type": "NE",
+                "address": "AI2",
+                "value": "AI1"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "a93696ae-46f8-432e-a59e-1f46f43a6646",
+          "name": "Sinalização de proteção",
+          "branches": [
+            [
+              {
+                "id": "d0e691f8-4b7c-4463-8e6a-c58a2c5267aa",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "4de4412f-5cc8-4ef1-8a4d-e3639327a8bd",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Caixa na entrada",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Caixa na dosagem",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Caixa na seladora",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Caixa na inspeção",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Alimentador disponível",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Selo confirmado",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Caixa em deslocamento",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Alimentação de caixas",
+          "initial": false
+        },
+        {
+          "address": "AI0",
+          "name": "Produtos contados no enchimento",
+          "initial": 0
+        },
+        {
+          "address": "AI1",
+          "name": "Receita da caixa",
+          "initial": 0
+        },
+        {
+          "address": "AI2",
+          "name": "Quantidade na inspeção",
+          "initial": 0
+        },
+        {
+          "address": "Q0.0",
+          "name": "Transportador",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Alimentador de produtos",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Seladora",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Saída conforme",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Desviador de rejeição",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Alarme proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Selagem",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "AI0",
+        "AI1",
+        "AI2",
+        "Q0.0",
+        "Q0.1",
+        "Q1.0",
+        "Q1.2",
+        "Q1.3",
+        "Q0.2",
+        "M0.0",
+        "T1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-carton-pack",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
