@@ -1,0 +1,11 @@
+1. OK · Repouso seguro — Sem movimento antes de START.
+2. OK · Autorização de marcha — START e inicialização quando aplicável.
+3. OK · Auto-retenção — START libertado.
+4. OK · Ciclo completo — 6 / 5 caixas por tamanho.
+5. OK · Qualidade e interbloqueios — Erros 0; conflitos 0.
+6. OK · Limites e balanço — Verificados durante todos os ciclos.
+7. OK · STOP sem rearranque — Desliga todas as saídas de atuação.
+8. OK · Emergência e rearme — Rearme não inicia movimento.
+9. OK · Proteção motor — Saídas desligadas e falha sinalizada.
+
+Modelo educativo; não é código para instalação física.
