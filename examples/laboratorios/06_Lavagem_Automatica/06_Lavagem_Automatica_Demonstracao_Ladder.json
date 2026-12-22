@@ -1,0 +1,1036 @@
+{
+  "schemaVersion": 1,
+  "id": "e3b05d07-b0c7-4698-bb82-0acd1b51252c",
+  "name": "Estação automática de lavagem de veículos · Demonstração LD",
+  "description": "Organizar cinco estações em sequência com tempos PLC e interbloqueio transporte/tratamento.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:46:00.395Z",
+  "updatedAt": "2026-12-20T18:46:00.395Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "4eebd383-0acf-4446-ba36-814fb0ba773e",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "8788d2e8-e838-4ca2-8e6d-5545150a475e",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "c80fd4ba-5c96-4d46-aef0-005b944d4f1c",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "34a45a1f-6e31-411f-a8b2-204e998486e4",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "adabdc1c-bd32-4d6c-b810-3643a3694a5c",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "c9ae52b1-3603-4e35-8c1b-ae511544a746",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "d4bd569a-3a25-4de8-92c3-262c26021498",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "bcdcaf53-0ccc-4b8a-86a5-d20f69ee2f4b",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "b877a617-450f-43d3-b6a7-80fa93934906",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "380730d4-e4b4-4ea7-b3df-e5fabe214caa",
+          "name": "Tempo Pré-lavagem",
+          "branches": [
+            [
+              {
+                "id": "c3be3c29-a7e5-42a6-8ace-ef746a9c69d8",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "640531e7-8f57-4172-b7b5-830d1fe0e0cb",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "086068a2-2dbb-4adf-b275-ef0caf50757d",
+                "type": "NO",
+                "address": "Q0.1",
+                "value": 0
+              },
+              {
+                "id": "fd2d9702-1f78-4889-8bfa-042f00bd6976",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "fc1c8495-6275-47b1-97c1-61d0a0453709",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "fd050820-b688-408a-8800-d0a209aa1a48",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "0e989ef7-92ae-4f24-bd96-d1cca11df4f5",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              },
+              {
+                "id": "3f5f36ad-0775-406b-ab68-028aa2073bfa",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T1",
+            "preset": 800,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "a31879d8-2b32-4c77-bd40-61de30b5e73f",
+          "name": "Pré-lavagem",
+          "branches": [
+            [
+              {
+                "id": "ccd651bb-28e3-43a8-b200-3b36d1a4cdcd",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "cd346107-0ed4-48f9-83d7-1e5451341627",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "aa404f8c-567b-46cb-91ac-d482eb3c96d6",
+                "type": "NC",
+                "address": "T1",
+                "value": 0
+              },
+              {
+                "id": "a634d828-7334-4237-9931-234770fd7b8a",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "65631a79-12b4-408f-b6ba-c60ba0ab5865",
+          "name": "Tempo Espuma",
+          "branches": [
+            [
+              {
+                "id": "84794d07-2c91-405b-87cb-d962ebda3e30",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "7884d7aa-7dc6-4b98-a121-98564aa7b99f",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "74bfd10b-484e-4a8e-88e7-5827f260d752",
+                "type": "NO",
+                "address": "Q1.0",
+                "value": 0
+              },
+              {
+                "id": "ab4f065a-c382-48a4-bce2-b4a01ed39148",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "409212c3-b423-450f-8abf-224f759e5a6a",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "9bb707f7-5c55-42d0-a4f4-754458252a16",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "613b2e2c-1687-4a9c-856f-b11b90278ba3",
+                "type": "NO",
+                "address": "T2",
+                "value": 0
+              },
+              {
+                "id": "dc815317-81be-4023-b75d-179ac77dfcc0",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T2",
+            "preset": 600,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "97a237df-bfc2-47e8-9315-71f8c47d407f",
+          "name": "Espuma",
+          "branches": [
+            [
+              {
+                "id": "86868135-eacc-40e5-bde4-bdadda47c0f1",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "9fc1bc6e-8a8a-4fac-9ed2-784958ab12e2",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "684be78b-42f3-4cfa-a3ba-8d813a56e748",
+                "type": "NC",
+                "address": "T2",
+                "value": 0
+              },
+              {
+                "id": "923a0809-9991-40eb-a4c2-1f49ebaf341f",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "0ea9add1-dad4-4481-bc55-c48696cfdc66",
+          "name": "Tempo Escovas",
+          "branches": [
+            [
+              {
+                "id": "61ab949d-1148-4676-a243-ba6102a81ff2",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "0a06d40e-8cd9-4244-9ed4-1df42a99bc2c",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "95fe09e5-b7dd-4286-81fe-12950e515a0e",
+                "type": "NO",
+                "address": "Q1.1",
+                "value": 0
+              },
+              {
+                "id": "4af20f6c-f344-4221-8b5b-475f79e537f1",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "dfad428d-4443-4e3b-b739-f8372bd34ea4",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "87343f07-cf88-4408-bf77-11577556f73f",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "bee84522-7f22-4a17-a2d4-a3bea2f3e364",
+                "type": "NO",
+                "address": "T3",
+                "value": 0
+              },
+              {
+                "id": "db6877af-2d2f-48be-b729-25d9f1d1f686",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "5ade3b9b-cf68-48ac-89bd-8733c573e414",
+          "name": "Escovas",
+          "branches": [
+            [
+              {
+                "id": "f8b18c62-10d8-46dc-9e12-f1262046f05e",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "4caf7975-732f-43f8-8e58-3ede897deb54",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "3d92d514-9b34-42d6-8533-70efc4f3dd14",
+                "type": "NC",
+                "address": "T3",
+                "value": 0
+              },
+              {
+                "id": "60b877dd-8fa9-4e2f-93b2-5b69cc42c19e",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "afd90955-8ba7-4ebe-b912-5ad3e5eb6a43",
+          "name": "Tempo Enxaguamento",
+          "branches": [
+            [
+              {
+                "id": "ec6ada08-f697-4b59-a083-797c48a03dac",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "0fcdbe93-2256-482d-a2d2-37a582ddae70",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "5eee195e-cc52-48f1-9c38-898f529e3db5",
+                "type": "NO",
+                "address": "Q1.2",
+                "value": 0
+              },
+              {
+                "id": "c181fd59-8c29-461e-a0d8-b1b2ca391992",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "b4ed73b4-f931-4ac5-af47-41c6b55e95f2",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "bca17d6a-36aa-4e66-a9be-05fddab7d3e5",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "eada46dd-b268-415d-8881-e2dab51c5e25",
+                "type": "NO",
+                "address": "T4",
+                "value": 0
+              },
+              {
+                "id": "2bda1796-8a69-43a3-815d-06201b2fe133",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T4",
+            "preset": 800,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "019ceb51-7e93-4d3b-bd09-e698efa52eb5",
+          "name": "Enxaguamento",
+          "branches": [
+            [
+              {
+                "id": "81ef7833-ffa3-4cdd-a0f8-e4391740eefc",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "0b3eb9b6-23f9-4e46-b21c-25034d36b5e6",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "5fd9039e-6107-4d5e-8e1b-0ceb24a08ae1",
+                "type": "NC",
+                "address": "T4",
+                "value": 0
+              },
+              {
+                "id": "96f50e74-060b-4995-85c3-a7e5e8bf6d51",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "8e1b00a9-b7a7-4002-84af-3d3d2695b7bb",
+          "name": "Tempo Secagem",
+          "branches": [
+            [
+              {
+                "id": "349a0911-ad12-4f08-9564-19c84222c217",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "5e60923b-0d2a-492e-acda-7319dab05419",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "316b5f92-e19d-4363-9bf5-159fb13afa20",
+                "type": "NO",
+                "address": "Q1.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "6ca333b9-d8ea-40f9-ab09-81f053e0da05",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "698ec2dc-2950-460c-a926-72aaeda9abe8",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "b89b4595-6982-40c5-8e74-a495999f48b1",
+                "type": "NO",
+                "address": "T5",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T5",
+            "preset": 900,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "62fa6160-9b78-41aa-ab90-11ab775f1286",
+          "name": "Secagem",
+          "branches": [
+            [
+              {
+                "id": "4e93dc26-0e0a-43f8-ad9e-8caee6c1542f",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "517cc1f5-d9de-4e9c-8c88-cebbcf377466",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "7efc7f59-0d1a-400b-a894-6c541569c42c",
+                "type": "NC",
+                "address": "T5",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "47afa50a-738f-4f85-bde2-61134ec808b9",
+          "name": "Transportar entre arcos",
+          "branches": [
+            [
+              {
+                "id": "ce02f380-931d-45b1-9d9c-f123c777d4d5",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "274f3411-9318-4842-bef7-dc7e3f8e42ad",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "446ab6da-eba2-4ce4-bdfb-24f6a2c3edbb",
+                "type": "NC",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "54a600fb-1acf-42f3-a235-c55cc2af5285",
+                "type": "NC",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "6522fafb-7c14-420d-838f-85c1675cad75",
+                "type": "NC",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "f71b0e32-2821-4975-8793-3421e2d033c0",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "a466f8d4-e481-4892-8398-3d8a8df3aeb1",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "6c249059-b78a-44bf-beda-8869aa085673",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "982d63cd-15d5-46c9-8d2b-f2a4bc74e9a3",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "748805cf-7aa4-46b1-869f-855922ba65b9",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              },
+              {
+                "id": "7f4f76ed-516e-4bd1-b8a2-aa10dadc0e74",
+                "type": "NC",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "16532170-28a8-49cc-89e6-e750f3ef1794",
+                "type": "NC",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "c3e94d16-2524-4292-b071-67706ce77d9c",
+                "type": "NC",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "ab4f5412-e83d-4950-87c3-5a306b59f99a",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "de64a1b2-e2da-47c7-8a0b-8573227f313b",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "8987193a-8917-4c02-a9c3-e96255eed4b0",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "a1314ef1-1d17-45cc-b0e1-96b263b11c0c",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "983a959c-42ec-4c10-80ed-46822f7d413b",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "f914d70b-f67d-41d0-b7b6-be2e380cdf49",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "d9284b56-bbfa-477b-ab74-386a70274372",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "3d54c295-6804-4968-b19c-5b806a27073a",
+                "type": "NO",
+                "address": "T2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "631ab6a0-5c2c-4825-ace8-7ebfc9cbfb74",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "1dee71dd-abda-4d7d-a7e3-5cb9dfaa618e",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "3e01f844-fea6-41c8-97c7-734380e8a4ce",
+                "type": "NO",
+                "address": "T3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "f9fde1fc-7891-4c00-b59c-270dfee5bfd5",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "02afd7dd-8c09-4f53-9911-45b102e5f93d",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "695b2b21-c7c9-4a7b-8d76-8ad471f5562c",
+                "type": "NO",
+                "address": "T4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "49e07890-1e83-48c0-8891-f01d384ffb2e",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "d2ae1474-11a4-4ccd-a119-623b0529b1f0",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "e2311814-4943-4b41-8881-224b480b6e3c",
+                "type": "NO",
+                "address": "T5",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "528c6a50-3da2-4842-9a30-d389746f251c",
+          "name": "Sinalização de proteção",
+          "branches": [
+            [
+              {
+                "id": "65f7fe54-af4a-4806-b45d-67dde95fe7e4",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "66a87bda-745b-4601-b627-2c19d79b1cd9",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Presença à entrada",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Presença · Pré-lavagem",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Presença · Espuma",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Presença · Escovas",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Presença · Enxaguamento",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Presença · Secagem",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Veículo em transferência",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Alimentação autorizada",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Água disponível",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM · Transporte",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Pré-lavagem",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Espuma",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Escovas",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Enxaguamento",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Secagem",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Alarme proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Pré-lavagem",
+          "initial": false
+        },
+        {
+          "address": "T2",
+          "name": "TON · Espuma",
+          "initial": false
+        },
+        {
+          "address": "T3",
+          "name": "TON · Escovas",
+          "initial": false
+        },
+        {
+          "address": "T4",
+          "name": "TON · Enxaguamento",
+          "initial": false
+        },
+        {
+          "address": "T5",
+          "name": "TON · Secagem",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "Q0.0",
+        "Q0.1",
+        "Q1.0",
+        "Q1.1",
+        "Q1.2",
+        "Q1.3",
+        "Q0.2",
+        "M0.0",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-car-wash",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
