@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "57135f1e-cfae-4149-aa25-62d8f2f95897",
+  "name": "Inspeção por visão · Rejeição automática · Para programar",
+  "description": "Rejeitar componentes defeituosos com uma memória persistente até à confirmação de descarga.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:07:08.518Z",
+  "updatedAt": "2026-12-20T18:07:08.518Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "B3 · Peça na expulsão",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "C1 · Câmara: defeito detetado",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "FC1 · Cilindro recolhido",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "FC2 · Cilindro estendido",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "B4 · Saída em frente confirmada",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "B5 · Saída lateral confirmada",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Peça admitida no transportador",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Alimentação autorizada",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "B1 · Peça sob a câmara",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM1 · Transportador",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "V1 · Expulsor pneumático",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "H2 · Alarme de proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        },
+        {
+          "address": "M0.1",
+          "name": "Memória de peça defeituosa",
+          "initial": false
+        },
+        {
+          "address": "M0.2",
+          "name": "Ciclo de expulsão memorizado",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Impulso 400 ms",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "M0.0",
+        "M0.1",
+        "M0.2",
+        "T1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-vision-reject",
+      "mode": "practice"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
