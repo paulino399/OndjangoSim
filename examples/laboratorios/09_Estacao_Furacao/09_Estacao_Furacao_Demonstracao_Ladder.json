@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "id": "985f0d16-87de-4cb4-a705-92b29b0b332d",
+  "name": "Estação automática de furação · Demonstração LD",
+  "description": "Realizar sequência virtual de fixação, furação temporizada, retorno e descarga.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:46:01.702Z",
+  "updatedAt": "2026-12-20T18:46:01.702Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "29a27e03-4e54-4579-84cd-9c19bf725c76",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "dfd43f95-bfcf-4d05-980c-037b2aa38247",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "901d9549-f204-4dbd-b3cf-dca86813203c",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "d621ef04-15b9-42d9-b4e4-bc302a727a5f",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "9c19b33b-42d2-458b-a2af-71c458c2f9c6",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "f2b88b28-4f20-4c86-9edb-b5a8bfb2f5d1",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "ac0f0ebb-c2cf-4152-834f-e9b59e80c721",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "38204e11-0e44-42e6-ab01-59218617f294",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "1b00659d-ee50-440b-af8e-877293d3b2a0",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "6941a804-953f-4078-8cf2-af40ff2492cf",
+          "name": "Transportar peça",
+          "branches": [
+            [
+              {
+                "id": "eeaa57c5-b9aa-4d31-bc63-5817495531ba",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "7daf1b70-1b8f-4b62-8dbb-e5e0dbc572b7",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "99bc0877-359c-4204-a7b3-d4e001ef1820",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "9f7a4b48-0f72-4afe-9ebb-05827bf32877",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "1e8ddaaa-019a-4c23-ab4c-a3e26d4f8193",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "05fb5150-af29-409b-8c06-4004016362c7",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "c6e4c688-2d82-4e95-b25f-ba496eafe67a",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "7e3980fc-0e5c-4b0d-92c9-d1e0d34050be",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "32f301a8-2d42-4078-9efb-d72befb69f21",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "1079499e-b428-43c7-a065-e034e514740b",
+          "name": "Fechar fixador",
+          "branches": [
+            [
+              {
+                "id": "e06e1a3d-9bbf-4084-b338-4585391dc0c1",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "1293deb6-4005-4492-9348-49d3cbee9275",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "ca778e40-e37d-445e-af96-ea94bab89ce5",
+                "type": "NC",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "1743e41f-8631-487c-9e95-af6e3f678a6c",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "4c4478d1-3d6d-43b5-8cda-85c15682bef7",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "18b38bb5-9cfa-4e31-a430-17c62c75e537",
+          "name": "Rotação de ferramenta",
+          "branches": [
+            [
+              {
+                "id": "baecc961-fe84-41c0-8d8b-f20717f11273",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "e32e60bf-c29e-4ec1-baec-5ea826605bd5",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "c7d80ef9-fdfa-4168-ba9a-feffe029b2ba",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "806dd93f-b40b-41fb-a568-f6ca31aceb72",
+                "type": "NC",
+                "address": "M0.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "e22d0784-0924-49f5-b057-41a2f28b4afa",
+          "name": "Descida",
+          "branches": [
+            [
+              {
+                "id": "f69763ec-0784-4e48-aadc-745f61b77caa",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "12a053a8-a7d4-4dfe-b730-e90915ec2f73",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "bdbb3e68-bf9e-4622-bd62-805b0852275c",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "19049ba9-be1e-4313-a812-cd44e55999aa",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "13dd3220-5f74-48cc-99a6-8d70959e773a",
+                "type": "NC",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "47bca30d-5f1d-42fd-bebe-4c5b18904144",
+                "type": "NO",
+                "address": "Q1.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "f27778fc-ea9e-488a-990b-9889ea97d9b4",
+          "name": "Permanência no fundo",
+          "branches": [
+            [
+              {
+                "id": "43ba918b-4901-4c46-b347-e92c41771d99",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "11a11e84-2be5-414b-b1d1-68124b1496a8",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "b8774b14-67f6-48ff-a4a0-c77966b291f8",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "079f9089-102c-40e6-8fa8-0ef81bfe9328",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "e94f024d-c6cb-434d-a6f6-b3c45337905a",
+                "type": "NO",
+                "address": "Q1.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T1",
+            "preset": 800,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "d82b99c1-f177-4d3c-abc1-7017ca3c7298",
+          "name": "Memória de trabalho concluído",
+          "branches": [
+            [
+              {
+                "id": "1eb3ef63-379d-408d-a821-4a73f28b9fc9",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "af3e0f28-4b98-4c97-967c-cf6e6877d71d",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "3de9db10-3e3d-47b1-ab9d-2d799acfbc6c",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "0cfeea2e-4465-4395-97dc-d38ebccab0b3",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "aa0a7065-5963-4827-8c0a-9635b17526d7",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "5a62e577-607c-468d-a5a4-fe643848d673",
+          "name": "Recuar",
+          "branches": [
+            [
+              {
+                "id": "aad67704-14eb-4639-bc45-1783a6cd38c5",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "440e5fbb-667c-4fd6-9e2d-d87843b16d0c",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "0acda80d-b53d-4e00-82cd-5960a75a753b",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "856a7ba5-f32c-478f-a896-b9fd053b66b3",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "7d066973-218b-4d7d-850a-fc5af27d2220",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "9f7ea51f-5a85-48d0-97db-891a624c8f8a",
+                "type": "NC",
+                "address": "I1.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "099a611a-d3a8-49c0-9d1a-faa180af9b92",
+          "name": "Abrir fixador",
+          "branches": [
+            [
+              {
+                "id": "40429132-f1cc-478e-a27b-6482a23b16bb",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "1374de95-0cf4-4e8b-9abe-5860dfbb3d15",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "663c323b-811d-4a01-964a-8ac6bef99e55",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "21f4c2cb-429b-4cd3-8b83-7496dee0e6c1",
+                "type": "NO",
+                "address": "M0.1",
+                "value": 0
+              },
+              {
+                "id": "dabd51b1-a249-4489-bba0-e356d905fbd7",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "8f713d8d-fd28-4173-a8df-12fb4b5acab8",
+                "type": "NC",
+                "address": "I1.6",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "7e1b0a1c-2ec0-49fc-9cae-af169c4f81f4",
+          "name": "Sinalização de proteção",
+          "branches": [
+            [
+              {
+                "id": "0e95e87e-3b6e-4405-89a1-0f8a2ade48bf",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "530fa3a3-a110-4591-9077-4797ce619ee2",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Peça entrada",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Peça posicionada",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Fixação confirmada",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Ferramenta no alto",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Ferramenta no fundo",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Furação concluída fisicamente",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Peça a descarregar",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Fixador recolhido",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Alimentação disponível",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "Transportador",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Fixar peça",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Motor da ferramenta",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "Descer ferramenta",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Subir ferramenta",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Libertar fixação",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Alarme proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Furação",
+          "initial": false
+        },
+        {
+          "address": "M0.1",
+          "name": "Furação temporizada concluída",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "Q0.0",
+        "Q0.1",
+        "Q1.0",
+        "Q1.1",
+        "Q1.2",
+        "Q1.3",
+        "Q0.2",
+        "M0.0",
+        "T1",
+        "M0.1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-drill-cell",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
