@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "id": "124fa27d-804a-4d5f-850a-e0b1cc60abbc",
+  "name": "Bancada SED · Triagem e carrinho · Prática",
+  "description": "Coordenar a bancada do TP SED por sensores físicos e Ladder.",
+  "type": "plc",
+  "createdAt": "2026-12-20T08:11:29.362Z",
+  "updatedAt": "2026-12-20T08:11:29.362Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "C2 · Peça no aiguillage",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Stock disponível / peça em V5",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "C1 · Peça elevada",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Peça sobre CV1",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "C4 · Altura baixa detetada",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "C3 · Altura alta detetada",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Peça no fim de CV2",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Peça no fim de CV3",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Peça no carrinho",
+          "initial": false
+        },
+        {
+          "address": "I2.0",
+          "name": "Butée esquerda",
+          "initial": false
+        },
+        {
+          "address": "I2.1",
+          "name": "C5 · Posição central",
+          "initial": false
+        },
+        {
+          "address": "I2.2",
+          "name": "Butée direita",
+          "initial": false
+        },
+        {
+          "address": "I2.3",
+          "name": "C6 · Peça no CV4",
+          "initial": false
+        },
+        {
+          "address": "I2.4",
+          "name": "Botão inicialização",
+          "initial": false
+        },
+        {
+          "address": "I2.5",
+          "name": "Peça em CV2",
+          "initial": false
+        },
+        {
+          "address": "I2.6",
+          "name": "Peça em CV3",
+          "initial": false
+        },
+        {
+          "address": "I2.7",
+          "name": "Peça em transferência V4",
+          "initial": false
+        },
+        {
+          "address": "I3.0",
+          "name": "V1 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I3.1",
+          "name": "V1 estendido",
+          "initial": false
+        },
+        {
+          "address": "I3.2",
+          "name": "V2 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I3.3",
+          "name": "V2 estendido",
+          "initial": false
+        },
+        {
+          "address": "I3.4",
+          "name": "V3 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I3.5",
+          "name": "V3 estendido",
+          "initial": false
+        },
+        {
+          "address": "I3.6",
+          "name": "V4 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I3.7",
+          "name": "V4 estendido",
+          "initial": false
+        },
+        {
+          "address": "I4.0",
+          "name": "V5 recolhido",
+          "initial": false
+        },
+        {
+          "address": "I4.1",
+          "name": "V5 estendido",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "M1 · CV1",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "M2 · CV2 pequenas",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "H2 · Falha",
+          "initial": false
+        },
+        {
+          "address": "Q0.3",
+          "name": "M3 · CV3 grandes",
+          "initial": false
+        },
+        {
+          "address": "Q0.4",
+          "name": "M4 · CV4 retorno",
+          "initial": false
+        },
+        {
+          "address": "Q0.5",
+          "name": "Carrinho esquerda",
+          "initial": false
+        },
+        {
+          "address": "Q0.6",
+          "name": "Carrinho direita",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "V1 · Carregar CV1",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "V2 · Desviar pequenas",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "V3 · Desviar grandes",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "V4 · Transferir para CV4",
+          "initial": false
+        },
+        {
+          "address": "Q1.4",
+          "name": "V5 · Elevar peça",
+          "initial": false
+        },
+        {
+          "address": "AQ0",
+          "name": "Variador CV1 (mV)",
+          "initial": 0
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        },
+        {
+          "address": "M0.1",
+          "name": "Inicialização memorizada",
+          "initial": false
+        },
+        {
+          "address": "M1.0",
+          "name": "Retorno vindo da direita",
+          "initial": false
+        },
+        {
+          "address": "M1.1",
+          "name": "Retorno vindo da esquerda",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "I2.0",
+        "I2.1",
+        "I2.2",
+        "I2.3",
+        "I2.4",
+        "I2.5",
+        "I2.6",
+        "I2.7",
+        "I3.0",
+        "I3.1",
+        "I3.2",
+        "I3.3",
+        "I3.4",
+        "I3.5",
+        "I3.6",
+        "I3.7",
+        "I4.0",
+        "I4.1",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q0.3",
+        "Q0.4",
+        "Q0.5",
+        "Q0.6",
+        "Q1.0",
+        "Q1.1",
+        "Q1.2",
+        "Q1.3",
+        "Q1.4",
+        "AQ0",
+        "M0.0",
+        "M0.1",
+        "M1.0",
+        "M1.1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-sed-shuttle",
+      "mode": "practice"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
