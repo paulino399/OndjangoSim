@@ -1,6 +1,6 @@
 {
   "name": "industriallab",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "IndustrialLab — simulação industrial 3D com Ladder em tempo real, PLC, HMI/SCADA e diagnóstico",
