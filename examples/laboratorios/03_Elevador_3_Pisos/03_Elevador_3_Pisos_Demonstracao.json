@@ -1,0 +1,1078 @@
+{
+  "schemaVersion": 1,
+  "id": "01f8143d-f946-4165-bdf5-d21ed56ca915",
+  "name": "Elevador de três pisos · Demonstração",
+  "description": "Atender pedidos dos três pisos com retenção do destino e interbloqueio motor/portas.",
+  "type": "plc",
+  "createdAt": "2026-12-20T08:11:29.363Z",
+  "updatedAt": "2026-12-20T08:11:29.363Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "190a49ad-d1cb-4476-af91-8436d4ef18fc",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "d299cad5-d697-47e8-8843-7019cc880da3",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "48a39d13-8077-47d6-bb8d-6c4c386ace06",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "f75f135f-f89c-40d2-8717-2e6179d3c9f5",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "d2f99588-64a0-4198-8564-e481d50c7a40",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "b8cb6799-570f-4cbd-8c3f-4790ffd5a910",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f68c009b-adb9-4f9c-805e-24e99b017aff",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "b907eeaa-be82-4f0d-bdbf-691c7448f19c",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "f41bd486-483a-403d-9c85-3395d1329e4c",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "9d4b770d-f02e-472e-a76d-e11819c6185b",
+          "name": "Memorizar destino piso 0",
+          "branches": [
+            [
+              {
+                "id": "0b456fe8-247f-474d-a12b-09997dba888e",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "a8b3a51a-874b-4629-8b72-4b3cbc31312d",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "42bbb20e-1675-444a-8f68-b166323405eb",
+                "type": "NO",
+                "address": "M1.0",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "ee36d317-fe59-43be-a43b-dcfbb0756086",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "971f020b-61d2-47a5-8e80-ae0918053571",
+                "type": "NO",
+                "address": "I1.5",
+                "value": 0
+              },
+              {
+                "id": "87390317-a1d7-455e-a7b5-2a894335b858",
+                "type": "NC",
+                "address": "M1.1",
+                "value": 0
+              },
+              {
+                "id": "b478a697-b745-44ac-9650-e770571f2149",
+                "type": "NC",
+                "address": "M1.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "432b623e-3edc-417f-8aad-0b46ac2ccc41",
+          "name": "Memorizar destino piso 1",
+          "branches": [
+            [
+              {
+                "id": "7859c974-a1b6-4aae-ae9d-3a05f1d853a9",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "6f21deb8-a222-4b6b-bfa0-a66188bd5786",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              },
+              {
+                "id": "a1a6d930-b540-4a2a-8de0-006bf19dd5da",
+                "type": "NO",
+                "address": "M1.1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "1738ad45-c0f4-4d10-a3e1-0e5e5d824844",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "932bc6ba-08de-4326-8aa7-6c24ded0526d",
+                "type": "NO",
+                "address": "I1.6",
+                "value": 0
+              },
+              {
+                "id": "15ee5f14-75ee-4969-b83f-6552dd8c39ea",
+                "type": "NC",
+                "address": "M1.0",
+                "value": 0
+              },
+              {
+                "id": "897b7af3-3d2a-4b41-bc93-ef213e99195b",
+                "type": "NC",
+                "address": "M1.2",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "f8f3dd0f-221f-4755-975a-546855c66205",
+          "name": "Memorizar destino piso 2",
+          "branches": [
+            [
+              {
+                "id": "c8d910d0-6d26-4147-9471-609ba475c254",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "aa6abdca-da76-46e6-89a8-74023c5d3434",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "1b4a1ef8-8cc5-4c7a-ba34-8484c1e83e61",
+                "type": "NO",
+                "address": "M1.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "6f883d19-c4ad-4cbf-b879-b2d315547b10",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "597a2c55-2d3e-480e-b53e-05bb4377f615",
+                "type": "NO",
+                "address": "I1.7",
+                "value": 0
+              },
+              {
+                "id": "e02d1fe2-1059-477f-822b-3ed3bba699a5",
+                "type": "NC",
+                "address": "M1.0",
+                "value": 0
+              },
+              {
+                "id": "3261bf1d-1d9c-4b25-a59f-2b1f68aefc00",
+                "type": "NC",
+                "address": "M1.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M1.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "cf4cd898-45a2-4658-addb-3810d9526fff",
+          "name": "Porta aberta 1,5 s",
+          "branches": [
+            [
+              {
+                "id": "b98661d2-105d-4335-8fbc-78bb437fbe8f",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "5297d5cf-a136-47d7-9c48-7fb19d13922d",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T1",
+            "preset": 1500,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "9b08cca1-91a6-4eb0-b598-1512eb11bc48",
+          "name": "Memorizar fecho",
+          "branches": [
+            [
+              {
+                "id": "9f3f3816-fe46-45d0-8a26-ebb3dcd618c3",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "6ae09a50-02f2-4b01-b6bb-c30f761a076d",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              },
+              {
+                "id": "01727f0a-04ac-457c-b06f-a6d63dd433bf",
+                "type": "NC",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "2f5b636b-2c93-4630-8fb7-93021b9d7356",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "f47d72b7-0dc3-414b-8f86-40c98392ea64",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "169a63b9-7da2-4ccf-975d-a38f5b34d54e",
+                "type": "NO",
+                "address": "M2.1",
+                "value": 0
+              },
+              {
+                "id": "293a3f35-e039-4f34-9b2e-ad6f7eaf7083",
+                "type": "NC",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "1070fe68-3098-48be-ab90-bbc872928ee7",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M2.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "066d8336-3a91-4012-b477-f9be144f5d56",
+          "name": "Ciclo de abertura",
+          "branches": [
+            [
+              {
+                "id": "2259614a-d647-4c92-9404-c0f25006ad1d",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "322afcca-62cc-4f40-8e79-22cb1bddc53f",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "45a280d1-cdf2-4e56-b43c-06697bad97b9",
+                "type": "NO",
+                "address": "M1.0",
+                "value": 0
+              },
+              {
+                "id": "7dd173a9-ee8d-4dda-aef7-b7592c2b322e",
+                "type": "NC",
+                "address": "M2.1",
+                "value": 0
+              },
+              {
+                "id": "6a870906-73f0-42c5-ac56-b571b0de21ba",
+                "type": "NC",
+                "address": "T1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "2550df01-14e4-4865-a99f-c5804250e6ff",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "8d1b0200-0230-4097-8198-c9707c01e01d",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "a4c3ce97-3570-48be-8635-f8e8b2e440f9",
+                "type": "NO",
+                "address": "M1.1",
+                "value": 0
+              },
+              {
+                "id": "f0ed5bb1-981f-4158-a1a4-d59542fd391f",
+                "type": "NC",
+                "address": "M2.1",
+                "value": 0
+              },
+              {
+                "id": "43956f94-6556-4326-8745-c9ae82f3bbe2",
+                "type": "NC",
+                "address": "T1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "fdbf7f51-6c70-4047-ad06-92c32bd7fa0c",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "cbfec9ce-9d76-4b55-a401-f8050327fcec",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "085a355a-6034-4b56-8583-477dfd006742",
+                "type": "NO",
+                "address": "M1.2",
+                "value": 0
+              },
+              {
+                "id": "5add5a17-af12-45df-9a43-e72bd39af1fb",
+                "type": "NC",
+                "address": "M2.1",
+                "value": 0
+              },
+              {
+                "id": "e4357ef9-b363-4ecd-969d-b92ad06853fc",
+                "type": "NC",
+                "address": "T1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "05281523-e156-4c29-924d-89dd4768497c",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "6967344a-2a17-48bf-9c15-4bd48c0a2eee",
+                "type": "NO",
+                "address": "M2.0",
+                "value": 0
+              },
+              {
+                "id": "6f8bdd89-7e38-4a9a-b7bb-ba6c88e8ca38",
+                "type": "NC",
+                "address": "M2.1",
+                "value": 0
+              },
+              {
+                "id": "f5246935-d7c7-423b-aff1-62e6927b0346",
+                "type": "NC",
+                "address": "T1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "7ed05ff2-4fab-4bbc-af40-03003b009d31",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "4cd9a9fb-3196-419b-b5aa-812f89a91c93",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              },
+              {
+                "id": "446f7b4c-b587-4f22-aa86-a31f6c1ac723",
+                "type": "NC",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "95a855cd-638c-4f45-a285-45208911bf62",
+                "type": "NC",
+                "address": "M2.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M2.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "b33292a4-0452-4bd9-a620-497003b6139a",
+          "name": "Abrir em piso",
+          "branches": [
+            [
+              {
+                "id": "6368e8af-f700-41af-adba-4e547428dbe0",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "f04fa1d5-e39e-423b-a206-713f9e70ee46",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "8ba24f29-e75f-4178-b3b8-b6742b28377d",
+                "type": "NO",
+                "address": "M2.0",
+                "value": 0
+              },
+              {
+                "id": "b23184e4-66b7-4b95-8116-5c94dfe50a0b",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "b9e0f63d-0539-4d86-9d38-a77b0bc82f88",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "b43dfbec-938e-4588-b463-74cd745bf331",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "535c572a-fccd-4eba-b43a-70ae9659f21e",
+                "type": "NO",
+                "address": "M2.0",
+                "value": 0
+              },
+              {
+                "id": "d67ed992-9fc2-4b69-9183-8f32fe7a3445",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "7de4331a-42c4-4fe1-9f4e-7dbd50569605",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "0381f60c-642c-42d2-9da9-84f03265e8dd",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "db10bc5c-f871-4d77-90f8-f98f2f362d1d",
+                "type": "NO",
+                "address": "M2.0",
+                "value": 0
+              },
+              {
+                "id": "61192bd7-7869-437b-bbe9-a0c63431ff41",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "868ee40a-9580-452e-be3a-7eabfaf65d91",
+          "name": "Fechar após permanência",
+          "branches": [
+            [
+              {
+                "id": "84b29c20-defb-4aea-bc4d-f34b5b4c8e7d",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "5385b810-fb90-4103-995e-e7a9a49d1087",
+                "type": "NO",
+                "address": "M2.1",
+                "value": 0
+              },
+              {
+                "id": "53227a90-f001-4827-b586-3d0c64d3f2de",
+                "type": "NC",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "abaff4a5-ceb7-4ebb-90c8-0e451574c9d4",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "fb24fb6a-2a67-49ee-8cd1-4d7196a6bece",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "c408cc53-b1ae-42b6-815f-5e7322c1447b",
+                "type": "NC",
+                "address": "M2.0",
+                "value": 0
+              },
+              {
+                "id": "08b452a5-9ca0-437e-b91c-4b9be7a72d1e",
+                "type": "NC",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "90aca491-42ec-419c-a850-c33d94117f15",
+                "type": "NC",
+                "address": "I1.3",
+                "value": 0
+              },
+              {
+                "id": "a9f7d28f-1325-4991-9029-f49bded4983a",
+                "type": "NC",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "d9785016-63f8-4dc3-95ee-2704da1b9dd1",
+          "name": "Subir com porta fechada",
+          "branches": [
+            [
+              {
+                "id": "3c0f6978-a4d5-4f30-b2cf-9f412476892f",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "b0611f04-4dbf-4c5a-867f-39f97b2a9775",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "3e7cc176-29ca-4cdb-a985-0a6da48ce5f7",
+                "type": "NC",
+                "address": "M2.0",
+                "value": 0
+              },
+              {
+                "id": "6e660e76-39cd-49c2-ab6d-3bd1be167ad3",
+                "type": "NO",
+                "address": "M1.2",
+                "value": 0
+              },
+              {
+                "id": "69c1dd4a-0130-45cf-9872-e1063c9348ed",
+                "type": "NC",
+                "address": "I1.1",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "69d05a2e-74fc-4658-b15d-49f8c2229293",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "d1b9f179-807a-4d88-82e1-4f7a677a737c",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "62ec5567-a3b7-4622-a214-91c2e96d73c7",
+                "type": "NC",
+                "address": "M2.0",
+                "value": 0
+              },
+              {
+                "id": "d9bacb12-8b51-49d2-89b7-3f372b385277",
+                "type": "NO",
+                "address": "M1.1",
+                "value": 0
+              },
+              {
+                "id": "35a0c212-b320-4ba0-821d-185a0cb0e436",
+                "type": "NO",
+                "address": "I2.0",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "001e238a-82eb-4450-be4d-b94dca90848a",
+          "name": "Descer com porta fechada",
+          "branches": [
+            [
+              {
+                "id": "2063d534-6cef-46d1-a508-6f0611ac2500",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "9e399190-6abf-4e19-89e3-d47ecedb19c0",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "bf5825ec-43f4-4a0a-ab03-28d69756cdae",
+                "type": "NC",
+                "address": "M2.0",
+                "value": 0
+              },
+              {
+                "id": "21044cfa-452c-4041-a4fd-59a660c94437",
+                "type": "NO",
+                "address": "M1.0",
+                "value": 0
+              },
+              {
+                "id": "86677b6d-29c9-4973-a8e1-04d1916616be",
+                "type": "NC",
+                "address": "I0.4",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "cbaade49-9525-4742-bd63-e608f31e0ec2",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "096f37af-ca33-4c9f-a265-9735c1bb45db",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "824d8f4e-2103-4dc2-8522-df79a559b249",
+                "type": "NC",
+                "address": "M2.0",
+                "value": 0
+              },
+              {
+                "id": "0dd7f6e0-fc88-4e69-8238-961fec8d36a8",
+                "type": "NO",
+                "address": "M1.1",
+                "value": 0
+              },
+              {
+                "id": "e7ec0d99-a5b9-4ce4-bb6f-f4995939137a",
+                "type": "NO",
+                "address": "I2.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "00a463f4-2d93-41d3-8cb3-4f667d12dcf7",
+          "name": "Alarme proteção",
+          "branches": [
+            [
+              {
+                "id": "e041e320-6604-4654-ba4a-2a11cfab867a",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "625b856e-e1c8-4be7-9046-3a1636a7d283",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Sensor nível piso 0",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Sensor nível piso 1",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Sensor nível piso 2",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Portas fechadas / bloqueadas",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Portas completamente abertas",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Barreira de obstrução",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Pedido piso 0",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Pedido piso 1",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Pedido piso 2",
+          "initial": false
+        },
+        {
+          "address": "I2.0",
+          "name": "Posição abaixo de piso 1",
+          "initial": false
+        },
+        {
+          "address": "I2.1",
+          "name": "Posição acima de piso 1",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM1 · Subir",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "KM2 · Descer",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "H2 · Falha",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "M3 · Abrir portas",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "M4 · Fechar portas",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        },
+        {
+          "address": "M1.0",
+          "name": "Destino piso 0",
+          "initial": false
+        },
+        {
+          "address": "M1.1",
+          "name": "Destino piso 1",
+          "initial": false
+        },
+        {
+          "address": "M1.2",
+          "name": "Destino piso 2",
+          "initial": false
+        },
+        {
+          "address": "M2.0",
+          "name": "Ciclo de abertura",
+          "initial": false
+        },
+        {
+          "address": "M2.1",
+          "name": "Ciclo de fecho",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Portas abertas",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "I2.0",
+        "I2.1",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q1.0",
+        "Q1.1",
+        "M0.0",
+        "M1.0",
+        "M1.1",
+        "M1.2",
+        "M2.0",
+        "M2.1",
+        "T1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-elevator-3",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
