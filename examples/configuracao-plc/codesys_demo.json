@@ -1,0 +1,71 @@
+{
+  "kind": "ondjango-plc-config-v1",
+  "name": "Arranque de motor",
+  "profile": "codesys",
+  "cpu": "CPU didática compacta",
+  "ip": "192.168.10.10",
+  "prefix": 24,
+  "cycle": 20,
+  "protocol": "Modbus TCP (perfil)",
+  "modules": [
+    {
+      "slot": 1,
+      "type": "DI"
+    },
+    {
+      "slot": 2,
+      "type": "DO"
+    }
+  ],
+  "tags": [
+    {
+      "name": "START",
+      "slot": 1,
+      "channel": 0
+    },
+    {
+      "name": "STOP_OK",
+      "slot": 1,
+      "channel": 1
+    },
+    {
+      "name": "PROTECAO_OK",
+      "slot": 1,
+      "channel": 2
+    },
+    {
+      "name": "MOTOR",
+      "slot": 2,
+      "channel": 0
+    }
+  ],
+  "rungs": [
+    {
+      "branches": [
+        [
+          {
+            "name": "START",
+            "nc": false
+          }
+        ],
+        [
+          {
+            "name": "MOTOR",
+            "nc": false
+          }
+        ]
+      ],
+      "series": [
+        {
+          "name": "STOP_OK",
+          "nc": false
+        },
+        {
+          "name": "PROTECAO_OK",
+          "nc": false
+        }
+      ],
+      "coil": "MOTOR"
+    }
+  ]
+}
