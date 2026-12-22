@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "id": "247c29a2-67fc-4db6-95e4-99f2c8c2dc11",
+  "name": "Elevador de três pisos · Prática",
+  "description": "Atender pedidos dos três pisos com retenção do destino e interbloqueio motor/portas.",
+  "type": "plc",
+  "createdAt": "2026-12-20T08:11:29.573Z",
+  "updatedAt": "2026-12-20T08:11:29.573Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Sensor nível piso 0",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Sensor nível piso 1",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Sensor nível piso 2",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Portas fechadas / bloqueadas",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Portas completamente abertas",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Barreira de obstrução",
+          "initial": false
+        },
+        {
+          "address": "I1.5",
+          "name": "Pedido piso 0",
+          "initial": false
+        },
+        {
+          "address": "I1.6",
+          "name": "Pedido piso 1",
+          "initial": false
+        },
+        {
+          "address": "I1.7",
+          "name": "Pedido piso 2",
+          "initial": false
+        },
+        {
+          "address": "I2.0",
+          "name": "Posição abaixo de piso 1",
+          "initial": false
+        },
+        {
+          "address": "I2.1",
+          "name": "Posição acima de piso 1",
+          "initial": false
+        },
+        {
+          "address": "Q0.0",
+          "name": "KM1 · Subir",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "KM2 · Descer",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "H2 · Falha",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "M3 · Abrir portas",
+          "initial": false
+        },
+        {
+          "address": "Q1.1",
+          "name": "M4 · Fechar portas",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Ciclo autorizado",
+          "initial": false
+        },
+        {
+          "address": "M1.0",
+          "name": "Destino piso 0",
+          "initial": false
+        },
+        {
+          "address": "M1.1",
+          "name": "Destino piso 1",
+          "initial": false
+        },
+        {
+          "address": "M1.2",
+          "name": "Destino piso 2",
+          "initial": false
+        },
+        {
+          "address": "M2.0",
+          "name": "Ciclo de abertura",
+          "initial": false
+        },
+        {
+          "address": "M2.1",
+          "name": "Ciclo de fecho",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Portas abertas",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "I1.5",
+        "I1.6",
+        "I1.7",
+        "I2.0",
+        "I2.1",
+        "Q0.0",
+        "Q0.1",
+        "Q0.2",
+        "Q1.0",
+        "Q1.1",
+        "M0.0",
+        "M1.0",
+        "M1.1",
+        "M1.2",
+        "M2.0",
+        "M2.1",
+        "T1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-elevator-3",
+      "mode": "practice"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
