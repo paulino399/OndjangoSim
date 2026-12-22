@@ -1,0 +1,22 @@
+{
+  "kind": "ondjango-plc-config-v1",
+  "name": "Arranque de motor",
+  "profile": "rockwell",
+  "cpu": "CPU didática compacta",
+  "ip": "",
+  "prefix": 24,
+  "cycle": 20,
+  "protocol": "EtherNet/IP (perfil)",
+  "modules": [
+    {
+      "slot": 1,
+      "type": "DI"
+    },
+    {
+      "slot": 2,
+      "type": "DO"
+    }
+  ],
+  "tags": [],
+  "rungs": []
+}
