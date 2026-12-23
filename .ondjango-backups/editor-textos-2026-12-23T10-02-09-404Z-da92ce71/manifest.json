@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "path": "src/ui/textos-sem-pontos.js",
+      "existed": false
+    },
+    {
+      "path": "tools/perfil-editor/server.mjs",
+      "existed": false
+    },
+    {
+      "path": "tools/perfil-editor/index.html",
+      "existed": false
+    },
+    {
+      "path": "tools/perfil-editor/editor.css",
+      "existed": false
+    },
+    {
+      "path": "tools/perfil-editor/editor.js",
+      "existed": false
+    },
+    {
+      "path": "Abrir-Editor-Perfil.cmd",
+      "existed": false
+    },
+    {
+      "path": "index.html",
+      "existed": true
+    },
+    {
+      "path": "public/criador/index.html",
+      "existed": true
+    }
+  ]
+}
