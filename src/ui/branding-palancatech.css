@@ -1,0 +1,132 @@
+/* PalancaTech identity — only presentation; no simulator logic. */
+:root {
+  --bg: #111923;
+  --side: #151f2c;
+  --surface: #1b2634;
+  --surface2: #223141;
+  --line: #354456;
+  --text: #f0f3f6;
+  --muted: #aab9c7;
+  --dim: #98a9ba;
+  --accent: #52c8e2;
+  --accent-ink: #102331;
+  --accent-bg: #1c394b;
+  --header: #151f2c;
+  --shadow: 0 12px 30px #090e1840;
+  --pt-good: #70d7a2;
+  --pt-good-bg: #173c2d;
+}
+:root[data-theme="light"] {
+  --bg: #f3f2ef;
+  --side: #fffefa;
+  --surface: #fffefa;
+  --surface2: #f1f3f5;
+  --line: #d3dae0;
+  --text: #192b3b;
+  --muted: #4b5e70;
+  --dim: #596c7a;
+  --accent: #17698a;
+  --accent-ink: #fff;
+  --accent-bg: #e0eff5;
+  --header: #fffefa;
+  --shadow: 0 12px 30px #172b3b12;
+  --pt-good: #15774a;
+  --pt-good-bg: #e0f2e7;
+}
+
+/* Original PalancaTech logo; no changes to the supplied photograph. */
+.sidebar .brand { gap: 12px; }
+.sidebar .brand-logo, .os-portal .os-mark, .os-portal .os-brand img {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 0 3px 12px #08112030;
+  background: #101c2c url('../../public/branding/palancatech.webp') center / 104% no-repeat;
+  overflow: hidden;
+  border: 0;
+}
+.sidebar .brand-logo > *, .os-portal .os-mark > * { visibility: hidden; }
+.os-portal .os-mark { font-size: 0; color: transparent; letter-spacing: 0; }
+.os-portal .os-brand img { content: url('../../public/branding/palancatech.webp'); object-fit: cover; }
+:root .brand-text > span { color: var(--accent); }
+:root .nav-link.active { background: var(--accent-bg); color: var(--accent); }
+:root .hero {
+  background: linear-gradient(115deg,#182b40,#172331 60%,#203449);
+  border-color: #3a526a;
+  color: #f1f5fa;
+}
+:root .hero-kicker { color: #8edcf0; }
+:root .hero p { color: #c1cedb; }
+:root .hero .primary { background: #52c8e2; border-color: #52c8e2; color: #102331; }
+:root .hero-link { color: #a8e3f0; }
+:root .hero-visual small { color: #b6cadd; }
+:root .study-summary b { color: var(--accent); }
+:root .study-progress i { background-color: var(--accent); }
+:root .study-outline-link.active { color: var(--accent); background: var(--accent-bg); }
+
+/* Home, sign in, sign up: dark photographic pages, matching the brand. */
+:root .os-portal {
+  --os-bg: #111923; --os-panel: #1b2634; --os-line: #354456;
+  --os-fg: #f0f3f6; --os-muted: #aab9c7; --os-mint: #52c8e2; --os-ink: #102331;
+}
+.os-portal .os-header { background: #151f2c; }
+.os-portal .os-primary:hover { background: #8bdced; }
+.os-portal :is(a,button,input):focus-visible { outline-color: #8bdced; }
+.os-portal .os-kicker span { background: #52c8e222; }
+.os-portal .os-hero-topics span:not(:first-child)::before { color: #52c8e2; }
+.os-portal .os-method button[aria-pressed=true] { border-color: #508ba3; }
+@media (max-width: 640px) {
+  .os-portal .os-mark, .os-portal .os-brand img { width: 40px; height: 40px; }
+}
+
+/* Electronics Studio: color of tools and controls, not of physical equipment. */
+:root .el-studio { --el-accent: #52c8e2; }
+:root .el-studio .el-btn.primary { background:#52c8e2; border-color:#52c8e2; color:#102331; box-shadow:0 3px 14px #52c8e218; }
+:root .el-studio .el-btn.primary:hover { background:#87dbed; border-color:#87dbed; }
+:root .el-studio .el-btn.active, :root .el-studio .el-tabs button.active { background:#244253; border-color:#486c80; color:#b3e8f4; }
+:root .el-studio .el-chipmark { background:#244253; color:#a0e3f2; border-color:#52c8e240; }
+:root .el-studio .el-banner h1 span, :root .el-studio .el-v2-banner .el-banner-visual b { color:#8edcf0; }
+:root .el-studio .el-node.selected { border-color:#52c8e2; box-shadow:0 0 0 2px #52c8e236,0 8px 20px #0005; }
+:root .el-studio .el-physical-node.selected { outline-color:#17698a; }
+:root .el-studio .el-node-label span, :root .el-studio .el-catalog-count strong, :root .el-studio .el-v2-tag { color:#8edcf0; }
+:root .el-studio .el-pin:hover i, :root .el-studio .el-pin.armed i { background-color:#8edcf0; }
+:root .el-studio .el-pin.el-physical-pin:hover, :root .el-studio .el-pin.el-physical-pin:focus-visible { outline-color:#17698a; }
+:root .el-studio .el-python-link { color:#b3e8f4; border-color:#486c80; }
+:root .el-studio .el-volume, :root .el-studio .el-rank-panel progress { accent-color:#52c8e2; }
+:root .el-studio .el-order-banner { border-color:#486c80; color:#e5f6fb; }
+:root .el-studio .el-order-banner > div span, :root .el-studio .el-rank-panel p, :root .el-studio .el-order-xp { color:#b1c9d8; }
+:root .el-studio .el-rank-panel, :root .el-studio .el-order-stats { border-color:#486c80; }
+:root .el-studio .el-order-stats strong, :root .el-studio .el-order-meta strong, :root .el-studio .el-rank-list b { color:#8edcf0; }
+:root .el-studio .el-rank-list > div.current { background:#244253; border-color:#52c8e2; }
+
+/* Filter lab and Python workspace. Green waveforms and code syntax stay intact. */
+:root .fl-root .fl-mode .active { background:#244253; color:#b3e8f4; }
+:root .fl-root .fl-formula { color:#d5e8f5; }
+:root .fl-root .fl-stats strong, :root .fl-root .fl-answer { color:#8edcf0; }
+:root .fl-root .fl-cursor > input, :root .py-progress progress { accent-color:#52c8e2; }
+:root .py-sidebar-tabs button.active { background:#52c8e220; }
+:root .py-file-row.selected, :root .py-ex-row.selected { background:#52c8e218; border-color:#52c8e277; }
+:root .py-ex-row:hover, :root .py-file-row:hover { background:#52c8e213; }
+:root .wo-reward { color:var(--accent); }
+
+/* Engineering semantics: retain green for operation/OK and electrical logic. */
+:root .dot { background:var(--pt-good); box-shadow:0 0 0 3px color-mix(in srgb,var(--pt-good) 15%,transparent); }
+:root .status-active, :root .ok-text, :root .lab-online { color:var(--pt-good); }
+:root .runtime-bar #run-dot.running { background:var(--pt-good); box-shadow:0 0 0 3px color-mix(in srgb,var(--pt-good) 18%,transparent); }
+:root .rung-on { border-color:var(--pt-good); }
+:root .rung-on .ladder-coil, :root .branch-on { color:var(--pt-good); }
+:root .rung-on .fbd-block.output { background:var(--pt-good-bg); border-color:var(--pt-good); }
+:root .signal.on, :root .equipment-on .signal { color:var(--pt-good); background:var(--pt-good-bg); border-color:var(--pt-good); }
+
+/* Other laboratories: UI focus, navigation and decorative accents. */
+:root .sl-kicker { color:var(--accent); }
+:root .sl-alert { border-color:#52c8e2; background:#52c8e214; }
+:root .sl-node.selected .sl-device-bg, :root .sl-node:focus .sl-device-bg { stroke:#52c8e2; }
+:root .integration-flow a span { color:var(--accent); }
+:root .hmi-widget.hmi-selected { outline-color:#52c8e2; border-color:#52c8e2; }
+:root .lab-kicker, :root .lab-intro-stat > b, :root .lab-head a, :root .lab-stage-bottom a { color:var(--accent); }
+:root .builder-choice.active, :root .builder-choice:hover { border-color:var(--accent); background:var(--accent-bg); }
+:root .actuation-command .btn.active { border-color:var(--accent); }
+:root .realism-tools button:hover { border-color:var(--accent); }
