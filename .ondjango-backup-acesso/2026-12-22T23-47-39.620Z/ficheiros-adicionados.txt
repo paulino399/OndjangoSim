@@ -1,0 +1,9 @@
+public\access\beverage-demo.webp
+public\access\celula-demo.webp
+public\access\industrial-automation.webp
+src\ui\access\auth.js
+src\ui\access\bridge.js
+src\ui\access\config.js
+src\ui\access\index.js
+src\ui\access\styles.css
+tests\access-pages.test.js
