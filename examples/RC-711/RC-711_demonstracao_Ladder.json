@@ -1,0 +1,560 @@
+{
+  "kind": "ondjango-realistic-cell-v1",
+  "mode": "demo",
+  "plc": {
+    "language": "LD",
+    "variables": [
+      {
+        "address": "I0.0",
+        "name": "START · impulso",
+        "initial": false
+      },
+      {
+        "address": "I0.1",
+        "name": "STOP_OK",
+        "initial": false
+      },
+      {
+        "address": "I0.2",
+        "name": "Segurança OK",
+        "initial": false
+      },
+      {
+        "address": "I0.3",
+        "name": "Nível suficiente",
+        "initial": false
+      },
+      {
+        "address": "I0.4",
+        "name": "Caixa na máquina",
+        "initial": false
+      },
+      {
+        "address": "I0.5",
+        "name": "Saída livre / peça processada",
+        "initial": false
+      },
+      {
+        "address": "I0.6",
+        "name": "Caixa na recolha",
+        "initial": false
+      },
+      {
+        "address": "I0.7",
+        "name": "Robô ocupado",
+        "initial": false
+      },
+      {
+        "address": "I1.0",
+        "name": "Palete completa",
+        "initial": false
+      },
+      {
+        "address": "I1.1",
+        "name": "Palete disponível",
+        "initial": false
+      },
+      {
+        "address": "I1.2",
+        "name": "Alimentação autorizada",
+        "initial": false
+      },
+      {
+        "address": "I1.3",
+        "name": "Nível baixo",
+        "initial": false
+      },
+      {
+        "address": "I1.4",
+        "name": "Nível alto",
+        "initial": false
+      },
+      {
+        "address": "Q0.0",
+        "name": "Transportadores de caixas",
+        "initial": false
+      },
+      {
+        "address": "Q0.1",
+        "name": "Cabeçote / processo",
+        "initial": false
+      },
+      {
+        "address": "Q0.2",
+        "name": "Robô · paletizar",
+        "initial": false
+      },
+      {
+        "address": "Q0.3",
+        "name": "Bomba de reposição",
+        "initial": false
+      },
+      {
+        "address": "Q0.4",
+        "name": "Transportador de paletes",
+        "initial": false
+      },
+      {
+        "address": "Q0.5",
+        "name": "Piloto RUN",
+        "initial": false
+      },
+      {
+        "address": "Q0.6",
+        "name": "Piloto de alarme",
+        "initial": false
+      },
+      {
+        "address": "M0.0",
+        "name": "Marcha memorizada",
+        "initial": false
+      }
+    ],
+    "networks": [
+      {
+        "id": "2d04fbb9-c0fe-40c8-936b-05962e803591",
+        "name": "Memória de marcha",
+        "branches": [
+          [
+            {
+              "id": "d230419b-0c38-436c-a424-3f696002843c",
+              "type": "NO",
+              "address": "I0.0",
+              "value": 0
+            },
+            {
+              "id": "c6183b15-1b9b-4da1-b875-99d125d645bf",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "a5ad8732-23c1-4aba-8273-058875ff8fea",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            }
+          ],
+          [
+            {
+              "id": "08ee9b53-93a2-4ee1-8be2-0d12eb7c0365",
+              "type": "NO",
+              "address": "M0.0",
+              "value": 0
+            },
+            {
+              "id": "15b53db4-68aa-4841-a43e-b56f02a78440",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "f0c91fd0-2400-4fcc-a980-8791b6a5ebed",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            }
+          ]
+        ],
+        "action": {
+          "type": "COIL",
+          "address": "M0.0",
+          "preset": 1000,
+          "reset": "",
+          "source": 0,
+          "value": 0
+        }
+      },
+      {
+        "id": "79c4fc5d-66bb-450e-8f5e-3f4e3d9ddfc8",
+        "name": "Alimentação e saída",
+        "branches": [
+          [
+            {
+              "id": "9ff00e22-b602-4ca5-ac3f-27d0278442c7",
+              "type": "NO",
+              "address": "M0.0",
+              "value": 0
+            },
+            {
+              "id": "8ee1e3e3-db11-4ae6-b463-b6fb7c2b2735",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "21c2ec06-2319-4225-8d47-0dde321727ba",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            },
+            {
+              "id": "818c726e-fcb4-403b-b785-b7217960eb80",
+              "type": "NO",
+              "address": "I1.1",
+              "value": 0
+            },
+            {
+              "id": "5eea5daa-5212-42d7-980a-008c195d6838",
+              "type": "NO",
+              "address": "I1.2",
+              "value": 0
+            }
+          ],
+          [
+            {
+              "id": "57032d58-0dc8-43dc-97f9-698ed2e3326a",
+              "type": "NO",
+              "address": "M0.0",
+              "value": 0
+            },
+            {
+              "id": "7d28a047-41c7-4b03-91c4-3db0b3b4a4fd",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "a15be5b0-7bf9-4799-9863-3ae3c98bf82a",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            },
+            {
+              "id": "227c87a3-9503-45ac-b3b4-806db9be9a9a",
+              "type": "NO",
+              "address": "I0.5",
+              "value": 0
+            }
+          ]
+        ],
+        "action": {
+          "type": "COIL",
+          "address": "Q0.0",
+          "preset": 1000,
+          "reset": "",
+          "source": 0,
+          "value": 0
+        }
+      },
+      {
+        "id": "ce080c92-cd29-4d75-a544-fe05a01ce91e",
+        "name": "Processo com nível suficiente",
+        "branches": [
+          [
+            {
+              "id": "5a4ecccc-ac21-4f11-921d-b340ebba119c",
+              "type": "NO",
+              "address": "M0.0",
+              "value": 0
+            },
+            {
+              "id": "7608e00e-c803-4733-b1f4-05f871b509bc",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "c4fbd324-e7fe-4ae6-9b62-ac8c24b29964",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            },
+            {
+              "id": "453390b4-36b3-4844-bedc-daba6a696f05",
+              "type": "NO",
+              "address": "I0.4",
+              "value": 0
+            },
+            {
+              "id": "608cef16-478f-4fbb-aef7-6cbc346e0d19",
+              "type": "NO",
+              "address": "I0.3",
+              "value": 0
+            }
+          ]
+        ],
+        "action": {
+          "type": "COIL",
+          "address": "Q0.1",
+          "preset": 1000,
+          "reset": "",
+          "source": 0,
+          "value": 0
+        }
+      },
+      {
+        "id": "b4533f82-b0de-4c53-838a-30ffb96b3a0e",
+        "name": "Robô: recolha e movimento",
+        "branches": [
+          [
+            {
+              "id": "12d6f931-b91b-439e-9e57-3029138c26a6",
+              "type": "NO",
+              "address": "M0.0",
+              "value": 0
+            },
+            {
+              "id": "0ff31d66-d211-4cfc-817e-2117dad87c84",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "e1bfb8e1-b313-4987-bf6a-b771f78dcf27",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            },
+            {
+              "id": "30b94d0e-a996-4e9a-b61b-cd0eead3db32",
+              "type": "NO",
+              "address": "I1.1",
+              "value": 0
+            },
+            {
+              "id": "b7f6e51b-4332-41f0-b01f-81cedc7588ff",
+              "type": "NO",
+              "address": "I0.6",
+              "value": 0
+            }
+          ],
+          [
+            {
+              "id": "7de61129-47f9-4218-8625-58c0610cf9d5",
+              "type": "NO",
+              "address": "M0.0",
+              "value": 0
+            },
+            {
+              "id": "4deacb12-e2e5-41f9-8442-24a27c569a80",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "e3976aa6-f540-45aa-9686-b08dc106afd8",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            },
+            {
+              "id": "0aad042d-33f3-42a9-933d-900e3c0f29ed",
+              "type": "NO",
+              "address": "I0.7",
+              "value": 0
+            }
+          ]
+        ],
+        "action": {
+          "type": "COIL",
+          "address": "Q0.2",
+          "preset": 1000,
+          "reset": "",
+          "source": 0,
+          "value": 0
+        }
+      },
+      {
+        "id": "b3685217-16ab-4288-95b5-5227e533b35d",
+        "name": "Reposição com histerese",
+        "branches": [
+          [
+            {
+              "id": "d82d0905-b00d-4c5e-a483-a05a94afbbca",
+              "type": "NO",
+              "address": "M0.0",
+              "value": 0
+            },
+            {
+              "id": "a253a6df-11f0-40f6-af7c-1ad4d67fea9b",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "cf4210f8-18ee-43e5-897e-3a730a84b234",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            },
+            {
+              "id": "bd47754e-071f-46e2-b3da-f35e012592ab",
+              "type": "NO",
+              "address": "I1.3",
+              "value": 0
+            }
+          ],
+          [
+            {
+              "id": "f1cde8d4-8f07-4541-8944-851b4bef41ad",
+              "type": "NO",
+              "address": "M0.0",
+              "value": 0
+            },
+            {
+              "id": "56b23f59-b652-4925-aaae-4981de802b1a",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "deb1e698-9293-4598-bbb2-d067aba89e2e",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            },
+            {
+              "id": "5f3afe0f-582d-410b-8dea-41d2f8e73220",
+              "type": "NO",
+              "address": "Q0.3",
+              "value": 0
+            },
+            {
+              "id": "890e6ba2-59c7-4bb2-a68e-22d4fbd2181c",
+              "type": "NC",
+              "address": "I1.4",
+              "value": 0
+            }
+          ]
+        ],
+        "action": {
+          "type": "COIL",
+          "address": "Q0.3",
+          "preset": 1000,
+          "reset": "",
+          "source": 0,
+          "value": 0
+        }
+      },
+      {
+        "id": "66dd1aaf-9ea0-4049-9618-daa0d304700c",
+        "name": "Evacuar palete cheia",
+        "branches": [
+          [
+            {
+              "id": "fa364464-2d67-4b37-b6ec-d11ccb760fe3",
+              "type": "NO",
+              "address": "M0.0",
+              "value": 0
+            },
+            {
+              "id": "1c637237-ceeb-4d29-8149-16bca5e8e0ce",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "b1689e56-919c-4495-aca0-bdcb9b31ed4d",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            },
+            {
+              "id": "ab2657cc-7c5c-4e25-8cb9-4f3fea3ee319",
+              "type": "NO",
+              "address": "I1.0",
+              "value": 0
+            }
+          ]
+        ],
+        "action": {
+          "type": "COIL",
+          "address": "Q0.4",
+          "preset": 1000,
+          "reset": "",
+          "source": 0,
+          "value": 0
+        }
+      },
+      {
+        "id": "ba5a4cee-896b-430a-92f4-5e713e070f95",
+        "name": "Piloto marcha",
+        "branches": [
+          [
+            {
+              "id": "096a7cc9-4a03-412e-bc2f-351bfef0f9e9",
+              "type": "NO",
+              "address": "M0.0",
+              "value": 0
+            },
+            {
+              "id": "aecb3758-4af6-43d9-94ca-cc2e2bf28b97",
+              "type": "NO",
+              "address": "I0.1",
+              "value": 0
+            },
+            {
+              "id": "5f7472ba-0cde-4c3d-9e44-d40dbcbdc1ad",
+              "type": "NO",
+              "address": "I0.2",
+              "value": 0
+            }
+          ]
+        ],
+        "action": {
+          "type": "COIL",
+          "address": "Q0.5",
+          "preset": 1000,
+          "reset": "",
+          "source": 0,
+          "value": 0
+        }
+      },
+      {
+        "id": "987cc80b-6814-4d75-b831-1cdbd943fda3",
+        "name": "Alarme da cadeia de segurança ou nível baixo",
+        "branches": [
+          [
+            {
+              "id": "5fe9c228-574e-41ba-a346-4725892bccf0",
+              "type": "NC",
+              "address": "I0.2",
+              "value": 0
+            }
+          ],
+          [
+            {
+              "id": "eed18b67-d619-48ad-a696-6a6c140f6ce2",
+              "type": "NC",
+              "address": "I0.3",
+              "value": 0
+            }
+          ]
+        ],
+        "action": {
+          "type": "COIL",
+          "address": "Q0.6",
+          "preset": 1000,
+          "reset": "",
+          "source": 0,
+          "value": 0
+        }
+      }
+    ],
+    "st": "",
+    "steps": [],
+    "watch": [
+      "I0.0",
+      "I0.1",
+      "I0.2",
+      "I0.3",
+      "I0.4",
+      "I0.5",
+      "I0.6",
+      "I0.7",
+      "I1.0",
+      "I1.1",
+      "I1.2",
+      "I1.3",
+      "I1.4",
+      "Q0.0",
+      "Q0.1",
+      "Q0.2",
+      "Q0.3",
+      "Q0.4",
+      "Q0.5",
+      "Q0.6"
+    ]
+  }
+}
