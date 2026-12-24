@@ -1,0 +1,223 @@
+{
+  "kind": "ondjango-network-v1",
+  "name": "Servidor DHCP",
+  "devices": [
+    {
+      "id": "Estacao-A",
+      "name": "Estacao-A",
+      "type": "pc",
+      "x": 80,
+      "y": 120,
+      "ports": [
+        {
+          "id": "eth0",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        }
+      ],
+      "gateway": "192.168.10.1",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    },
+    {
+      "id": "SW1",
+      "name": "SW1",
+      "type": "switch",
+      "x": 340,
+      "y": 125,
+      "ports": [
+        {
+          "id": "Fa0/1",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/2",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/3",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/4",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/5",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/6",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/7",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/8",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    },
+    {
+      "id": "Servidor",
+      "name": "Servidor",
+      "type": "server",
+      "x": 650,
+      "y": 250,
+      "ports": [
+        {
+          "id": "eth0",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "192.168.10.20",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": true,
+        "start": "192.168.10.100",
+        "end": "192.168.10.150",
+        "prefix": 24,
+        "gateway": "192.168.10.1"
+      }
+    }
+  ],
+  "links": [
+    {
+      "a": "Estacao-A",
+      "ap": "eth0",
+      "b": "SW1",
+      "bp": "Fa0/1"
+    },
+    {
+      "a": "SW1",
+      "ap": "Fa0/2",
+      "b": "Servidor",
+      "bp": "eth0"
+    }
+  ]
+}
