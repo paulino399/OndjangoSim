@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "ea4ff40a-a793-41e6-9a86-e117eed9b9dd",
+  "name": "Pesagem e dosagem automática de granulado · Para programar",
+  "description": "Controlar referência de peso, dosar em duas velocidades e validar qualidade do peso final.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:46:02.035Z",
+  "updatedAt": "2026-12-20T18:46:02.035Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Recipiente entrada",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Recipiente na balança",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Massa para estabilizar",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Materia-prima disponível",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Alimentação de recipientes",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Recipiente em movimento",
+          "initial": false
+        },
+        {
+          "address": "AI0",
+          "name": "Carga medida (g)",
+          "initial": 0
+        },
+        {
+          "address": "AI1",
+          "name": "Referência ativa (g)",
+          "initial": 0
+        },
+        {
+          "address": "AI2",
+          "name": "Limiar dosagem fina (g)",
+          "initial": 0
+        },
+        {
+          "address": "AI3",
+          "name": "Limite inferior (g)",
+          "initial": 0
+        },
+        {
+          "address": "AI4",
+          "name": "Limite superior (g)",
+          "initial": 0
+        },
+        {
+          "address": "Q0.0",
+          "name": "Transportador",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Válvula rápida",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Válvula fina",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Saída conforme",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Saída rejeitada",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Alarme proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Estabilização",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "AI0",
+        "AI1",
+        "AI2",
+        "AI3",
+        "AI4",
+        "Q0.0",
+        "Q0.1",
+        "Q1.0",
+        "Q1.2",
+        "Q1.3",
+        "Q0.2",
+        "M0.0",
+        "T1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-granular-weigh",
+      "mode": "practice"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
