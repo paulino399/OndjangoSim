@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "id": "5f1c5458-bf34-4e3a-8365-4055431fecd2",
+  "name": "Pesagem e dosagem automática de granulado · Demonstração LD",
+  "description": "Controlar referência de peso, dosar em duas velocidades e validar qualidade do peso final.",
+  "type": "plc",
+  "createdAt": "2026-12-20T18:46:01.869Z",
+  "updatedAt": "2026-12-20T18:46:01.869Z",
+  "modules": {
+    "electrical": {
+      "control": {
+        "components": [],
+        "connections": []
+      },
+      "power": {
+        "components": [],
+        "connections": []
+      }
+    },
+    "plc": {
+      "language": "LD",
+      "networks": [
+        {
+          "id": "1399fd23-9a22-4aac-8d1f-e27098aabd24",
+          "name": "Marcha e auto-retenção",
+          "branches": [
+            [
+              {
+                "id": "01afe985-828b-481a-bf35-787e0aa29e06",
+                "type": "NO",
+                "address": "I0.0",
+                "value": 0
+              },
+              {
+                "id": "86fe4774-272c-44c8-b48a-da44a68a0028",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "6130d818-0246-4245-a6af-a1cd1eb28750",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "68024ff6-fb6f-48e2-b111-93b2123d18e0",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "aecee904-023f-4fad-97ec-e7c02825c1ef",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "36365c53-2a39-4edf-bfb4-0e435eee042a",
+                "type": "NO",
+                "address": "I0.1",
+                "value": 0
+              },
+              {
+                "id": "6b6d38d3-2e14-4caf-bbdf-1b8ace824b63",
+                "type": "NO",
+                "address": "I0.2",
+                "value": 0
+              },
+              {
+                "id": "c61a28ad-8f01-44ae-85e2-9367e393686d",
+                "type": "NO",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "M0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "5e9e393c-b780-4756-9015-7c8600bf1f66",
+          "name": "Admitir recipiente",
+          "branches": [
+            [
+              {
+                "id": "54af1ebd-983b-4686-95de-331aa4f53ecf",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "079c12a4-0809-403c-a347-f186fd2fa8c8",
+                "type": "NO",
+                "address": "I0.4",
+                "value": 0
+              },
+              {
+                "id": "d2024c13-e25c-40cf-a24c-f598112485b0",
+                "type": "NO",
+                "address": "I1.3",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "b0d127dc-2929-4a07-bacd-cbc1ff044e3d",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "a7f660dd-015f-4ebe-b4df-8c0663e3a3eb",
+                "type": "NO",
+                "address": "I1.4",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "b2f115dd-b540-4fef-9927-784ff45b2e63",
+          "name": "Dosagem rápida",
+          "branches": [
+            [
+              {
+                "id": "b954e0a6-b04f-4629-839a-7dd59279ac7e",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "ca889b7f-79ac-4371-88a5-5d507d60abd5",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "a94db1f6-0bf4-487e-9eea-633c12500eff",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "7a604f4f-8c66-4eaa-a94f-84a8572b171a",
+                "type": "LT",
+                "address": "AI0",
+                "value": "AI2"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.1",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "34c6a09c-2241-4d63-b114-c41f8cccaa97",
+          "name": "Dosagem fina",
+          "branches": [
+            [
+              {
+                "id": "a6f910c5-3460-48f3-8d83-6ef7870be764",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "93b1d41e-6d05-4eb5-8b09-34665cf41e52",
+                "type": "NO",
+                "address": "I1.0",
+                "value": 0
+              },
+              {
+                "id": "107f1edf-78ba-498d-9504-9c6894743c34",
+                "type": "NO",
+                "address": "I1.2",
+                "value": 0
+              },
+              {
+                "id": "f4a2b8cd-bafa-426d-85fa-594df8d35056",
+                "type": "GE",
+                "address": "AI0",
+                "value": "AI2"
+              },
+              {
+                "id": "1ede8ce3-f332-43d8-965d-8b5d1de053f2",
+                "type": "LT",
+                "address": "AI0",
+                "value": "AI1"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.0",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "dddc8856-36e5-4bed-b8cc-6faf16202772",
+          "name": "Estabilizar peso",
+          "branches": [
+            [
+              {
+                "id": "56688849-b267-41d9-b7c9-505fb33e95b1",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "3a2977ed-e44d-4f92-9045-88deeeeda1fc",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "TON",
+            "address": "T1",
+            "preset": 600,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "80f81b69-f7ff-4e95-aa78-e74d41a63c25",
+          "name": "Aceitar massa",
+          "branches": [
+            [
+              {
+                "id": "f576845c-1afc-484f-8bff-5ee26cb7a4eb",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "fc0ae4c7-7059-4a3a-a97a-ee4447c19822",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "f069cdfa-e18a-4576-a1e1-f6548b469c2b",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              },
+              {
+                "id": "7158e2ec-0ab8-4ef2-bc69-1c05794ca643",
+                "type": "GE",
+                "address": "AI0",
+                "value": "AI3"
+              },
+              {
+                "id": "3aac88e5-cf66-4c5e-b11e-f17ddc8979f4",
+                "type": "LE",
+                "address": "AI0",
+                "value": "AI4"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "2785a7f9-c94a-474e-9823-c5c660b852d0",
+          "name": "Rejeitar massa",
+          "branches": [
+            [
+              {
+                "id": "96087778-6e94-4650-b685-c0fd4a0c8abe",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "6292ddbd-8063-480b-a8a5-ff5235a7f56a",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "6cfaa888-b78a-4211-b19a-da98f46e5221",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              },
+              {
+                "id": "acf96236-85da-419e-8a34-0362c55a8226",
+                "type": "LT",
+                "address": "AI0",
+                "value": "AI3"
+              }
+            ],
+            [
+              {
+                "id": "a71870fc-f5cc-4b12-81d4-52190948af9e",
+                "type": "NO",
+                "address": "M0.0",
+                "value": 0
+              },
+              {
+                "id": "020797cb-16ba-498b-9ea1-e39ad410424e",
+                "type": "NO",
+                "address": "I1.1",
+                "value": 0
+              },
+              {
+                "id": "8eb768c0-7a2f-4cad-99bb-c1225c273fbe",
+                "type": "NO",
+                "address": "T1",
+                "value": 0
+              },
+              {
+                "id": "0b0b210c-a7c4-49c7-b914-5ee5b08634d8",
+                "type": "GT",
+                "address": "AI0",
+                "value": "AI4"
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q1.3",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        },
+        {
+          "id": "395c5cb1-9613-410d-af7c-6c432fc1fc57",
+          "name": "Sinalização de proteção",
+          "branches": [
+            [
+              {
+                "id": "e3cf1992-5f38-410d-9708-49ddaa963f3a",
+                "type": "NC",
+                "address": "I0.2",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "id": "ed66072d-6c52-4f32-a660-ef89dfb9caac",
+                "type": "NC",
+                "address": "I0.3",
+                "value": 0
+              }
+            ]
+          ],
+          "action": {
+            "type": "COIL",
+            "address": "Q0.2",
+            "preset": 1000,
+            "reset": "",
+            "source": 0,
+            "value": 0
+          }
+        }
+      ],
+      "variables": [
+        {
+          "address": "I0.0",
+          "name": "S1 · Marcha NA",
+          "initial": false
+        },
+        {
+          "address": "I0.1",
+          "name": "S2 · Paragem NF (1 = saudável)",
+          "initial": true
+        },
+        {
+          "address": "I0.2",
+          "name": "SR1 · Relé de segurança OK",
+          "initial": true
+        },
+        {
+          "address": "I0.3",
+          "name": "FR1 · Proteção motor OK",
+          "initial": true
+        },
+        {
+          "address": "I0.5",
+          "name": "S3 · Rearme",
+          "initial": false
+        },
+        {
+          "address": "I0.4",
+          "name": "Recipiente entrada",
+          "initial": false
+        },
+        {
+          "address": "I1.0",
+          "name": "Recipiente na balança",
+          "initial": false
+        },
+        {
+          "address": "I1.1",
+          "name": "Massa para estabilizar",
+          "initial": false
+        },
+        {
+          "address": "I1.2",
+          "name": "Materia-prima disponível",
+          "initial": false
+        },
+        {
+          "address": "I1.3",
+          "name": "Alimentação de recipientes",
+          "initial": false
+        },
+        {
+          "address": "I1.4",
+          "name": "Recipiente em movimento",
+          "initial": false
+        },
+        {
+          "address": "AI0",
+          "name": "Carga medida (g)",
+          "initial": 0
+        },
+        {
+          "address": "AI1",
+          "name": "Referência ativa (g)",
+          "initial": 0
+        },
+        {
+          "address": "AI2",
+          "name": "Limiar dosagem fina (g)",
+          "initial": 0
+        },
+        {
+          "address": "AI3",
+          "name": "Limite inferior (g)",
+          "initial": 0
+        },
+        {
+          "address": "AI4",
+          "name": "Limite superior (g)",
+          "initial": 0
+        },
+        {
+          "address": "Q0.0",
+          "name": "Transportador",
+          "initial": false
+        },
+        {
+          "address": "Q0.1",
+          "name": "Válvula rápida",
+          "initial": false
+        },
+        {
+          "address": "Q1.0",
+          "name": "Válvula fina",
+          "initial": false
+        },
+        {
+          "address": "Q1.2",
+          "name": "Saída conforme",
+          "initial": false
+        },
+        {
+          "address": "Q1.3",
+          "name": "Saída rejeitada",
+          "initial": false
+        },
+        {
+          "address": "Q0.2",
+          "name": "Alarme proteção",
+          "initial": false
+        },
+        {
+          "address": "M0.0",
+          "name": "Marcha memorizada",
+          "initial": false
+        },
+        {
+          "address": "T1",
+          "name": "TON · Estabilização",
+          "initial": false
+        }
+      ],
+      "st": "",
+      "steps": [],
+      "watch": [
+        "I0.0",
+        "I0.1",
+        "I0.2",
+        "I0.3",
+        "I0.5",
+        "I0.4",
+        "I1.0",
+        "I1.1",
+        "I1.2",
+        "I1.3",
+        "I1.4",
+        "AI0",
+        "AI1",
+        "AI2",
+        "AI3",
+        "AI4",
+        "Q0.0",
+        "Q0.1",
+        "Q1.0",
+        "Q1.2",
+        "Q1.3",
+        "Q0.2",
+        "M0.0",
+        "T1"
+      ]
+    },
+    "assembly": {
+      "cabinet": null,
+      "rails": [],
+      "components": [],
+      "connections": []
+    },
+    "simulation": {
+      "equipment": [],
+      "settings": {
+        "cycleMs": 100
+      }
+    },
+    "io": {
+      "mappings": []
+    },
+    "training": {
+      "scenario": "lab-granular-weigh",
+      "mode": "reference"
+    },
+    "factory": {
+      "enabled": false,
+      "width": 14,
+      "depth": 10,
+      "objects": [],
+      "fluidLinks": []
+    }
+  }
+}
