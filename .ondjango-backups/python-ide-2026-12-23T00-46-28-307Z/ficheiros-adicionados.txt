@@ -1,0 +1,17 @@
+public\python-ide\runtime\LICENSE-CPYTHON.txt
+public\python-ide\runtime\LICENSE-PYODIDE.txt
+public\python-ide\runtime\package.json
+public\python-ide\runtime\pyodide-lock.json
+public\python-ide\runtime\pyodide.asm.js
+public\python-ide\runtime\pyodide.asm.wasm
+public\python-ide\runtime\pyodide.js
+public\python-ide\runtime\pyodide.js.map
+public\python-ide\runtime\python_stdlib.zip
+public\python-ide\runtime\README.md
+src\modules\python-ide\catalog.js
+src\modules\python-ide\highlight.js
+src\modules\python-ide\runner.js
+src\modules\python-ide\store.js
+src\modules\python-ide\view.js
+src\ui\python-ide.css
+tests\python-ide.test.js
