@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "path": "public/criador/index.html",
+      "existed": true
+    },
+    {
+      "path": "public/criador/perfil.css",
+      "existed": true
+    }
+  ],
+  "createdAt": "2026-12-23T09:50:47.781Z"
+}
