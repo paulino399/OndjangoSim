@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "path": "public/criador/index.html",
+      "existed": false
+    },
+    {
+      "path": "public/criador/perfil.css",
+      "existed": false
+    },
+    {
+      "path": "public/criador/theme.js",
+      "existed": false
+    },
+    {
+      "path": "public/criador/assets/paulino.webp",
+      "existed": false
+    },
+    {
+      "path": "public/criador/assets/palancatech.webp",
+      "existed": false
+    },
+    {
+      "path": "public/criador/assets/ondjangosim-celula.webp",
+      "existed": false
+    },
+    {
+      "path": "src/ui/creator-link.js",
+      "existed": false
+    },
+    {
+      "path": "index.html",
+      "existed": true
+    }
+  ],
+  "createdAt": "2026-12-23T09:31:46.474Z"
+}
