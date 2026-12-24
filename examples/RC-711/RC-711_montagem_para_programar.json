@@ -1,0 +1,139 @@
+{
+  "kind": "ondjango-realistic-cell-v1",
+  "mode": "practice",
+  "plc": {
+    "language": "LD",
+    "variables": [
+      {
+        "address": "I0.0",
+        "name": "START · impulso",
+        "initial": false
+      },
+      {
+        "address": "I0.1",
+        "name": "STOP_OK",
+        "initial": false
+      },
+      {
+        "address": "I0.2",
+        "name": "Segurança OK",
+        "initial": false
+      },
+      {
+        "address": "I0.3",
+        "name": "Nível suficiente",
+        "initial": false
+      },
+      {
+        "address": "I0.4",
+        "name": "Caixa na máquina",
+        "initial": false
+      },
+      {
+        "address": "I0.5",
+        "name": "Saída livre / peça processada",
+        "initial": false
+      },
+      {
+        "address": "I0.6",
+        "name": "Caixa na recolha",
+        "initial": false
+      },
+      {
+        "address": "I0.7",
+        "name": "Robô ocupado",
+        "initial": false
+      },
+      {
+        "address": "I1.0",
+        "name": "Palete completa",
+        "initial": false
+      },
+      {
+        "address": "I1.1",
+        "name": "Palete disponível",
+        "initial": false
+      },
+      {
+        "address": "I1.2",
+        "name": "Alimentação autorizada",
+        "initial": false
+      },
+      {
+        "address": "I1.3",
+        "name": "Nível baixo",
+        "initial": false
+      },
+      {
+        "address": "I1.4",
+        "name": "Nível alto",
+        "initial": false
+      },
+      {
+        "address": "Q0.0",
+        "name": "Transportadores de caixas",
+        "initial": false
+      },
+      {
+        "address": "Q0.1",
+        "name": "Cabeçote / processo",
+        "initial": false
+      },
+      {
+        "address": "Q0.2",
+        "name": "Robô · paletizar",
+        "initial": false
+      },
+      {
+        "address": "Q0.3",
+        "name": "Bomba de reposição",
+        "initial": false
+      },
+      {
+        "address": "Q0.4",
+        "name": "Transportador de paletes",
+        "initial": false
+      },
+      {
+        "address": "Q0.5",
+        "name": "Piloto RUN",
+        "initial": false
+      },
+      {
+        "address": "Q0.6",
+        "name": "Piloto de alarme",
+        "initial": false
+      },
+      {
+        "address": "M0.0",
+        "name": "Marcha memorizada",
+        "initial": false
+      }
+    ],
+    "networks": [],
+    "st": "",
+    "steps": [],
+    "watch": [
+      "I0.0",
+      "I0.1",
+      "I0.2",
+      "I0.3",
+      "I0.4",
+      "I0.5",
+      "I0.6",
+      "I0.7",
+      "I1.0",
+      "I1.1",
+      "I1.2",
+      "I1.3",
+      "I1.4",
+      "Q0.0",
+      "Q0.1",
+      "Q0.2",
+      "Q0.3",
+      "Q0.4",
+      "Q0.5",
+      "Q0.6"
+    ]
+  }
+}
