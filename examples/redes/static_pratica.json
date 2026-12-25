@@ -1,0 +1,335 @@
+{
+  "kind": "ondjango-network-v1",
+  "name": "Encaminhamento estático",
+  "devices": [
+    {
+      "id": "Estacao-A",
+      "name": "Estacao-A",
+      "type": "pc",
+      "x": 80,
+      "y": 120,
+      "ports": [
+        {
+          "id": "eth0",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    },
+    {
+      "id": "SW1",
+      "name": "SW1",
+      "type": "switch",
+      "x": 340,
+      "y": 125,
+      "ports": [
+        {
+          "id": "Fa0/1",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/2",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/3",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/4",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/5",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/6",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/7",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/8",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    },
+    {
+      "id": "R1",
+      "name": "R1",
+      "type": "router",
+      "x": 540,
+      "y": 125,
+      "ports": [
+        {
+          "id": "Gi0/0",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Gi0/1",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Gi0/2",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Gi0/3",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    },
+    {
+      "id": "R2",
+      "name": "R2",
+      "type": "router",
+      "x": 750,
+      "y": 235,
+      "ports": [
+        {
+          "id": "Gi0/0",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Gi0/1",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Gi0/2",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Gi0/3",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    },
+    {
+      "id": "Estacao-B",
+      "name": "Estacao-B",
+      "type": "pc",
+      "x": 750,
+      "y": 430,
+      "ports": [
+        {
+          "id": "eth0",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1
+          ],
+          "ip": "",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    }
+  ],
+  "links": [
+    {
+      "a": "Estacao-A",
+      "ap": "eth0",
+      "b": "SW1",
+      "bp": "Fa0/1"
+    },
+    {
+      "a": "SW1",
+      "ap": "Fa0/2",
+      "b": "R1",
+      "bp": "Gi0/0"
+    },
+    {
+      "a": "R1",
+      "ap": "Gi0/1",
+      "b": "R2",
+      "bp": "Gi0/0"
+    },
+    {
+      "a": "R2",
+      "ap": "Gi0/1",
+      "b": "Estacao-B",
+      "bp": "eth0"
+    }
+  ]
+}
