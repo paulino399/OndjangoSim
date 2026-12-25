@@ -1,0 +1,407 @@
+{
+  "kind": "ondjango-network-v1",
+  "name": "VLAN e trunk",
+  "devices": [
+    {
+      "id": "Estacao-A",
+      "name": "Estacao-A",
+      "type": "pc",
+      "x": 80,
+      "y": 120,
+      "ports": [
+        {
+          "id": "eth0",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "192.168.10.10",
+          "prefix": 24
+        }
+      ],
+      "gateway": "192.168.10.1",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    },
+    {
+      "id": "SW1",
+      "name": "SW1",
+      "type": "switch",
+      "x": 340,
+      "y": 125,
+      "ports": [
+        {
+          "id": "Fa0/1",
+          "up": true,
+          "mode": "access",
+          "vlan": 10,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/2",
+          "up": true,
+          "mode": "trunk",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/3",
+          "up": true,
+          "mode": "access",
+          "vlan": 20,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/4",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/5",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/6",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/7",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/8",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1,
+        10,
+        20
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    },
+    {
+      "id": "SW2",
+      "name": "SW2",
+      "type": "switch",
+      "x": 640,
+      "y": 125,
+      "ports": [
+        {
+          "id": "Fa0/1",
+          "up": true,
+          "mode": "trunk",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/2",
+          "up": true,
+          "mode": "access",
+          "vlan": 10,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/3",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/4",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/5",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/6",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/7",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        },
+        {
+          "id": "Fa0/8",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1,
+        10,
+        20
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    },
+    {
+      "id": "Estacao-B",
+      "name": "Estacao-B",
+      "type": "pc",
+      "x": 800,
+      "y": 300,
+      "ports": [
+        {
+          "id": "eth0",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "192.168.10.11",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    },
+    {
+      "id": "Estacao-C",
+      "name": "Estacao-C",
+      "type": "pc",
+      "x": 340,
+      "y": 350,
+      "ports": [
+        {
+          "id": "eth0",
+          "up": true,
+          "mode": "access",
+          "vlan": 1,
+          "allowed": [
+            1,
+            10,
+            20,
+            30
+          ],
+          "ip": "192.168.10.12",
+          "prefix": 24
+        }
+      ],
+      "gateway": "",
+      "routes": [],
+      "vlans": [
+        1
+      ],
+      "dhcp": {
+        "enabled": false,
+        "start": "",
+        "end": "",
+        "prefix": 24,
+        "gateway": ""
+      }
+    }
+  ],
+  "links": [
+    {
+      "a": "Estacao-A",
+      "ap": "eth0",
+      "b": "SW1",
+      "bp": "Fa0/1"
+    },
+    {
+      "a": "SW1",
+      "ap": "Fa0/2",
+      "b": "SW2",
+      "bp": "Fa0/1"
+    },
+    {
+      "a": "SW2",
+      "ap": "Fa0/2",
+      "b": "Estacao-B",
+      "bp": "eth0"
+    },
+    {
+      "a": "SW1",
+      "ap": "Fa0/3",
+      "b": "Estacao-C",
+      "bp": "eth0"
+    }
+  ]
+}
